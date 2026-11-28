@@ -39,8 +39,21 @@ export const PrivacyPage = () => {
         ticking = false;
       });
     };
+    const fit = () => {
+      const h = document.querySelector("header");
+      const bar = barRef.current;
+      if (h && bar) bar.style.setProperty("top", Math.round(h.getBoundingClientRect().height) - 1 + "px", "important");
+    };
+    fit();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", fit);
+    const ro = typeof ResizeObserver !== "undefined" && document.querySelector("header") ? new ResizeObserver(fit) : null;
+    if (ro) ro.observe(document.querySelector("header"));
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", fit);
+      if (ro) ro.disconnect();
+    };
   }, []);
   return (
     <div className="bg-[color:var(--card)] min-h-screen text-[color:var(--ink)] selection:bg-[color:var(--tint)] selection:text-[color:var(--ink)] pb-24">
