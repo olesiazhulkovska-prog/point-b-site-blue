@@ -14,14 +14,37 @@ import {
   ShieldCheck,
   UserCheck,
 } from "lucide-react";
+import { useEffect, useRef } from "react";
 import { useSite } from "../context/SiteContext";
 import "./PrivacyPage.css";
 
 export const PrivacyPage = () => {
   const { navigateTo: n } = useSite();
+  const barRef = useRef(null);
+  useEffect(() => {
+    let last = window.scrollY;
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const y = Math.max(0, window.scrollY);
+        const d = y - last;
+        const bar = barRef.current;
+        if (bar) {
+          if (y < 80 || d < -6) bar.classList.remove("pv-bar--hide");
+          else if (d > 6) bar.classList.add("pv-bar--hide");
+        }
+        if (Math.abs(d) > 6 || y < 80) last = y;
+        ticking = false;
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   return (
     <div className="bg-[color:var(--card)] min-h-screen text-[color:var(--ink)] selection:bg-[color:var(--tint)] selection:text-[color:var(--ink)] pb-24">
-      <div className="bg-[color:var(--card)] border-b border-[color:var(--card-border)] sticky top-16 z-30 shadow-2xs">
+      <div ref={barRef} className="pv-bar bg-[color:var(--card)] border-b border-[color:var(--card-border)] sticky top-16 z-30 shadow-2xs">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
           <button
             id="privacy-back-home-btn"
