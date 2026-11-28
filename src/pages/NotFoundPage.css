@@ -17,19 +17,19 @@
 .nf-inner{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;max-width:760px;width:100%}
 .nf-num{display:flex;align-items:flex-end;justify-content:center;gap:calc(var(--F)*.04);line-height:1;margin-bottom:clamp(20px,3.6vw,40px)}
 .nf-d{font-family:Manrope,"Inter",system-ui,sans-serif;font-weight:800;font-size:var(--F);line-height:.8;letter-spacing:-.02em;color:transparent;-webkit-text-stroke:clamp(1.5px,.5vw,3px) rgba(255,255,255,.92);user-select:none}
-.nf-m{position:relative;height:calc(var(--F)*1.0);aspect-ratio:497/640;margin-bottom:calc(var(--F)*-.02);transform-origin:50% 92%;animation:nf-tilt 7s ease-in-out infinite alternate}
-.nf-m__in{position:relative;width:100%;height:100%;transform-origin:50% 92%;transform:rotate(var(--rot));transition:transform .45s cubic-bezier(.3,.7,.3,1)}
+.nf-m{position:relative;height:calc(var(--F)*1.0);aspect-ratio:478/640;margin-bottom:calc(var(--F)*-.02);transform-origin:50% 92%}
+.nf-m__in{position:relative;width:100%;height:100%;transform-origin:50% 92%;transition:transform .45s cubic-bezier(.3,.7,.3,1)}
 .nf-m img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none}
 .nf-m svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .nf-eyes{transform:translate(var(--ex),var(--ey));transition:transform .14s ease-out}
 .nf-eye{transform-box:fill-box;transform-origin:50% 50%}
-.nf-ev{fill:#F98513;transition:opacity .18s}
+.nf-ev{transition:opacity .18s}
 .nf-es{fill:none;stroke:#F98513;stroke-width:6.5;stroke-linecap:round;opacity:0;transition:opacity .18s}
 .nf-eye .nf-ev,.nf-eye .nf-es{transform-box:fill-box;transform-origin:50% 50%}
 .nf.is-blink .nf-ev{transform:scaleY(.12);transition:transform .08s ease-in}
 .nf.is-point .nf-ev,.nf--link .nf-ev,.nf--done .nf-ev{opacity:0}
 .nf.is-point .nf-es,.nf--link .nf-es,.nf--done .nf-es{opacity:1}
-.nf.is-point .nf-m__in{transform:translateY(calc(var(--F)*.012)) rotate(var(--rot)) scale(1.03)}
+.nf.is-point .nf-m__in{transform:translateY(calc(var(--F)*.012)) scale(1.03)}
 .nf--link .nf-m__in,.nf--done .nf-m__in{transform:translateY(calc(var(--F)*-.012)) scale(1.02)}
 @keyframes nf-tilt{0%{transform:rotate(-3deg)}100%{transform:rotate(3.5deg)}}
 
@@ -55,7 +55,7 @@ html body .nf p.nf-desc:not(#_):not(#__):not(#___){margin:16px 0 0;font-size:cla
   .nf-cta__ic{width:40px;height:40px}
 }
 @media(prefers-reduced-motion:reduce){
-  .nf-m,.nf-pulse,.nf-node{animation:none!important}
+  .nf-pulse,.nf-node{animation:none!important}
   .nf-pulse{display:none}
   .nf-m__in,.nf-eyes,.nf-eye,.nf-cta,.nf-cta__ic{transition:none!important}
 }

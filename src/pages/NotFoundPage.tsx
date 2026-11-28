@@ -75,17 +75,31 @@ const Mascot = React.forwardRef<HTMLDivElement>((_, ref) => (
     <div className="nf-m__in">
       <picture>
         <source srcSet="./mascot-404.webp" type="image/webp" />
-        <img src="./mascot-404.png" width={497} height={640} alt="" decoding="async" draggable={false} />
+        <img src="./mascot-404.png" width={478} height={640} alt="" decoding="async" draggable={false} />
       </picture>
-      <svg viewBox="0 0 497 640" aria-hidden="true" focusable="false">
+      <svg viewBox="0 0 478 640" aria-hidden="true" focusable="false">
+        <defs>
+          <radialGradient id="nfGlow">
+            <stop offset="0" stopColor="#F98513" stopOpacity=".8" />
+            <stop offset=".55" stopColor="#F98513" stopOpacity=".18" />
+            <stop offset="1" stopColor="#F98513" stopOpacity="0" />
+          </radialGradient>
+          <radialGradient id="nfCore">
+            <stop offset="0" stopColor="#FFC766" />
+            <stop offset=".6" stopColor="#FF9F22" />
+            <stop offset="1" stopColor="#F98513" />
+          </radialGradient>
+        </defs>
         <g className="nf-eyes">
-          <g className="nf-eye" transform="translate(229.8 159.2)">
-            <ellipse className="nf-ev" rx="7.5" ry="13" />
-            <path className="nf-es" d="M-17 8 Q0 -16 17 8" />
+          <g className="nf-eye" transform="translate(238.6 162.6)">
+            <ellipse className="nf-halo" rx="28" ry="38" fill="url(#nfGlow)" />
+            <ellipse className="nf-ev" rx="8.5" ry="15" fill="url(#nfCore)" />
+            <path className="nf-es" d="M-18 9 Q0 -17 18 9" />
           </g>
-          <g className="nf-eye" transform="translate(324 149.6)">
-            <ellipse className="nf-ev" rx="7.5" ry="13" />
-            <path className="nf-es" d="M-17 8 Q0 -16 17 8" />
+          <g className="nf-eye" transform="translate(328.2 156.1)">
+            <ellipse className="nf-halo" rx="28" ry="38" fill="url(#nfGlow)" />
+            <ellipse className="nf-ev" rx="8.5" ry="15" fill="url(#nfCore)" />
+            <path className="nf-es" d="M-18 9 Q0 -17 18 9" />
           </g>
         </g>
       </svg>
@@ -123,7 +137,6 @@ export const NotFoundPage = () => {
         dy = y - cy;
       el.style.setProperty("--ex", (9 * Math.tanh(dx / 260)).toFixed(2) + "px");
       el.style.setProperty("--ey", (6.5 * Math.tanh(dy / 260)).toFixed(2) + "px");
-      el.style.setProperty("--rot", Math.max(-4, Math.min(4, dx / 90)).toFixed(2) + "deg");
     };
     const tick = () => {
       raf = 0;
@@ -184,7 +197,6 @@ export const NotFoundPage = () => {
       dy = br.top + br.height / 2 - (r.top + r.height * 0.24);
     el.style.setProperty("--ex", (9 * Math.tanh(dx / 260)).toFixed(2) + "px");
     el.style.setProperty("--ey", (6.5 * Math.tanh(dy / 260)).toFixed(2) + "px");
-    el.style.setProperty("--rot", Math.max(-4, Math.min(4, dx / 90)).toFixed(2) + "deg");
     el.classList.add("is-point");
   };
   const unpoint = () => {
@@ -204,7 +216,6 @@ export const NotFoundPage = () => {
     root.current?.classList.remove("is-point");
     root.current?.style.setProperty("--ex", "0px");
     root.current?.style.setProperty("--ey", "0px");
-    root.current?.style.setProperty("--rot", "0deg");
     setMode("link");
     timers.current.push(window.setTimeout(() => setMode("done"), 1050));
     timers.current.push(window.setTimeout(() => navigateTo("index"), 1600));
