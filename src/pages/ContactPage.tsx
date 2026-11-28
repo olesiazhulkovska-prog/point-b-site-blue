@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { useSite } from "../context/SiteContext";
 import { LeadForm } from "../components/LeadForm";
+import "./ContactPage.css";
 
 export const ContactPage = () => {
   const { contactInfo: n } = useSite();
@@ -36,7 +37,7 @@ export const ContactPage = () => {
       </section>
       <section className="py-20 md:py-28 max-w-[1680px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16 space-y-12">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 items-stretch">
-          <div className="bg-[color:var(--card)] rounded-3xl border border-[color:var(--card-border)] p-7 sm:p-8 shadow-xs flex flex-col justify-between space-y-6">
+          <div className="ct-card bg-[color:var(--card)] rounded-3xl border border-[color:var(--card-border)] p-7 sm:p-8 shadow-xs flex flex-col justify-between space-y-6">
             <div>
               <h2 className="text-xl font-bold text-[color:var(--ink)] border-b border-[color:var(--card-border)] pb-4">
                 Прямі канали комунікації
@@ -127,7 +128,7 @@ export const ContactPage = () => {
               </div>
             </div>
           </div>
-          <div className="bg-[color:var(--card)] rounded-3xl border border-[color:var(--card-border)] p-7 sm:p-8 shadow-xs flex flex-col justify-between space-y-6">
+          <div className="ct-card bg-[color:var(--card)] rounded-3xl border border-[color:var(--card-border)] p-7 sm:p-8 shadow-xs flex flex-col justify-between space-y-6">
             <div>
               <div className="flex items-center gap-2.5 text-base sm:text-lg font-bold text-[color:var(--ink)] border-b border-[color:var(--card-border)] pb-4">
                 <div className="w-8 h-8 rounded-lg bg-[color:var(--tint)] text-[color:var(--ink-soft)] flex items-center justify-center shrink-0">
@@ -182,7 +183,7 @@ export const ContactPage = () => {
                 })}
               </div>
             </div>
-            <div className="p-4 rounded-2xl bg-[color:var(--card)] border border-[color:var(--card-border)] flex items-center gap-3 text-[13px] text-[color:var(--ink-soft)]">
+            <div className="ct-note p-4 rounded-2xl bg-[color:var(--card)] border border-[color:var(--card-border)] flex items-center gap-3 text-[13px] text-[color:var(--ink-soft)]">
               <ShieldCheck className="w-4 h-4 text-[color:var(--accent-green)] shrink-0" />
               <span>
                 Офіційна співпраця за договором та безготівковий розрахунок на
