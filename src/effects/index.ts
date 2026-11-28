@@ -41,3 +41,4 @@ import "./debugInfo";
 import "./mascotEvents";
 import "./rvFallback";
 import "./footerListFix";
+import "./aboutDirReveal";

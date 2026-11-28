@@ -81,15 +81,10 @@
 .ab-stack__ico{display:flex;align-items:center;justify-content:center;width:40px;height:40px;margin-bottom:14px;border-radius:12px;background:#EEF2FF;color:#2431A4}
 .ab-stack__ico svg{width:22px;height:22px}
 
-/* ── мобілка: картки напрямків — sticky-накриття; маскот у картці статичний (жива 3D-версія відстає від sticky на iOS) ── */
+/* ── мобілка: картки напрямків — звичайний стовпчик (без sticky: через нього «стрибав» маскот) ── */
 @media (max-width:767px){
   .ab-dir:not(#_):not(#__){display:flex;flex-direction:column;gap:18px}
-  .ab-dir>button:not(#_):not(#__){position:sticky;top:calc(84px + var(--i,0) * 12px);padding:22px;gap:14px;transition:none!important;transform:none!important;translate:none!important;will-change:auto}
-  .ab-dir>button:not(#_):not(#__):hover{transform:none!important;translate:none!important}
-  .ab-dir .acx__still:not(#_):not(#__){display:block!important}
-}
-@media (max-width:767px) and (max-height:619px){
-  .ab-dir>button:not(#_):not(#__){position:relative;top:auto}
+  .ab-dir>button:not(#_):not(#__){position:relative;top:auto;padding:22px;gap:14px}
 }
 
 /* ── мобілка: відступ перед бігучою стрічкою партнерів ── */
@@ -216,3 +211,9 @@ html:has(.ab-last):not(#_):not(#__){overflow-x:hidden!important}
 .ab-sheet:not(#_):not(#__){padding-bottom:0!important}
 .ab-sheet:not(#_):not(#__)>section{padding-bottom:40px!important}
 @media (min-width:768px){.ab-sheet:not(#_):not(#__)>section{padding-bottom:64px!important}}
+
+/* легка поява карток напрямків на мобілці */
+@media (max-width:767px) and (prefers-reduced-motion:no-preference){
+  .ab-dir>button.rv-arm:not(#_):not(#__){opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s ease!important}
+  .ab-dir>button.rv-arm.rv-in:not(#_):not(#__){opacity:1;transform:none}
+}
