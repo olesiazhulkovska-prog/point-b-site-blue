@@ -98,7 +98,7 @@ export const ContactPage = () => {
                         className="flex items-start gap-4"
                       >
                         <div
-                          className={`w-10 h-10 rounded-xl ${d} flex items-center justify-center shrink-0 mt-0.5`}
+                          className={`ct-ico w-10 h-10 rounded-xl ${d} flex items-center justify-center shrink-0 mt-0.5`}
                         >
                           {i}
                         </div>
@@ -131,7 +131,7 @@ export const ContactPage = () => {
           <div className="ct-card bg-[color:var(--card)] rounded-3xl border border-[color:var(--card-border)] p-7 sm:p-8 shadow-xs flex flex-col justify-between space-y-6">
             <div>
               <div className="flex items-center gap-2.5 text-base sm:text-lg font-bold text-[color:var(--ink)] border-b border-[color:var(--card-border)] pb-4">
-                <div className="w-8 h-8 rounded-lg bg-[color:var(--tint)] text-[color:var(--ink-soft)] flex items-center justify-center shrink-0">
+                <div className="ct-ico ct-ico--sm w-8 h-8 rounded-lg bg-[color:var(--tint)] text-[color:var(--ink-soft)] flex items-center justify-center shrink-0">
                   <Building2 className="w-4 h-4" />
                 </div>
                 <h2 className="uppercase tracking-wider text-[13px] font-bold text-[color:var(--ink)]">
@@ -149,7 +149,7 @@ export const ContactPage = () => {
                     >
                       {i ? (
                         <div className="flex items-start gap-2.5">
-                          <MapPin className="w-4 h-4 text-[color:var(--muted)] shrink-0 mt-0.5" />
+                          <MapPin className="ct-pin w-4 h-4 text-[color:var(--muted)] shrink-0 mt-0.5" />
                           <div>
                             <span className="text-[13px] font-semibold text-[color:var(--muted)] uppercase tracking-wider block mb-0.5">
                               {s.label}

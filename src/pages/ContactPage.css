@@ -10,3 +10,15 @@
 .ct-card:not(#_):not(#__) h2{color:#111144!important}
 .ct-card:not(#_):not(#__) a:hover{color:#D96A00!important}
 .ct-card .ct-note:not(#_):not(#__){background:#F4F6FF!important;border-color:rgba(17,17,68,.08)!important}
+
+/* іконки: світло-помаранчеве коло + тонка помаранчева обводка + помаранчева іконка (як на референсі) */
+.ct-card .ct-ico:not(#_):not(#__){
+  width:48px!important;height:48px!important;border-radius:50%!important;
+  background:#FDEBD8!important;border:1px solid #F7B97A!important;color:#F98513!important;
+  display:flex;align-items:center;justify-content:center;margin-top:0!important;
+}
+.ct-card .ct-ico--sm:not(#_):not(#__){width:40px!important;height:40px!important}
+.ct-card .ct-ico svg:not(#_):not(#__){color:#F98513!important;stroke:#F98513!important}
+.ct-card .ct-ico:not(#_):not(#__) svg{width:22px;height:22px}
+.ct-card .ct-ico--sm:not(#_):not(#__) svg{width:18px;height:18px}
+.ct-card .ct-pin:not(#_):not(#__){color:#F98513!important;stroke:#F98513!important}
