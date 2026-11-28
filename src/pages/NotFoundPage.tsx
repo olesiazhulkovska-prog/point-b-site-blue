@@ -1,49 +1,234 @@
-// @ts-nocheck
-/* Відновлено з прод-збірки; імена та типи доводяться вручну. */
-import { Briefcase, House, Layers } from "lucide-react";
+import React from "react";
+import { ArrowRight } from "lucide-react";
 import { useSite } from "../context/SiteContext";
+import "./NotFoundPage.css";
+
+/* Лінії зв'язку: ліві й праві «обірвані» біля числа 404. Права сторона — дзеркало лівої. */
+const LEFT_D = [
+  "M0 200 H260 L300 240 H400",
+  "M0 330 H120 L160 370 H350",
+  "M0 480 H200 L240 520 H410",
+  "M0 640 H300 L336 604 H380",
+];
+const BRIDGE_D = ["M400 240 H1040", "M350 370 H1090"];
+const M_LEFT = ["M28 0 V230 L48 250 V330", "M28 800 V620 L48 600 V520"];
+const M_BRIDGE = ["M48 330 V520"];
+
+/* кінцева точка шляху з команд M/L/H/V */
+const endPoint = (d: string): [number, number] => {
+  let x = 0,
+    y = 0;
+  const re = /([MLHV])\s*(-?[\d.]+)(?:\s+(-?[\d.]+))?/g;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(d))) {
+    if (m[1] === "H") x = +m[2];
+    else if (m[1] === "V") y = +m[2];
+    else {
+      x = +m[2];
+      y = +m[3];
+    }
+  }
+  return [x, y];
+};
+
+const Lines = ({ mobile }: { mobile?: boolean }) => {
+  const vb = mobile ? "0 0 400 800" : "0 0 1440 900";
+  const left = mobile ? M_LEFT : LEFT_D;
+  const bridges = mobile ? M_BRIDGE : BRIDGE_D;
+  const mirror = mobile ? "translate(400 0) scale(-1 1)" : "translate(1440 0) scale(-1 1)";
+  const sides = [
+    { k: "l", t: undefined as string | undefined },
+    { k: "r", t: mirror },
+  ];
+  return (
+    <svg className={"nf-lines" + (mobile ? " nf-lines--m" : "")} viewBox={vb} preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      {sides.map((s) => (
+        <g key={s.k} transform={s.t}>
+          {left.map((d, i) => (
+            <path key={"b" + i} d={d} className="nf-ln" />
+          ))}
+          {left.map((d, i) => (
+            <path
+              key={"p" + i}
+              d={d}
+              pathLength={1}
+              className={"nf-pulse" + (s.k === "r" ? " nf-pulse--r" : "")}
+              style={{ animationDuration: 3.6 + i * 0.7 + "s", animationDelay: -(i * 1.1 + (s.k === "r" ? 1.7 : 0)) + "s" }}
+            />
+          ))}
+          {left.map((d, i) => {
+            const [x, y] = endPoint(d);
+            return <circle key={"n" + i} cx={x} cy={y} r={3.5} className="nf-node" style={{ animationDelay: -(i * 0.9 + (s.k === "r" ? 0.6 : 0)) + "s" }} />;
+          })}
+        </g>
+      ))}
+      {bridges.map((d, i) => (
+        <path key={"br" + i} d={d} pathLength={1} className="nf-bridge" style={{ transitionDelay: i * 0.12 + "s" }} />
+      ))}
+    </svg>
+  );
+};
+
+/* Маскот: оригінальне зображення (очі зафарбовані фоном візора), очі — окремі помаранчеві дуги поверх. */
+const Mascot = React.forwardRef<HTMLDivElement>((_, ref) => (
+  <div className="nf-m" ref={ref}>
+    <div className="nf-m__in">
+      <picture>
+        <source srcSet="./mascot-404.webp" type="image/webp" />
+        <img src="./mascot-404.png" width={342} height={420} alt="" decoding="async" draggable={false} />
+      </picture>
+      <svg viewBox="0 0 342 420" aria-hidden="true" focusable="false">
+        <g className="nf-eyes">
+          <path className="nf-eye nf-eye--l" d="M148 104 Q158 80 168 104" />
+          <path className="nf-eye nf-eye--r" d="M211 95 Q219.5 71 228 95" />
+        </g>
+      </svg>
+    </div>
+  </div>
+));
 
 export const NotFoundPage = () => {
-  const { navigateTo: n } = useSite();
+  const { navigateTo } = useSite();
+  const root = React.useRef<HTMLElement>(null);
+  const mascot = React.useRef<HTMLDivElement>(null);
+  const btn = React.useRef<HTMLAnchorElement>(null);
+  const [mode, setMode] = React.useState<"idle" | "link" | "done">("idle");
+  const modeRef = React.useRef(mode);
+  modeRef.current = mode;
+  const timers = React.useRef<number[]>([]);
+  const lockGaze = React.useRef(false);
+
+  React.useEffect(() => {
+    const el = root.current;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!el || reduced) return;
+    let raf = 0;
+    let px = 0,
+      py = 0,
+      has = false,
+      last = performance.now();
+    const aim = (x: number, y: number) => {
+      const m = mascot.current;
+      if (!m) return;
+      const r = m.getBoundingClientRect();
+      const cx = r.left + r.width * 0.57,
+        cy = r.top + r.height * 0.24;
+      const dx = x - cx,
+        dy = y - cy;
+      el.style.setProperty("--ex", (7 * Math.tanh(dx / 260)).toFixed(2) + "px");
+      el.style.setProperty("--ey", (5 * Math.tanh(dy / 260)).toFixed(2) + "px");
+      el.style.setProperty("--rot", Math.max(-4, Math.min(4, dx / 90)).toFixed(2) + "deg");
+    };
+    const tick = () => {
+      raf = 0;
+      if (lockGaze.current) return;
+      aim(px, py);
+    };
+    const onMove = (e: PointerEvent) => {
+      px = e.clientX;
+      py = e.clientY;
+      has = true;
+      last = performance.now();
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+    window.addEventListener("pointermove", onMove, { passive: true });
+    /* кліпання */
+    let blinkT = 0;
+    const blink = () => {
+      el.classList.add("is-blink");
+      window.setTimeout(() => el.classList.remove("is-blink"), 130);
+      blinkT = window.setTimeout(blink, 2200 + Math.random() * 3200);
+    };
+    blinkT = window.setTimeout(blink, 1600);
+    /* «розгублений» погляд, коли курсор давно не рухався (і на тачпристроях) */
+    const idle = window.setInterval(() => {
+      if (lockGaze.current || document.hidden) return;
+      if (has && performance.now() - last < 3000) return;
+      const m = mascot.current;
+      if (!m) return;
+      const r = m.getBoundingClientRect();
+      aim(r.left + r.width * (0.2 + Math.random() * 0.8) + (Math.random() - 0.5) * 400, r.top + r.height * (Math.random() * 0.6));
+    }, 1900);
+    return () => {
+      window.removeEventListener("pointermove", onMove);
+      cancelAnimationFrame(raf);
+      clearTimeout(blinkT);
+      clearInterval(idle);
+    };
+  }, []);
+
+  React.useEffect(() => () => timers.current.forEach((t) => clearTimeout(t)), []);
+
+  const point = () => {
+    const el = root.current,
+      b = btn.current;
+    if (!el || !b || modeRef.current !== "idle") return;
+    const m = mascot.current;
+    if (!m) return;
+    lockGaze.current = true;
+    const r = m.getBoundingClientRect(),
+      br = b.getBoundingClientRect();
+    const dx = br.left + br.width / 2 - (r.left + r.width * 0.57),
+      dy = br.top + br.height / 2 - (r.top + r.height * 0.24);
+    el.style.setProperty("--ex", (7 * Math.tanh(dx / 260)).toFixed(2) + "px");
+    el.style.setProperty("--ey", (5 * Math.tanh(dy / 260)).toFixed(2) + "px");
+    el.style.setProperty("--rot", Math.max(-4, Math.min(4, dx / 90)).toFixed(2) + "deg");
+    el.classList.add("is-point");
+  };
+  const unpoint = () => {
+    lockGaze.current = false;
+    root.current?.classList.remove("is-point");
+  };
+
+  const go = (e: React.MouseEvent) => {
+    e.preventDefault();
+    if (modeRef.current !== "idle") return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) {
+      navigateTo("index");
+      return;
+    }
+    lockGaze.current = true;
+    root.current?.classList.remove("is-point");
+    root.current?.style.setProperty("--ex", "0px");
+    root.current?.style.setProperty("--ey", "0px");
+    root.current?.style.setProperty("--rot", "0deg");
+    setMode("link");
+    timers.current.push(window.setTimeout(() => setMode("done"), 1050));
+    timers.current.push(window.setTimeout(() => navigateTo("index"), 1600));
+  };
+
   return (
-    <div className="bg-[color:var(--card)] min-h-[70vh] flex items-center justify-center py-20 px-4">
-      <div className="max-w-md w-full bg-[color:var(--card)] rounded-3xl border border-[color:var(--card-border)] p-8 sm:p-10 shadow-xs text-center space-y-6">
-        <div className="text-6xl font-black text-[color:var(--ink)] sm:tracking-tight">
-          404
+    <section className={"nf nf--" + mode} ref={root}>
+      <div className="nf-grid" aria-hidden="true" />
+      <Lines />
+      <Lines mobile />
+      <div className="nf-inner">
+        <div className="nf-num" role="img" aria-label="404">
+          <span className="nf-d" aria-hidden="true">4</span>
+          <Mascot ref={mascot} />
+          <span className="nf-d" aria-hidden="true">4</span>
         </div>
-        <div className="space-y-2">
-          <h1 className="text-xl font-bold text-[color:var(--ink)]">
-            Сторінку не знайдено
-          </h1>
-          <p className="text-base sm:text-base text-[color:var(--ink-soft)] leading-relaxed">
-            Сторінка, яку ви шукаєте, була видалена, перейменована або тимчасово
-            недоступна.
-          </p>
-        </div>
-        <div className="pt-2 flex flex-col gap-2.5">
-          <button
-            onClick={() => n("index")}
-            className="w-full py-3 rounded-xl bg-[color:var(--btn-dark)] text-[color:var(--on-dark)] text-[13px] font-semibold hover:bg-[color:var(--btn-dark-hover)] flex items-center justify-center gap-2"
-          >
-            <House className="w-4 h-4" />
-            <span>Повернутись на головну</span>
-          </button>
-          <button
-            onClick={() => n("cases")}
-            className="w-full py-3 rounded-xl border border-[color:var(--card-border)] text-[color:var(--ink)] text-[13px] font-semibold hover:bg-[color:var(--card)] flex items-center justify-center gap-2"
-          >
-            <Briefcase className="w-4 h-4" />
-            <span>Переглянути всі кейси</span>
-          </button>
-          <button
-            onClick={() => n("keycrm")}
-            className="w-full py-3 rounded-xl border border-[color:var(--card-border)] text-[color:var(--ink)] text-[13px] font-semibold hover:bg-[color:var(--card)] flex items-center justify-center gap-2"
-          >
-            <Layers className="w-4 h-4" />
-            <span>Послуги з впровадження CRM</span>
-          </button>
-        </div>
+        <div role="heading" aria-level={1} className="nf-title">Навіть системи іноді збиваються з маршруту</div>
+        <p className="nf-desc">Цю сторінку не знайдено. Але ми знаємо, як повернути вас у правильну точку</p>
+        <a
+          ref={btn}
+          href="#/"
+          className="nf-cta"
+          onClick={go}
+          onMouseEnter={point}
+          onMouseLeave={unpoint}
+          onFocus={point}
+          onBlur={unpoint}
+          aria-live="polite"
+        >
+          <span className="nf-cta__t">{mode === "idle" ? "На головну" : mode === "link" ? "З’єднуємо…" : "З’єднано"}</span>
+          <span className="nf-cta__ic" aria-hidden="true">
+            <ArrowRight className="w-5 h-5" />
+          </span>
+          <i className="nf-cta__bar" aria-hidden="true" />
+        </a>
       </div>
-    </div>
+    </section>
   );
 };

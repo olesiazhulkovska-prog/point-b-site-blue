@@ -100,7 +100,7 @@
         /* svg та всі його нащадки мають не-xhtml namespace — те саме, що closest("svg"), але без обходу предків */
         e0.namespaceURI !== "http://www.w3.org/1999/xhtml" ||
         /* мініатюри карток «Про компанію» мають власну типографіку в em */
-        e0.closest(".acx")
+        e0.closest(".acx, .nf")
       ) {
         seen.set(e0, key);
         continue;
