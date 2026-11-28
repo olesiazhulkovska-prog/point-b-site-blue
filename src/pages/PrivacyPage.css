@@ -17,6 +17,6 @@ html body main .pv-card:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):
 
 .pv-card section>div>svg:not(#_):not(#__){flex:none;width:18px;height:18px}
 
-.pv-bar:not(#_):not(#__){transition:transform .3s ease,opacity .25s ease!important;will-change:transform}
-.pv-bar.pv-bar--hide:not(#_):not(#__){transform:translateY(-110%)!important;opacity:0;pointer-events:none}
+.pv-bar:not(#_):not(#__){background:#1B2A8A!important;transition:transform .3s ease,visibility 0s linear 0s!important;will-change:transform}
+.pv-bar.pv-bar--hide:not(#_):not(#__){transform:translateY(-120%)!important;visibility:hidden;pointer-events:none;transition:transform .3s ease,visibility 0s linear .3s!important}
 @media (prefers-reduced-motion:reduce){.pv-bar:not(#_):not(#__){transition:none!important}}
