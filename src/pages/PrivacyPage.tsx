@@ -15,6 +15,7 @@ import {
   UserCheck,
 } from "lucide-react";
 import { useSite } from "../context/SiteContext";
+import "./PrivacyPage.css";
 
 export const PrivacyPage = () => {
   const { navigateTo: n } = useSite();
@@ -39,7 +40,7 @@ export const PrivacyPage = () => {
         </div>
       </div>
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        <div className="bg-[color:var(--card)] rounded-3xl border border-[color:var(--card-border)] p-8 sm:p-12 shadow-xs space-y-10">
+        <div className="pv-card bg-[color:var(--card)] rounded-3xl border border-[color:var(--card-border)] p-8 sm:p-12 shadow-xs space-y-10">
           <div className="border-b border-[color:var(--card-border)] pb-6">
             <div className="flex flex-wrap items-center gap-2 mb-3">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[13px] font-semibold bg-[color:var(--tint)] text-[color:var(--ink)]">
@@ -87,7 +88,7 @@ export const PrivacyPage = () => {
                 Controller) за змістом Загального регламенту про захист даних
                 (EU General Data Protection Regulation 2016/679, GDPR) є:
               </p>
-              <div className="p-4 sm:p-6 rounded-2xl border bg-[color:var(--card)] border-[color:var(--card-border)]">
+              <div className="pv-box p-4 sm:p-6 rounded-2xl border bg-[color:var(--card)] border-[color:var(--card-border)]">
                 <div className="flex items-center gap-2 text-[13px] font-bold text-[color:var(--accent-green)] mb-3 uppercase tracking-wider">
                   <CircleCheck className="w-4 h-4 text-[color:var(--accent-green)]" />
                   <span>Офіційні реквізити суб'єкта господарювання:</span>
