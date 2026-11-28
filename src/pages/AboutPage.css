@@ -206,3 +206,8 @@ html:has(.ab-last):not(#_):not(#__){overflow-x:hidden!important}
 
 /* цифри статистики: суфікс і лічильник = розмір числа (як на головній) */
 .ab-stats__v:not(#_):not(#__) :is(span,i,b){font-size:inherit!important;line-height:inherit!important;font-weight:inherit!important;letter-spacing:inherit!important}
+
+/* менший відступ між «Чим ми відрізняємось» і відгуками */
+.ab-sheet:not(#_):not(#__){padding-bottom:0!important}
+.ab-sheet:not(#_):not(#__)>section{padding-bottom:40px!important}
+@media (min-width:768px){.ab-sheet:not(#_):not(#__)>section{padding-bottom:64px!important}}
