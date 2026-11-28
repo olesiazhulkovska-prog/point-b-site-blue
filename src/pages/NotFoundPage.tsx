@@ -75,12 +75,18 @@ const Mascot = React.forwardRef<HTMLDivElement>((_, ref) => (
     <div className="nf-m__in">
       <picture>
         <source srcSet="./mascot-404.webp" type="image/webp" />
-        <img src="./mascot-404.png" width={342} height={420} alt="" decoding="async" draggable={false} />
+        <img src="./mascot-404.png" width={497} height={640} alt="" decoding="async" draggable={false} />
       </picture>
-      <svg viewBox="0 0 342 420" aria-hidden="true" focusable="false">
+      <svg viewBox="0 0 497 640" aria-hidden="true" focusable="false">
         <g className="nf-eyes">
-          <path className="nf-eye nf-eye--l" d="M148 104 Q158 80 168 104" />
-          <path className="nf-eye nf-eye--r" d="M211 95 Q219.5 71 228 95" />
+          <g className="nf-eye" transform="translate(229.8 159.2)">
+            <ellipse className="nf-ev" rx="7.5" ry="13" />
+            <path className="nf-es" d="M-17 8 Q0 -16 17 8" />
+          </g>
+          <g className="nf-eye" transform="translate(324 149.6)">
+            <ellipse className="nf-ev" rx="7.5" ry="13" />
+            <path className="nf-es" d="M-17 8 Q0 -16 17 8" />
+          </g>
         </g>
       </svg>
     </div>
@@ -115,8 +121,8 @@ export const NotFoundPage = () => {
         cy = r.top + r.height * 0.24;
       const dx = x - cx,
         dy = y - cy;
-      el.style.setProperty("--ex", (7 * Math.tanh(dx / 260)).toFixed(2) + "px");
-      el.style.setProperty("--ey", (5 * Math.tanh(dy / 260)).toFixed(2) + "px");
+      el.style.setProperty("--ex", (9 * Math.tanh(dx / 260)).toFixed(2) + "px");
+      el.style.setProperty("--ey", (6.5 * Math.tanh(dy / 260)).toFixed(2) + "px");
       el.style.setProperty("--rot", Math.max(-4, Math.min(4, dx / 90)).toFixed(2) + "deg");
     };
     const tick = () => {
@@ -159,6 +165,12 @@ export const NotFoundPage = () => {
 
   React.useEffect(() => () => timers.current.forEach((t) => clearTimeout(t)), []);
 
+  /* на 404 фон сторінки під футером — той самий суцільний колір, без шва й пунктирної лінії */
+  React.useEffect(() => {
+    document.documentElement.classList.add("nf-page");
+    return () => document.documentElement.classList.remove("nf-page");
+  }, []);
+
   const point = () => {
     const el = root.current,
       b = btn.current;
@@ -170,8 +182,8 @@ export const NotFoundPage = () => {
       br = b.getBoundingClientRect();
     const dx = br.left + br.width / 2 - (r.left + r.width * 0.57),
       dy = br.top + br.height / 2 - (r.top + r.height * 0.24);
-    el.style.setProperty("--ex", (7 * Math.tanh(dx / 260)).toFixed(2) + "px");
-    el.style.setProperty("--ey", (5 * Math.tanh(dy / 260)).toFixed(2) + "px");
+    el.style.setProperty("--ex", (9 * Math.tanh(dx / 260)).toFixed(2) + "px");
+    el.style.setProperty("--ey", (6.5 * Math.tanh(dy / 260)).toFixed(2) + "px");
     el.style.setProperty("--rot", Math.max(-4, Math.min(4, dx / 90)).toFixed(2) + "deg");
     el.classList.add("is-point");
   };
