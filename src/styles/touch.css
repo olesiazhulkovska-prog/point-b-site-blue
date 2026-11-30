@@ -3,3 +3,5 @@ html:not(#_) *{-webkit-tap-highlight-color:rgba(0,0,0,0)}
 @media (hover:none){
   html body .sv3-card:not(#_):not(#__)::after{opacity:0!important;background:transparent!important}
 }
+/* Chrome/Firefox on iOS: inner pages looked greyed (white ~16% navy). The fixed navy scene layers are off there on pages without the dark home hero */
+html.pb-ios-alt:not(#_) body:not(:has(#hero-dark)) :is(.scene-bg,.scene-tint){display:none!important}
