@@ -70,3 +70,5 @@
 .pbg.m1 .pbg-tile:not(#_):not(#__){position:sticky;top:calc(88px + var(--i,0) * 14px);margin:0 0 20px;contain:none;box-shadow:0 -14px 30px -18px rgba(17,17,68,.45),0 18px 36px -26px rgba(17,17,68,.45);cursor:default}
 .pbg.m1 .pbg-top::after{display:none}
 .pbg.m1 .pbg-grid{display:block;transition:none}
+/* tablet 2-column mode: the open card has no room for the illustration, it ran over the title */
+.pbg.m2 .pbg-tile.on .pbg-art:not(#_):not(#__){display:none}

@@ -147,12 +147,15 @@ export function KeyCrmStepsGallery({ items }: { items: StepItem[] }) {
               tabIndex={0}
               aria-label={`Крок ${num}: ${it.title}`}
               onMouseEnter={() => !touch.current && setActive(i)}
-              onFocus={() => setActive(i)}
+              onFocus={() => {
+                if (!touch.current) setActive(i);
+              }}
               onPointerDown={(e) => {
-                if (e.pointerType !== "mouse") {
-                  touch.current = true;
-                  setActive(active === i ? null : i);
-                } else touch.current = false;
+                touch.current = e.pointerType !== "mouse";
+              }}
+              onClick={() => {
+                /* touch: toggle on a real tap (click), so starting a scroll on a card no longer opens it and shifts the page */
+                if (touch.current) setActive(active === i ? null : i);
               }}
               onKeyDown={(e) => onKeyDown(e, i)}
             >
