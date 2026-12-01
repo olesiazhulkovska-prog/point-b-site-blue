@@ -3,6 +3,7 @@
 import React from "react";
 import { Cookie, X } from "lucide-react";
 import { useSite } from "../context/SiteContext";
+import { enableAnalytics } from "../utils/analytics";
 
 export const CookieBanner = () => {
   const { navigateTo: n, currentPage: s } = useSite(),
@@ -19,6 +20,7 @@ export const CookieBanner = () => {
       try {
         localStorage.setItem("point_b_cookie_consent", "accepted");
       } catch {}
+      enableAnalytics();
       i(false);
     },
     x = () => {
