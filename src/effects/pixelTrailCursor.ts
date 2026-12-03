@@ -122,6 +122,13 @@
         host.style.display = "none";
         return;
       }
+      /* слід лише в hero: далі він лягав поверх заголовків і білих секцій */
+      var tg = e.target;
+      if (!(tg && tg.closest && tg.closest("#hero-stage"))) {
+        host.style.display = "none";
+        inside = false;
+        return;
+      }
       host.style.display = "";
       mount();
       var x = e.clientX,

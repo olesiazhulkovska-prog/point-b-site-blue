@@ -43,5 +43,6 @@ import "./rvFallback";
 import "./footerListFix";
 import "./aboutDirReveal";
 import "../styles/touch.css";
+import "../styles/scrollfix.css";
 import "./iosAltBrowser";
 import "../utils/analytics";

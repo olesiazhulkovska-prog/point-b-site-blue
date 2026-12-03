@@ -1,0 +1,6 @@
+/* Швидкий скрол: блоки й слова заголовків раніше досягають повної видимості (було до 26% / 260px — на швидкому колесі виходили білі екрани) */
+html.pbx-sda :is(.pb-rv,.pbx-sd):not(#hero-dark *):not(#_):not(#__){
+  animation-range:cover calc(var(--c,0)*2%) cover min(calc(13% + var(--c,0)*2%),140px) !important}
+html.pbx-sda [data-rv-f]:not(#_):not(#__){animation-range:cover 2% cover min(14%,130px) !important}
+html.pbx-sda .pbx-w>i:not(#_):not(#__),html.pbx-sda [data-rv="in"] .pbx-w>i:not(#_):not(#__){
+  animation-range:cover calc(0% + min(var(--i,0)*.8%,7%)) cover calc(11% + min(var(--i,0)*.8%,7%)) !important}

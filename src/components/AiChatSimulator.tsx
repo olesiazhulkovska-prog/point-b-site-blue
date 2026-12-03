@@ -57,8 +57,7 @@ export const rq = (n) => {
               (d(false), o(2));
             }),
             h(4400, () => o(3)),
-            h(5400, () => p(true)),
-            h(10200, A));
+            h(5400, () => p(true)));
         };
       return (A(), () => j.forEach((v) => window.clearTimeout(v)));
     }, [n]),

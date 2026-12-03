@@ -62,7 +62,7 @@ export const DeferMount = ({ children, height, id, className }: Props) => {
         (es) => {
           if (es.some((e) => e.isIntersecting)) mount();
         },
-        { rootMargin: "500px 0px" },
+        { rootMargin: "1400px 0px" },
       );
       io.observe(ref.current);
     }
