@@ -2,7 +2,8 @@
 .pbs-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px}
 .pbs-grid > .pbs-card{grid-column:span 2}
 .pbs-grid[data-n="4"] > .pbs-card,.pbs-grid[data-n="2"] > .pbs-card{grid-column:span 3}
-.pbs-grid[data-n="5"] > .pbs-card:nth-child(n+4){grid-column:span 3}
+.pbs-grid[data-n="5"] > .pbs-card:nth-child(4){grid-column:2 / span 2}
+.pbs-grid[data-n="5"] > .pbs-card:nth-child(5){grid-column:4 / span 2}
 @media (max-width:1023px){
   .pbs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .pbs-grid > .pbs-card,.pbs-grid[data-n="4"] > .pbs-card,.pbs-grid[data-n="5"] > .pbs-card:nth-child(n+4){grid-column:span 1}
