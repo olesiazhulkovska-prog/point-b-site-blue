@@ -8,7 +8,7 @@ const Viz = ({ i, run }: { i: number; run: number }) => {
   if (i === 0)
     return (
       <div className="ab-diff__viz ab-diff__viz--count">
-        <b><CountUp key={run} value="200+" /></b>
+        <b><CountUp key={run} value="220+" /></b>
         <span>реалізованих проєктів</span>
         <i className="ab-diff__bar"><em /></i>
       </div>

@@ -170,7 +170,7 @@ export const LeadForm = ({
                 required
                 value={j}
                 onChange={(Z) => h(Z.target.value)}
-                placeholder="Введіть своє ім'я*"
+                placeholder="Введіть своє ім’я*"
                 className="w-full bg-transparent border-b-2 border-[color:var(--card-border)] py-2 text-sm sm:text-base text-[color:var(--ink)] placeholder:text-[color:var(--muted)] focus:outline-none focus:border-[color:var(--accent-green)] transition-colors"
               />
             </div>
@@ -197,7 +197,7 @@ export const LeadForm = ({
                 required
                 value={k}
                 onChange={(Z) => R(Z.target.value)}
-                placeholder="Ваша посада (напр. СЕО, Власник)*"
+                placeholder="Ваша посада (напр. CEO, Власник)*"
                 className="w-full bg-transparent border-b-2 border-[color:var(--card-border)] py-2 text-sm sm:text-base text-[color:var(--ink)] placeholder:text-[color:var(--muted)] focus:outline-none focus:border-[color:var(--accent-green)] transition-colors"
               />
             </div>
@@ -242,7 +242,7 @@ export const LeadForm = ({
           >
             <span>Сфера діяльності</span>
             <span className="text-[13px] font-medium text-[color:var(--muted)] uppercase tracking-wider">
-              Необов'язково
+              Необов’язково
             </span>
             {!!D && (
               <span className="text-[13px] font-semibold normal-case text-[color:var(--accent-green)] bg-[color:var(--tint)] px-2.5 py-0.5 rounded-full border border-[color:var(--card-border)]">
@@ -294,7 +294,7 @@ export const LeadForm = ({
             >
               <span>Кількість співробітників</span>
               <span className="text-[13px] font-medium text-[color:var(--muted)] uppercase tracking-wider">
-                Необов'язково
+                Необов’язково
               </span>
               {!!re && (
                 <span className="text-[13px] font-semibold normal-case text-[color:var(--accent-green)] bg-[color:var(--tint)] px-2.5 py-0.5 rounded-full border border-[color:var(--card-border)]">
@@ -332,7 +332,7 @@ export const LeadForm = ({
             >
               <span>Замовлень на місяць</span>
               <span className="text-[13px] font-medium text-[color:var(--muted)] uppercase tracking-wider">
-                Необов'язково
+                Необов’язково
               </span>
               {!!ge && (
                 <span className="text-[13px] font-semibold normal-case text-[color:var(--accent-green)] bg-[color:var(--tint)] px-2.5 py-0.5 rounded-full border border-[color:var(--card-border)]">
@@ -371,7 +371,7 @@ export const LeadForm = ({
           >
             <span>Бюджет, на який розраховуєте</span>
             <span className="text-[13px] font-medium text-[color:var(--muted)] uppercase tracking-wider">
-              Необов'язково
+              Необов’язково
             </span>
             {se.trim() && (
               <span className="text-[13px] font-semibold text-[color:var(--accent-green)] bg-[color:var(--tint)] px-2.5 py-0.5 rounded-full border border-[color:var(--card-border)]">
@@ -396,9 +396,9 @@ export const LeadForm = ({
               id="lead-label-comment"
               className="inline-flex items-center gap-2 text-sm sm:text-base font-bold text-[color:var(--ink)] py-1 px-2.5"
             >
-              <span>Коментар до проекту та першочергова задача</span>
+              <span>Коментар до проєкту та першочергова задача</span>
               <span className="text-[13px] font-medium text-[color:var(--muted)] uppercase tracking-wider">
-                Необов'язково
+                Необов’язково
               </span>
               {Se.trim() && (
                 <span className="text-[13px] font-semibold text-[color:var(--accent-green)] bg-[color:var(--tint)] px-2 py-0.5 rounded-full border border-[color:var(--card-border)]">
@@ -413,7 +413,7 @@ export const LeadForm = ({
               rows={3}
               value={Se}
               onChange={(Z) => he(Z.target.value)}
-              placeholder="Коротко опишіть проект, поточні вузькі місця або задачі, які потрібно автоматизувати..."
+              placeholder="Коротко опишіть проєкт, поточні вузькі місця або задачі, які потрібно автоматизувати..."
               className="w-full bg-[color:var(--card)] border border-[color:var(--card-border)] rounded-xl p-4 text-sm sm:text-base text-[color:var(--ink)] placeholder:text-[color:var(--muted)] focus:outline-none focus:border-[color:var(--accent-green)] focus:ring-1 focus:ring-[color:var(--card-border)] transition-all shadow-xs leading-relaxed resize-y"
             />
           </div>
@@ -425,7 +425,7 @@ export const LeadForm = ({
           >
             <span>Звідки ви про нас дізналися?</span>
             <span className="text-[13px] font-medium text-[color:var(--muted)] uppercase tracking-wider">
-              Необов'язково
+              Необов’язково
             </span>
           </label>
           <input
