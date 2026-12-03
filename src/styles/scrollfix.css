@@ -24,5 +24,13 @@ html body button[aria-label^="Перейти до картки"]:not(#_):not(#__
   box-sizing:border-box !important;flex:none !important;border-radius:50% !important;position:relative}
 html body button[aria-label^="Перейти до картки"]:not(#_):not(#__):not(#___):not(#____)::after{content:"";position:absolute;inset:-9px}
 
-/* Підпис «Ваша CRM» у схемі порівняння: наш синій замість помаранчевого, щоб не виглядав як активна кнопка */
-html body .pbx-crm-tag:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9){background:#1B2E8C !important;color:#FFFFFF !important;border-color:#1B2E8C !important}
+/* Підпис «Ваша CRM» у схемі порівняння: білий чіп із синім текстом і блакитною рамкою, як чіпи ніш («Послуги», «Виробництво») */
+html body .pbx-crm-tag:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9){background:#FFFFFF !important;color:#1B2E8C !important;border:1.5px solid #C5CCFF !important;box-shadow:0 1px 0 rgba(197,204,255,.6) !important}
+
+/* Крапки каруселі: проміжок між ними (padding прибрано, тож задаємо gap явно) */
+html body div:has(> button[aria-label^="Перейти до картки"]):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6){gap:12px !important}
+
+/* Соціальний доказ (220+ / 90% / 10+) ближче до схеми: менший верхній відступ секції на десктопі/планшеті */
+@media (min-width:768px){
+  html body main #stats-section:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10):not(#a11):not(#a12){padding-top:32px !important}
+}
