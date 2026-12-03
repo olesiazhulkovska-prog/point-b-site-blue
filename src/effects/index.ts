@@ -47,3 +47,4 @@ import "../styles/touch.css";
 import "../styles/scrollfix.css";
 import "./iosAltBrowser";
 import "../utils/analytics";
+import "./gaEvents";
