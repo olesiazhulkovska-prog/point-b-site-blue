@@ -999,6 +999,18 @@ export const Gp = [
 ];
 export const C_cq = () => {
   const [n, s] = React.useState(3);
+  const rootRef = React.useRef(null);
+  const [vis, setVis] = React.useState(true);
+  React.useEffect(() => {
+    const el = rootRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(
+      (es) => setVis(es[es.length - 1].isIntersecting),
+      { rootMargin: "100px 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   React.useEffect(() => {
     var d;
     if (
@@ -1006,9 +1018,10 @@ export const C_cq = () => {
       d.call(window, "(prefers-reduced-motion: reduce)").matches
     )
       return;
+    if (!vis) return;
     const i = setInterval(() => s((x) => x + 1), 2600);
     return () => clearInterval(i);
-  }, []);
+  }, [vis]);
   const o = Array.from(
     {
       length: 4,
@@ -1016,7 +1029,7 @@ export const C_cq = () => {
     (i, d) => Gp[(n - d + Gp.length * 10) % Gp.length],
   );
   return (
-    <div className="rounded-2xl p-4 font-manrope" style={Am}>
+    <div ref={rootRef} className="rounded-2xl p-4 font-manrope" style={Am}>
       <div className="flex items-center justify-between mb-3">
         <span className="text-[14px] font-mono uppercase tracking-wider text-[color:var(--accent-green)]">
           Потік заявок

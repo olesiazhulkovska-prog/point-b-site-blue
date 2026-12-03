@@ -25,6 +25,7 @@
     w.className = "pbx-vortex";
     w.setAttribute("aria-hidden", "true");
     var cv = document.createElement("canvas");
+    cv.dataset.dpr = "1";
     w.appendChild(cv);
     c.insertBefore(w, c.firstChild);
     st.w = w;
