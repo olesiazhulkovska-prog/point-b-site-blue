@@ -257,7 +257,7 @@ export const Header = () => {
                 className="group flex items-center gap-4 cursor-pointer text-[#F4F7FF] font-manrope text-[19px] font-medium lowercase whitespace-nowrap"
               >
                 <span>залишити заявку</span>
-                <span className="grid place-items-center w-12 h-12 rounded-[8px] bg-[color:var(--accent)] transition-transform group-hover:-translate-y-0.5">
+                <span className="grid place-items-center w-12 h-12 rounded-[8px] bg-[color:var(--accent)] pbx-hdr-tile">
                   <ArrowUpRight className="w-5 h-5 text-[#FFFFFF]" />
                 </span>
               </button>
