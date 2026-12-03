@@ -21,6 +21,12 @@
     }
     if (Date.now() < settleUntil) last = "";
     var g = document.querySelector(".hero-graph");
+    /* схема далеко за екраном: розміри прихованих блоків нульові, формула дає мінімум k=.55 і після повернення вона «стрибає» зменшеною.
+       Не міряємо, поки блок не поблизу екрана, — лишається останній коректний масштаб. */
+    if (g) {
+      var gr = g.getBoundingClientRect();
+      if (gr.bottom < -innerHeight * 0.6 || gr.top > innerHeight * 1.6) return;
+    }
     if (innerWidth < 1025) {
       var bx0 = W.querySelector("div.md\\:block");
       if (bx0 && bx0.dataset.pbAr !== undefined) {
