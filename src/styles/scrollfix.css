@@ -4,3 +4,16 @@ html.pbx-sda :is(.pb-rv,.pbx-sd):not(#hero-dark *):not(#_):not(#__){
 html.pbx-sda [data-rv-f]:not(#_):not(#__){animation-range:cover 2% cover min(14%,130px) !important}
 html.pbx-sda .pbx-w>i:not(#_):not(#__),html.pbx-sda [data-rv="in"] .pbx-w>i:not(#_):not(#__){
   animation-range:cover calc(0% + min(var(--i,0)*.8%,7%)) cover calc(11% + min(var(--i,0)*.8%,7%)) !important}
+
+/* Hero-кнопки: без підстрибування (translateY давав «дриготіння» тексту) і без різкого #2F4BFF.
+   Hover = м'яка зміна відтінку + стрілка зсувається в кружку. Розмір і позиція кнопки не змінюються. */
+html body :is(#hero-services-btn,#hero-cases-btn):not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______){
+  transition:background-color .22s ease,border-color .22s ease !important;transform:none !important}
+html body :is(#hero-services-btn,#hero-cases-btn):hover:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______){transform:none !important}
+html body #hero-services-btn:hover:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______){background:#FFA23D !important}
+html body #hero-cases-btn:hover:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______){background:#1A1A66 !important;border-color:rgba(201,211,255,.75) !important}
+html body :is(#hero-services-btn,#hero-cases-btn):not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) > span:last-child svg{
+  transition:transform .22s ease !important;transform:rotate(45deg) !important}
+html body :is(#hero-services-btn,#hero-cases-btn):hover:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) > span:last-child svg{
+  transform:translate(3px,-3px) rotate(45deg) !important}
+html body :is(#hero-services-btn,#hero-cases-btn):hover:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) > span:last-child{transform:none !important;translate:none !important}
