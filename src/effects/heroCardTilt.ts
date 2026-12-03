@@ -106,5 +106,9 @@
       setTimeout(f, 600);
     }
   )(pick);
-  setInterval(pick, 1500);
+  var n2 = 0,
+    iv2 = setInterval(function () {
+      pick();
+      if (++n2 >= 10) clearInterval(iv2);
+    }, 1500);
 })();

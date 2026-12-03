@@ -25,7 +25,11 @@
   [200, 800, 2000, 4000].forEach(function (t) {
     setTimeout(m, t);
   });
-  setInterval(m, 1500);
+  var n1 = 0,
+    iv1 = setInterval(function () {
+      m();
+      if (++n1 >= 8) clearInterval(iv1);
+    }, 1500);
   try {
     document.fonts && document.fonts.ready.then(m);
   } catch (e) {}

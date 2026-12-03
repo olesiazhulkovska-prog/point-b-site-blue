@@ -129,12 +129,15 @@
       W.style.removeProperty("translate");
       W.style.removeProperty("transform-origin");
     }
+    lastK = k;
     last = innerWidth + "x" + innerHeight + "|" + W.scrollHeight;
   }
   __pbxTick(fit);
   /* самолікування: раз на 2 с скидаємо кеш, щоб одноразовий хибний замір не лишався назавжди */
+  var lastK = 1;
   setInterval(function () {
-    last = "";
+    /* скидаємо кеш лише коли схема «застрягла» на мінімумі (k≈.55) — інакше зайвий перемір кожні 2 с */
+    if (lastK < 0.6) last = "";
   }, 2000);
   addEventListener("resize", function () {
     last = "";
