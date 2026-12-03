@@ -88,8 +88,10 @@
     /* perf: phase 0 restores, phase 1 only READS styles, phase 2 WRITES - one style recalc instead of one per element */
     var todo = [];
     for (var n0 = 0; n0 < all.length; n0++) {
-      var e0 = all[n0],
-        t0 = e0.tagName;
+      var e0 = all[n0];
+      /* perf: уже оброблені (або свідомо пропущені) для цього розміру вікна відсіюємо першими — без closest() і перевірок тегів на кожному прогоні */
+      if (seen.get(e0) === key) continue;
+      var t0 = e0.tagName;
       if (
         t0 === "SCRIPT" ||
         t0 === "STYLE" ||
