@@ -191,7 +191,7 @@ export const CustomCrmCompareDiagram = ({ svc: SV }) => {
         <div>
           <div className="mb-2 flex items-baseline justify-between">
             <span
-              className="font-mono text-[14px] uppercase tracking-wider"
+              className="pbx-crm-tag font-mono text-[14px] uppercase tracking-wider"
               style={{
                 color: diagramPalette.gold,
               }}

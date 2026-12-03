@@ -17,3 +17,12 @@ html body :is(#hero-services-btn,#hero-cases-btn):not(#_):not(#__):not(#___):not
 html body :is(#hero-services-btn,#hero-cases-btn):hover:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) > span:last-child svg{
   transform:translate(3px,-3px) rotate(45deg) !important}
 html body :is(#hero-services-btn,#hero-cases-btn):hover:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) > span:last-child{transform:none !important;translate:none !important}
+
+/* Крапки каруселі: точні круги 10×10 (глобальний padding кнопок робив їх овалами); зона натискання — через ::after */
+html body button[aria-label^="Перейти до картки"]:not(#_):not(#__):not(#___):not(#____){
+  width:10px !important;height:10px !important;min-width:0 !important;min-height:0 !important;padding:0 !important;
+  box-sizing:border-box !important;flex:none !important;border-radius:50% !important;position:relative}
+html body button[aria-label^="Перейти до картки"]:not(#_):not(#__):not(#___):not(#____)::after{content:"";position:absolute;inset:-9px}
+
+/* Підпис «Ваша CRM» у схемі порівняння: наш синій замість помаранчевого, щоб не виглядав як активна кнопка */
+html body .pbx-crm-tag:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9){background:#1B2E8C !important;color:#FFFFFF !important;border-color:#1B2E8C !important}

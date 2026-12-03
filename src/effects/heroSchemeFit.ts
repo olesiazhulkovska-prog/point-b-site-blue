@@ -65,7 +65,8 @@
       var ds = document.querySelector(".hero-graph > .pb-hero-desc"),
         dB =
           ds && ds.offsetParent ? ds.getBoundingClientRect().bottom - gt + 14 : 0,
-        topLim = Math.max(100, dB),
+        /* опис не може «з'їсти» більше ~30% висоти екрана: хибний замір під час анімацій давав k=.55 і схема застрягала зменшеною */
+        topLim = Math.min(Math.max(100, dB), innerHeight * 0.3),
         botLim = innerHeight - 22,
         need = lb - cardTop,
         avail = botLim - topLim;
@@ -125,6 +126,10 @@
     last = innerWidth + "x" + innerHeight + "|" + W.scrollHeight;
   }
   __pbxTick(fit);
+  /* самолікування: раз на 2 с скидаємо кеш, щоб одноразовий хибний замір не лишався назавжди */
+  setInterval(function () {
+    last = "";
+  }, 2000);
   addEventListener("resize", function () {
     last = "";
     setTimeout(fit, 60);
