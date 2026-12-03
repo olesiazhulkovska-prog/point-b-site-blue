@@ -1,6 +1,7 @@
 // @ts-nocheck
 (function () {
   "use strict";
+  if (window.__pbxLite && window.__pbxLite.trail) return;
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   if (!matchMedia("(hover:hover) and (pointer:fine)").matches) return;
   var COUNT = 30,

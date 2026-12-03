@@ -1,5 +1,6 @@
 // @ts-nocheck
 (function () {
+  if (window.__pbxLite && window.__pbxLite.vortex) return;
   var d = 0;
   function go() {
     if (d) return;

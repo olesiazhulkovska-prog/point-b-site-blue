@@ -1,5 +1,6 @@
 // @ts-nocheck
 (function () {
+  if (window.__pbxLite && window.__pbxLite.vortex) return;
   var st = {};
   function size() {
     var c = document.querySelector("#cta-section"),

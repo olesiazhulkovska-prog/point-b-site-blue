@@ -1,5 +1,6 @@
 // @ts-nocheck
 (function () {
+  if (window.__pbxLite && window.__pbxLite.norm) return;
   var SP = [8, 12, 16, 24, 32, 48, 64, 80, 96];
   function snapSp(v) {
     if (v < 6) return v;
