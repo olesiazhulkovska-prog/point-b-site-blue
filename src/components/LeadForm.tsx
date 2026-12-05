@@ -5,6 +5,7 @@ import "./LeadForm.css";
 import React from "react";
 import { ArrowRight, LoaderCircle, X } from "lucide-react";
 import { useSite } from "../context/SiteContext";
+import { TG_URL } from "../data/data";
 export const Qk = (n) => {
   const s = n.startsWith("+380");
   let o = s ? n.slice(4).replace(/\D/g, "") : n.replace(/\D/g, "");
@@ -37,7 +38,7 @@ export const LeadForm = ({
     x = "Розкажіть коротко про ваш бізнес і задачу — підготуємо персональний план та розрахуємо орієнтовну вартість.",
   submitButtonText: p = "Отримати план автоматизації",
 }) => {
-  const { submitLead: f, navigateTo: b, closeLeadModal: y } = useSite(),
+  const { submitLead: f, navigateTo: b, closeLeadModal: y, contactInfo: pbC } = useSite(),
     [j, h] = React.useState(""),
     [A, U] = React.useState(""),
     [v, w] = React.useState(""),
@@ -80,8 +81,9 @@ export const LeadForm = ({
     [Re, G] = React.useState(""),
     [E, S] = React.useState(false),
     [O, I] = React.useState(""),
+    [pbFail, setPbFail] = React.useState(false),
     X = async (Z) => {
-      if ((Z.preventDefault(), I(""), !j.trim())) {
+      if ((Z.preventDefault(), I(""), setPbFail(false), !j.trim())) {
         I("Будь ласка, введіть своє ім’я");
         return;
       }
@@ -141,8 +143,9 @@ export const LeadForm = ({
           }, 300));
       } catch {
         (I(
-          "Виникла помилка під час відправки. Спробуйте ще раз або напишіть нам у Telegram.",
+          "Не вдалося надіслати заявку. Спробуйте ще раз або зв’яжіться з нами напряму:",
         ),
+          setPbFail(true),
           S(false));
       }
     };
@@ -444,6 +447,16 @@ export const LeadForm = ({
             className="max-w-2xl mx-auto p-4 rounded-2xl bg-red-50 border border-red-200 text-[13px] sm:text-sm text-red-700 font-medium text-center animate-in fade-in"
           >
             {O}
+            {pbFail && (
+              <span className="pb-lead-fallback">
+                <a href={pbC?.telegram || TG_URL} target="_blank" rel="noopener noreferrer">
+                  Написати в Telegram
+                </a>
+                {pbC?.phone && (
+                  <a href={`tel:${pbC.phone.replace(/[^+\d]/g, "")}`}>{pbC.phone}</a>
+                )}
+              </span>
+            )}
           </div>
         )}
         <div className="pt-4 text-center space-y-3">

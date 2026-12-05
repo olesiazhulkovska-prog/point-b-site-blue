@@ -720,17 +720,22 @@ export const SiteProvider = ({ children: n }) => {
         disc: window.__pbDisc || undefined,
       };
       v((O) => [S, ...O]);
+      let O;
       try {
-        const O = await fetch("/api/lead", {
+        O = await fetch("/api/lead", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
           },
           body: JSON.stringify(S),
         });
-        O.ok || console.warn("Заявку не вдалося передати в CRM:", O.status);
-      } catch (O) {
-        console.warn("Заявку не вдалося передати в CRM", O);
+      } catch (I) {
+        console.warn("Заявку не вдалося передати в CRM", I);
+        throw I;
+      }
+      if (!O.ok) {
+        console.warn("Заявку не вдалося передати в CRM:", O.status);
+        throw new Error("lead_failed");
       }
       return true;
     };
