@@ -44,8 +44,20 @@ export const saveLead = (lead) => write(`${LEADS}${String(1e13 - Date.now()).pad
 
 export async function readLeads(limit = 100) {
   const { blobs, hasMore } = await list({ prefix: LEADS, limit });
-  const leads = (await Promise.all(blobs.map((b) => read(b.url).catch(() => null)))).filter(Boolean);
+  const leads = (await Promise.all(blobs.map(async (b) => {
+    const lead = await read(b.url).catch(() => null);
+    return lead && { ...lead, ref: b.pathname };
+  }))).filter(Boolean);
   return { leads, hasMore: !!hasMore, unreadable: blobs.length - leads.length };
+}
+
+// Видалення заявки назавжди (запит людини про видалення її даних).
+export async function deleteLead(ref) {
+  if (!ref.startsWith(LEADS) || !ref.endsWith('.bin')) return false;
+  const blob = (await list({ prefix: ref, limit: 1 })).blobs.find((b) => b.pathname === ref);
+  if (!blob) return false;
+  await del(blob.url);
+  return true;
 }
 
 const keyBlobs = async () => (await list({ prefix: KEY, limit: 100 })).blobs.sort((a, b) => (a.pathname < b.pathname ? 1 : -1));

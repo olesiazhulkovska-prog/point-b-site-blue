@@ -58,6 +58,22 @@ export const AdminLeads = () => {
   const [busy, setBusy] = React.useState(false);
   const [note, setNote] = React.useState<{ ok: boolean; text: string } | null>(null);
 
+  const [confirmRef, setConfirmRef] = React.useState("");
+  const [deleting, setDeleting] = React.useState(false);
+  const [deleteError, setDeleteError] = React.useState("");
+
+  const remove = async (ref: string) => {
+    setDeleting(true);
+    setDeleteError("");
+    const r = await adminApi("deleteLead", { ref });
+    setDeleting(false);
+    // 404: заявку вже видалено (наприклад, з іншої вкладки).
+    if (r.status === 200 || r.data.error === "lead_not_found") {
+      setLeads((list) => list?.filter((l) => l.ref !== ref) ?? null);
+      setConfirmRef("");
+    } else setDeleteError(errorText(r.status, r.data.error));
+  };
+
   const load = React.useCallback(async () => {
     setLeads(null);
     setListError("");
@@ -132,7 +148,7 @@ export const AdminLeads = () => {
         <div>
           <h3 className="text-lg font-bold text-neutral-950">Журнал заявок</h3>
           <p className="text-xs text-neutral-600 mt-0.5">
-            Усі заявки з форм сайту, зокрема ті, що не дійшли в keyCRM.
+            Усі заявки з форм сайту, зокрема ті, що не дійшли в keyCRM. Видалення тут не прибирає картку в keyCRM.
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -186,6 +202,41 @@ export const AdminLeads = () => {
                     <strong>{label}:</strong> {l[k]}
                   </div>
                 ))}
+              </div>
+              <div className="flex flex-wrap items-center gap-2 border-t border-neutral-100 pt-3">
+                {confirmRef === l.ref ? (
+                  <>
+                    <span className="text-xs text-neutral-700 w-full">Видалити назавжди? Відновити не вийде.</span>
+                    <button
+                      type="button"
+                      disabled={deleting}
+                      onClick={() => remove(l.ref)}
+                      className="rounded-lg border border-red-400 bg-red-100 text-red-800 px-3 py-1.5 text-xs font-bold disabled:opacity-50 cursor-pointer"
+                    >
+                      {deleting ? "Видаляємо…" : "Так, видалити"}
+                    </button>
+                    <button
+                      type="button"
+                      disabled={deleting}
+                      onClick={() => setConfirmRef("")}
+                      className="rounded-lg border border-neutral-300 text-neutral-800 px-3 py-1.5 text-xs font-semibold cursor-pointer"
+                    >
+                      Скасувати
+                    </button>
+                    {deleteError && <span role="alert" className="text-xs text-red-700 w-full">{deleteError}</span>}
+                  </>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setConfirmRef(l.ref);
+                      setDeleteError("");
+                    }}
+                    className="rounded-lg border border-neutral-300 text-neutral-800 px-3 py-1.5 text-xs font-semibold cursor-pointer"
+                  >
+                    Видалити
+                  </button>
+                )}
               </div>
             </div>
           ))}

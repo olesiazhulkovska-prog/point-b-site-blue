@@ -9,3 +9,4 @@
 /* Запасні контакти, коли заявка не відправилась */
 .pb-lead-fallback { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; margin-top: 8px; }
 .pb-lead-fallback a { font-weight: 700; text-decoration: underline; padding: 4px 0; }
+.pb-lead-policy { color: inherit; text-decoration: underline; text-underline-offset: 3px; }

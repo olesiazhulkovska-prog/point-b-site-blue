@@ -258,13 +258,6 @@ export const SiteProvider = ({ children: n }) => {
       } catch {}
       return Pr;
     }),
-    [U, v] = React.useState(() => {
-      try {
-        const E = localStorage.getItem(Bt.SUBMISSIONS);
-        if (E) return JSON.parse(E);
-      } catch {}
-      return [];
-    }),
     [w, k] = React.useState(false),
     [R, H] = React.useState("Впровадження keyCRM");
   (React.useEffect(() => {
@@ -307,12 +300,11 @@ export const SiteProvider = ({ children: n }) => {
       }
     }, [h]),
     React.useEffect(() => {
+      // Раніше копії заявок лишались у браузері відвідувача — прибираємо їх.
       try {
-        localStorage.setItem(Bt.SUBMISSIONS, JSON.stringify(U));
-      } catch (E) {
-        console.error(E);
-      }
-    }, [U]));
+        localStorage.removeItem(Bt.SUBMISSIONS);
+      } catch {}
+    }, []));
   const F = (E) => {
       let S = E.replace(/^#\/?/, "").replace(/^\//, "");
       if (!S || S === "index" || S === "index.html")
@@ -719,7 +711,6 @@ export const SiteProvider = ({ children: n }) => {
         ref: window.__pbRef || undefined,
         disc: window.__pbDisc || undefined,
       };
-      v((O) => [S, ...O]);
       let O;
       try {
         O = await fetch("/api/lead", {
@@ -750,7 +741,6 @@ export const SiteProvider = ({ children: n }) => {
         industries: f,
         serviceScreenshots: y,
         contactInfo: h,
-        submissions: U,
         isLeadModalOpen: w,
         openLeadModal: ee,
         closeLeadModal: B,

@@ -1,9 +1,9 @@
 // Vercel Serverless Function для адмінки: журнал заявок і ключ API keyCRM.
-//   POST /api/admin {login, password, action: "leads" | "keyStatus" | "setKey", key?}
+//   POST /api/admin {login, password, action: "leads" | "deleteLead" | "keyStatus" | "setKey", ref?, key?}
 // Пароль і email — ті самі, що для /api/cases (ADMIN_PASSWORD, ADMIN_LOGINS).
 // Повний ключ keyCRM назад у браузер не віддається — лише останні 4 символи.
 import { createHash, timingSafeEqual } from 'node:crypto';
-import { hasStore, readLeads, readCrmKey, saveCrmKey } from './_lib/secure.js';
+import { hasStore, readLeads, deleteLead, readCrmKey, saveCrmKey } from './_lib/secure.js';
 
 const sha = (v) => createHash('sha256').update(String(v ?? '')).digest();
 
@@ -39,6 +39,10 @@ export default async function handler(req, res) {
 
   try {
     if (body.action === 'leads') return res.status(200).json({ ok: true, ...(await readLeads()) });
+    if (body.action === 'deleteLead') {
+      const done = await deleteLead(String(body.ref ?? ''));
+      return done ? res.status(200).json({ ok: true }) : res.status(404).json({ ok: false, error: 'lead_not_found' });
+    }
     if (body.action === 'keyStatus') return res.status(200).json({ ok: true, ...(await keyStatus()) });
     if (body.action === 'setKey') {
       const key = String(body.key ?? '').trim();
