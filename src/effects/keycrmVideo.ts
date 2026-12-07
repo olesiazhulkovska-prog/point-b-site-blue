@@ -157,6 +157,7 @@
                     H = !1,
                     E = matchMedia("(prefers-reduced-motion: reduce)").matches;
                   /* крапки-перемикачі: можна повернутись до будь-якої панелі; пауза при наведенні */
+                  var SETTLED = [3.2, 4.6, 4.2, 3, 2.4];
                   var dw = a.getElementById("dots");
                   if (dw) {
                     dw.style.cssText = "position:absolute;left:0;right:0;top:0;display:flex;justify-content:center;gap:2px;transition:top .45s ease";
@@ -169,7 +170,8 @@
                       dt.style.cssText = "width:10px;height:10px;border-radius:50%;background:rgba(201,211,255,.45);transition:background .3s";
                       bt.appendChild(dt);
                       bt.addEventListener("click", function () {
-                        k = c[j];
+                        /* одразу показуємо панель у «зібраному» вигляді (а не порожній першій кадр), далі вона грає як зазвичай */
+                        k = c[j] + SETTLED[j];
                         y(k);
                       });
                       dw.appendChild(bt);
@@ -178,8 +180,9 @@
                   }
                   var sbx = a.querySelector(".stagebox");
                   if (sbx) {
-                    sbx.addEventListener("mouseenter", function () { H = !0; });
-                    sbx.addEventListener("mouseleave", function () { H = !1; });
+                    /* пауза лише для миші; на дотик (телефон) «наведення» залипає і гальмувало б анімацію назавжди */
+                    sbx.addEventListener("pointerenter", function (ev) { if (ev.pointerType === "mouse") H = !0; });
+                    sbx.addEventListener("pointerleave", function () { H = !1; });
                   }
                   function z(a) {
                     (w &&

@@ -89,7 +89,7 @@ export function AiAgentHeroScene({ steps: STEPS = AI_HERO_STEPS }: { steps?: Her
   const done = n >= cur.text.length;
 
   return (
-    <div className="pbh" ref={ref} onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+    <div className="pbh" ref={ref} onPointerEnter={(e) => { if (e.pointerType === "mouse") setPaused(true); }} onPointerLeave={() => setPaused(false)}>
       <ul className="pbh-sr">
         {STEPS.map((s) => (
           <li key={s.tab}>

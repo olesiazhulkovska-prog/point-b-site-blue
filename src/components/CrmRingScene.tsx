@@ -100,7 +100,7 @@ export function CrmRingScene() {
   const shown = p > N ? "" : full.slice(0, n);
 
   return (
-    <div className="pbr" ref={ref} onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+    <div className="pbr" ref={ref} onPointerEnter={(e) => { if (e.pointerType === "mouse") setPaused(true); }} onPointerLeave={() => setPaused(false)}>
       <ul className="pbr-sr">
         {MODULES.map((m) => (
           <li key={m.title}>
