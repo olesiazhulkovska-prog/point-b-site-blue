@@ -69,7 +69,8 @@ html body:not(:has(#hero-dark)) main .pb-band--light h2 + p:not(#_):not(#__):not
   .pb-hero > div:not(#_):not(#__){gap:1.25rem}
   .pb-hero .pb-hero-media:not(#_):not(#__){order:-1}
   .pb-hero .pb-hero-media.pb-hero-media--after:not(#_):not(#__):not(#___){order:0}
-  .pb-hero:has(.pb-hero-media--after):not(#_):not(#__){padding-top:1.75rem;padding-bottom:.5rem}
+  .pb-hero:has(.pb-hero-media--after):not(#_):not(#__){padding-top:1.75rem;padding-bottom:.75rem}
+  html body .pb-hero .pb-hero-media.pb-hero-media--after:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin-bottom:0!important}
   .pb-hero #pb-why-cards.pb-hero-media:not(#_):not(#__){margin-top:48px}
   .pb-hero .pb-hero-cta:not(#_):not(#__){margin-top:8px}
 }
