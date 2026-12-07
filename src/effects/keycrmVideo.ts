@@ -1,7 +1,7 @@
 // @ts-nocheck
 !(function () {
   function a() {
-    if (0 === location.hash.indexOf("#/keycrm")) {
+    if (0 === window.pbHash().indexOf("#/keycrm")) {
       var a = document.querySelector("h1");
       if (a) {
         var n = a.closest("section");
@@ -175,8 +175,8 @@
     "html body [data-pb-kv]:not(#_):not(#__):not(#___){box-shadow:none !important;filter:none !important;background:transparent !important}[data-pb-kv]{padding:0 !important;border:0 !important;box-shadow:none !important;background:transparent !important;overflow:visible !important}[data-pb-kv]>div:not(.pb-kv-host){display:none !important}"),
     document.head.appendChild(n),
     new MutationObserver(function () {
-      0 === location.hash.indexOf("#/keycrm") && a();
+      0 === window.pbHash().indexOf("#/keycrm") && a();
     }).observe(document.documentElement, { childList: !0, subtree: !0 }),
-    window.addEventListener("hashchange", a),
+    window.addEventListener("pb:route", a),
     a());
 })();

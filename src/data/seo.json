@@ -1,0 +1,53 @@
+{
+  "index": {
+    "title": "Point B Group — впровадження keyCRM, AI-боти та автоматизація бізнесу",
+    "description": "Впровадження keyCRM, AI-боти для Instagram і Telegram, власні CRM-системи та наскрізна аналітика для бізнесу. Point B Group — офіційний партнер keyCRM."
+  },
+  "keycrm": {
+    "title": "Впровадження keyCRM під ключ — Point B Group",
+    "description": "Впровадження та налаштування keyCRM для вашого бізнесу: воронки, інтеграції, автоматизація замовлень. Point B Group — офіційний партнер keyCRM."
+  },
+  "ai-bots": {
+    "title": "AI-боти для Instagram і Telegram — Point B Group",
+    "description": "AI-боти для Instagram і Telegram: обробка звернень клієнтів, передача лідів у CRM та автоматизація комунікації. Point B Group."
+  },
+  "analytics": {
+    "title": "Власна CRM-система під ваш бізнес — Point B Group",
+    "description": "Розробка власної CRM-системи під процеси вашого бізнесу, коли типових рішень уже недостатньо. Point B Group."
+  },
+  "cases": {
+    "title": "Кейси впровадження — Point B Group",
+    "description": "Кейси Point B Group: як компанії впроваджували keyCRM, AI-боти та автоматизацію процесів."
+  },
+  "about": {
+    "title": "Про компанію — Point B Group",
+    "description": "Point B Group — офіційний партнер keyCRM. Хто ми і як працюємо над впровадженням CRM, AI-ботів та автоматизації бізнесу."
+  },
+  "contact": {
+    "title": "Контакти — Point B Group",
+    "description": "Звʼяжіться з Point B Group: телефон, email, Telegram і форма заявки на консультацію щодо keyCRM, AI-ботів та автоматизації."
+  },
+  "privacy": {
+    "title": "Політика конфіденційності — Point B Group",
+    "description": "Політика конфіденційності та обробки персональних даних Point B Group."
+  },
+  "thank-you": {
+    "title": "Дякуємо за звернення — Point B Group",
+    "description": "Дякуємо за звернення до Point B Group.",
+    "noindex": true
+  },
+  "admin": {
+    "title": "Адмін-панель — Point B Group",
+    "description": "Адмін-панель Point B Group.",
+    "noindex": true
+  },
+  "__case": {
+    "title": "Кейс впровадження — Point B Group",
+    "description": "Кейс Point B Group: як компанія впровадила keyCRM, AI-боти та автоматизацію процесів."
+  },
+  "__404": {
+    "title": "Сторінку не знайдено — Point B Group",
+    "description": "Цю сторінку не знайдено.",
+    "noindex": true
+  }
+}

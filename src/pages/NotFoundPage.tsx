@@ -236,7 +236,7 @@ export const NotFoundPage = () => {
         <p className="nf-desc">Цю сторінку не знайдено. Але ми знаємо, як повернути вас у правильну точку</p>
         <a
           ref={btn}
-          href="#/"
+          href="/"
           className="nf-cta"
           onClick={go}
           onMouseEnter={point}

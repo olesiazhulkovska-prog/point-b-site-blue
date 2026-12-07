@@ -18,7 +18,7 @@
   }
   if (window.__pbxTick) window.__pbxTick(f);
   addEventListener("resize", f);
-  addEventListener("hashchange", function () {
+  addEventListener("pb:route", function () {
     setTimeout(f, 300);
   });
 })();

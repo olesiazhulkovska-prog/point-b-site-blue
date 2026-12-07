@@ -4,8 +4,7 @@ const CONSENT_KEY = "point_b_cookie_consent";
 let started = false;
 
 function pagePath(): string {
-  // hash routing: /#/about -> /about
-  const h = location.hash.replace(/^#/, "");
+  const h = (window as any).pbHash().replace(/^#/, "");
   return h && h !== "/" ? h : "/";
 }
 
@@ -35,7 +34,7 @@ export function enableAnalytics() {
   document.head.appendChild(s);
   sendPageView();
   let last = pagePath();
-  window.addEventListener("hashchange", () => {
+  window.addEventListener("pb:route", () => {
     const p = pagePath();
     if (p === last) return;
     last = p;

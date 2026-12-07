@@ -50,7 +50,7 @@ export function ServiceStairs({ items }: { items: string[] }) {
   const [calm, setCalm] = React.useState(false);
   const [botOn, setBotOn] = React.useState(() => {
     try {
-      return /^#\/(keycrm|ai-bots|analytics)/.test(location.hash);
+      return /^#\/(keycrm|ai-bots|analytics)/.test((window as any).pbHash());
     } catch {
       return false;
     }
@@ -149,7 +149,7 @@ export function ServiceStairs({ items }: { items: string[] }) {
       publish();
       setBotOn(
         !!(window as any).__pbStairsBot ||
-          (/^#\/(keycrm|ai-bots|analytics)/.test(location.hash) && !(window as any).__pbBotWhy),
+          (/^#\/(keycrm|ai-bots|analytics)/.test((window as any).pbHash()) && !(window as any).__pbBotWhy),
       );
     }, 400);
     window.addEventListener("scroll", publish, { passive: true });

@@ -28,7 +28,7 @@
   addEventListener("scroll", chk, { passive: true });
   addEventListener("resize", chk, { passive: true });
   addEventListener("load", chk);
-  addEventListener("hashchange", function () {
+  addEventListener("pb:route", function () {
     setTimeout(chk, 300);
   });
 })();

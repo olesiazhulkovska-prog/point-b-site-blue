@@ -4,13 +4,13 @@
 
 ## Сторінки
 - [Головна](https://www.pointb-group.com/): що ми робимо, послуги, відгуки, форма заявки
-- [Впровадження keyCRM](https://www.pointb-group.com/#/keycrm): як проходить впровадження keyCRM
-- [AI-боти](https://www.pointb-group.com/#/ai-bots): AI-боти для Instagram і Telegram
-- [Аналітика](https://www.pointb-group.com/#/analytics): наскрізна аналітика бізнесу
-- [Кейси](https://www.pointb-group.com/#/cases): виконані проєкти
-- [Про компанію](https://www.pointb-group.com/#/about): хто ми і як працюємо
-- [Контакти](https://www.pointb-group.com/#/contact): звʼязок з командою
-- [Політика конфіденційності](https://www.pointb-group.com/#/privacy)
+- [Впровадження keyCRM](https://www.pointb-group.com/keycrm): як проходить впровадження keyCRM
+- [AI-боти](https://www.pointb-group.com/ai-bots): AI-боти для Instagram і Telegram
+- [Аналітика](https://www.pointb-group.com/analytics): наскрізна аналітика бізнесу
+- [Кейси](https://www.pointb-group.com/cases): виконані проєкти
+- [Про компанію](https://www.pointb-group.com/about): хто ми і як працюємо
+- [Контакти](https://www.pointb-group.com/contact): звʼязок з командою
+- [Політика конфіденційності](https://www.pointb-group.com/privacy)
 
 ## Контакти
 - Email: point.b.here@gmail.com

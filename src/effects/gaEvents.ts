@@ -19,7 +19,7 @@
   var io = null;
 
   function path() {
-    var h = location.hash.replace(/^#/, "");
+    var h = window.pbHash().replace(/^#/, "");
     return h && h !== "/" ? h : "/";
   }
   function flush() {
@@ -115,7 +115,7 @@
     flush();
   }, 2000);
   watch();
-  addEventListener("hashchange", function () {
+  addEventListener("pb:route", function () {
     setTimeout(watch, 800);
   });
 })();

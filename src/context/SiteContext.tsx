@@ -43,7 +43,7 @@ export const Eo = (n) => ({
 export const SiteProvider = ({ children: n }) => {
   const [s, o] = React.useState(() => {
       try {
-        let S = location.hash.replace(/^#\/?/, "").replace(/^\//, "");
+        let S = window.pbHash().replace(/^#\/?/, "").replace(/^\//, "");
         S.endsWith(".html") && (S = S.replace(".html", ""));
         if (!S || S === "index") return "index";
         if (S === "case-template") return "cases";
@@ -68,7 +68,7 @@ export const SiteProvider = ({ children: n }) => {
     }),
     [i, d] = React.useState(() => {
       try {
-        let S = location.hash.replace(/^#\/?/, "").replace(/^\//, "");
+        let S = window.pbHash().replace(/^#\/?/, "").replace(/^\//, "");
         S.endsWith(".html") && (S = S.replace(".html", ""));
         if (S.startsWith("case/")) return S.replace("case/", "");
         if (S.startsWith("case-") && S !== "case-template") return S;
@@ -369,7 +369,9 @@ export const SiteProvider = ({ children: n }) => {
             behavior: "smooth",
           }));
       try {
-        window.history.pushState({}, "", `#/${E.replace(/^\//, "")}`);
+        const P = E.replace(/^#?\/?/, "").replace(/^index(\.html)?$/, "");
+        window.history.pushState({}, "", `/${P}${window.location.search}`);
+        window.pbRouteChanged();
       } catch {}
     };
   (React.useLayoutEffect(() => {
@@ -377,17 +379,15 @@ export const SiteProvider = ({ children: n }) => {
   }, [s, i]),
     React.useEffect(() => {
       const E = () => {
-        const S = window.location.hash,
+        const S = window.pbHash(),
           { page: O, slug: I } = F(S);
         (o(O), d(I));
       };
       return (
-        window.location.hash && E(),
-        window.addEventListener("hashchange", E),
+        window.location.pathname !== "/" && E(),
         window.addEventListener("popstate", E),
         () => {
-          (window.removeEventListener("hashchange", E),
-            window.removeEventListener("popstate", E));
+          window.removeEventListener("popstate", E);
         }
       );
     }, [x]));

@@ -482,7 +482,7 @@ export const LeadForm = ({
           </button>
           <p className="text-base text-[color:var(--muted)] max-w-md mx-auto leading-relaxed">
             Натискаючи на кнопку «{p}», ви погоджуєтеся на{" "}
-            <a href="/#/privacy" target="_blank" rel="noopener" className="pb-lead-policy">
+            <a href="/privacy" target="_blank" rel="noopener" className="pb-lead-policy">
               обробку персональних даних
             </a>
             .

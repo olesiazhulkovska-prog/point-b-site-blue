@@ -3,7 +3,7 @@
 import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
-const URL = process.env.URL || "http://localhost:4173/#/";
+const URL = process.env.URL || "http://localhost:4173/";
 const WIDTHS = [360, 390, 412];
 let fails = 0;
 const b = await chromium.launch();

@@ -2,7 +2,7 @@
 (function () {
   try {
     var d = document.documentElement,
-      hh = location.hash;
+      hh = window.pbHash();
     if (
       (hh === "" || hh === "#" || hh === "#/") &&
       !matchMedia("(prefers-reduced-motion: reduce)").matches

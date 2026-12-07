@@ -1,3 +1,4 @@
+import "./route";
 import "./liteFlags";
 import "./safari";
 import "./referral";

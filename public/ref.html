@@ -39,7 +39,7 @@ button.g{background:rgba(255,255,255,.1);color:#fff;font-weight:500;padding:8px 
 <label>% знижки для клієнта</label>
 <select id="d"><option value="">Без знижки</option><option value="5">5%</option><option value="10">10%</option><option value="15">15%</option></select>
 <label>Куди веде посилання</label>
-<select id="p"><option value="">Головна</option><option value="#/keycrm">keyCRM</option><option value="#/ai-bots">AI-боти</option><option value="#/analytics">Аналітика</option><option value="#/cases">Кейси</option><option value="#/about">Про нас</option><option value="#/contact">Контакти</option></select>
+<select id="p"><option value="">Головна</option><option value="keycrm">keyCRM</option><option value="ai-bots">AI-боти</option><option value="analytics">Аналітика</option><option value="cases">Кейси</option><option value="about">Про нас</option><option value="contact">Контакти</option></select>
 <div class="err" id="e"></div>
 <label>Готове посилання</label>
 <div class="out"><input id="o" readonly><button id="cp">Копіювати</button></div>
@@ -56,7 +56,7 @@ var $=function(i){return document.getElementById(i)},n=$('n'),c=$('c'),p=$('p'),
 function slug(s){return s.toLowerCase().split('').map(function(x){return x in T?T[x]:x}).join('').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40)}
 function build(){var v=c.value.trim();e.textContent='';if(!v){o.value='';return false}
 if(!RE.test(v)){o.value='';e.textContent='Код: 2–40 символів, лише a-z, 0-9, - та _';return false}
-o.value=B+'?ref='+v+($('d').value?'&disc='+$('d').value:'')+p.value;return true}
+o.value=B+p.value+'?ref='+v+($('d').value?'&disc='+$('d').value:'');return true}
 function load(){try{return JSON.parse(localStorage.getItem(K)||'[]')}catch(x){return[]}}
 function save(a){try{localStorage.setItem(K,JSON.stringify(a))}catch(x){}}
 function copy(t,b){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(function(){var i=document.createElement('input');i.value=t;document.body.appendChild(i);i.select();document.execCommand('copy');i.remove()});if(b){var s=b.textContent;b.textContent='Скопійовано ✓';setTimeout(function(){b.textContent=s},1400)}}

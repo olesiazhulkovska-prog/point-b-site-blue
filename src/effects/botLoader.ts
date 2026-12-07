@@ -2,7 +2,7 @@
 (function () {
   var d = 0;
   function home() {
-    var h = location.hash;
+    var h = window.pbHash();
     return !h || h === "#" || h === "#/" || h === "#/home" || h === "#/index";
   }
   function why(r) {
@@ -45,7 +45,7 @@
     return 0;
   }
   function go() {
-    if (d || !(home() || /^#\/(keycrm|ai-bots|analytics|cases|about)/.test(location.hash)) || weak()) return;
+    if (d || !(home() || /^#\/(keycrm|ai-bots|analytics|cases|about)/.test(window.pbHash())) || weak()) return;
     d = 1;
     var s = document.createElement("script");
     s.src = "point-b-bot.js?v=49";
@@ -65,12 +65,12 @@
   }
   if (document.readyState !== "loading") idle();
   else addEventListener("DOMContentLoaded", idle);
-  // навігація через pushState не викликає hashchange — перевіряємо маршрут раз на секунду
+  // навігація через pushState не викликає popstate — перевіряємо маршрут раз на секунду
   var poll = setInterval(function () {
     if (d) return clearInterval(poll);
     if (document.readyState === "complete" && !document.hidden) go();
   }, 1000);
-  addEventListener("hashchange", function () {
+  addEventListener("pb:route", function () {
     if (!d && document.readyState === "complete") idle();
   });
 })();
