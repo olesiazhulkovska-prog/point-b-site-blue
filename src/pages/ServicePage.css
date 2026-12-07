@@ -69,7 +69,7 @@ html body:not(:has(#hero-dark)) main .pb-band--light h2 + p:not(#_):not(#__):not
   .pb-hero > div:not(#_):not(#__){gap:1.25rem}
   .pb-hero .pb-hero-media:not(#_):not(#__){order:-1}
   .pb-hero .pb-hero-media.pb-hero-media--after:not(#_):not(#__):not(#___){order:0}
-  .pb-hero:has(.pb-hero-media--after):not(#_):not(#__){padding-top:1.75rem;padding-bottom:.75rem}
+  .pb-hero:has(.pb-hero-media--after):not(#_):not(#__){padding-top:1.75rem;padding-bottom:.25rem}
   html body .pb-hero .pb-hero-media.pb-hero-media--after:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin-bottom:0!important}
   .pb-hero #pb-why-cards.pb-hero-media:not(#_):not(#__){margin-top:48px}
   .pb-hero .pb-hero-cta:not(#_):not(#__){margin-top:8px}
@@ -117,3 +117,7 @@ html body .pb-lead div.flex.flex-wrap.gap-2\.5.items-center:not(#_):not(#__):not
 .pbxt:not(.pbxt--brand) .pbxt__t:not(#_):not(#__){flex-direction:row;align-items:center;gap:16px;padding:16px 20px 16px 16px;border-radius:18px}
 .pbxt:not(.pbxt--brand) .pbxt__i:not(#_):not(#__){flex:none;width:48px;height:48px;border-radius:14px}
 .pbxt:not(.pbxt--brand) .pbxt__x:not(#_):not(#__){min-width:0;overflow-wrap:anywhere}
+
+/* keyCRM: мінімум синього під крапками — падінг самої дуги-обгортки (за замовчуванням = --arc + 12px) */
+html body .pb-band--arch:has(.pb-hero-media--after):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding-bottom:6px!important}
+@media(min-width:1024px){html body .pb-band--arch:has(.pb-hero-media--after):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding-bottom:20px!important}}
