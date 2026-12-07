@@ -36,13 +36,15 @@ export const AI_HERO_STEPS: HeroStep[] = [
   },
 ];
 
-const HOLD_MS = 2600;
+/* готовий текст кроку лишається на екрані не менше 5 с; при наведенні миші перемикання стоїть */
+const HOLD_MS = 5000;
 
 export function AiAgentHeroScene({ steps: STEPS = AI_HERO_STEPS }: { steps?: HeroStep[] }) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(true);
   const [step, setStep] = useState(0);
   const [n, setN] = useState(0);
+  const [paused, setPaused] = useState(false);
   const reduce = useMemo(
     () => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches,
     [],
@@ -57,7 +59,7 @@ export function AiAgentHeroScene({ steps: STEPS = AI_HERO_STEPS }: { steps?: Her
   }, []);
 
   useEffect(() => {
-    if (!visible) return;
+    if (!visible || paused) return;
     const full = STEPS[step].text;
     if (reduce) {
       setN(full.length);
@@ -75,7 +77,7 @@ export function AiAgentHeroScene({ steps: STEPS = AI_HERO_STEPS }: { steps?: Her
       setN(0);
     }, HOLD_MS);
     return () => window.clearTimeout(t);
-  }, [visible, step, n, reduce]);
+  }, [visible, paused, step, n, reduce]);
 
   const jump = (i: number) => {
     setStep(i);
@@ -87,7 +89,7 @@ export function AiAgentHeroScene({ steps: STEPS = AI_HERO_STEPS }: { steps?: Her
   const done = n >= cur.text.length;
 
   return (
-    <div className="pbh" ref={ref}>
+    <div className="pbh" ref={ref} onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
       <ul className="pbh-sr">
         {STEPS.map((s) => (
           <li key={s.tab}>

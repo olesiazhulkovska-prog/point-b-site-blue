@@ -48,6 +48,7 @@ export function CrmRingScene() {
   // p: 0..N-1 = module being explained, N = assembled (final), N+1 = flying apart (restart)
   const [p, setP] = useState(N + 1);
   const [n, setN] = useState(0);
+  const [paused, setPaused] = useState(false);
   const reduce = useMemo(
     () => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches,
     [],
@@ -67,7 +68,7 @@ export function CrmRingScene() {
       setN(FINAL.text.length);
       return;
     }
-    if (!visible) return;
+    if (!visible || paused) return;
     if (p <= N) {
       const full = p < N ? MODULES[p].text : FINAL.text;
       if (n < full.length) {
@@ -80,7 +81,7 @@ export function CrmRingScene() {
           setP(p + 1);
           setN(0);
         },
-        p === N ? 4200 : 1500,
+        5000, /* готовий текст панелі лишається не менше 5 с */
       );
       return () => window.clearTimeout(t);
     }
@@ -89,7 +90,7 @@ export function CrmRingScene() {
       setN(0);
     }, p === N + 1 && n === 0 ? 1100 : 0);
     return () => window.clearTimeout(t);
-  }, [visible, p, n, reduce]);
+  }, [visible, paused, p, n, reduce]);
 
   const built = p >= N + 1 ? 0 : p >= N ? N : p + 1;
   const active = p < N ? p : -1;
@@ -99,7 +100,7 @@ export function CrmRingScene() {
   const shown = p > N ? "" : full.slice(0, n);
 
   return (
-    <div className="pbr" ref={ref}>
+    <div className="pbr" ref={ref} onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
       <ul className="pbr-sr">
         {MODULES.map((m) => (
           <li key={m.title}>

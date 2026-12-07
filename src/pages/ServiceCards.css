@@ -19,8 +19,8 @@
 .pbs-card:hover{transform:translateY(-4px);border-color:#B9C4F0;box-shadow:0 26px 44px -24px rgba(17,17,68,.5)}
 .pbs-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:14px}
 .pbs-title{margin:0;color:#111144;font-weight:700;font-size:20px;line-height:1.25;min-width:0}
-.pbs-n{flex:none;font:800 40px/1 Manrope,"Inter Variable",system-ui,sans-serif;letter-spacing:-.01em;color:#2431A4;-webkit-text-stroke:0;transition:color .4s;user-select:none}
-.pbs-card:hover .pbs-n{color:#F98513}
+.pbs-n{flex:none;font:800 40px/1 Manrope,"Inter Variable",system-ui,sans-serif;letter-spacing:-.01em;color:#1B2E8C;-webkit-text-stroke:0;transition:color .4s;user-select:none}
+.pbs-card:hover .pbs-n{color:#111144}
 .pbs-desc{margin:0 0 6px;color:#3F4880;font-size:16px;line-height:1.6}
 .pbs-list{list-style:none;margin:10px 0 0;padding:0}
 .pbs-list li{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid #E3E8FC;color:#3F4880;font-size:16px;line-height:1.5}
@@ -51,9 +51,9 @@
 .pbs-grid--kc .pbs-card:not(#_):not(#__){padding:24px 26px 26px;border-radius:24px;border:1px solid #C9D3FF !important;box-shadow:0 22px 40px -24px rgba(17,17,68,.5)}
 .pbs-grid--kc .pbs-card:not(#_):not(#__):hover{border-color:#9FB0F5 !important;transform:translateY(-3px)}
 .pbs-grid--kc .pbs-head:not(#_):not(#__){display:flex;flex-direction:column-reverse;align-items:flex-start;gap:14px;padding-bottom:16px;margin-bottom:6px;border-bottom:1px solid #E1E6FB}
-.pbs-grid--kc .pbs-n:not(#_):not(#__){font:800 40px/1 Manrope,"Inter Variable",system-ui,sans-serif !important;color:#2431A4 !important;-webkit-text-stroke:0 !important;letter-spacing:-.01em;transition:color .4s}
+.pbs-grid--kc .pbs-n:not(#_):not(#__){font:800 40px/1 Manrope,"Inter Variable",system-ui,sans-serif !important;color:#1B2E8C !important;-webkit-text-stroke:0 !important;letter-spacing:-.01em;transition:color .4s}
 .pbs-grid--kc .pbs-n span:not(#_):not(#__){color:inherit !important;-webkit-text-stroke:0 !important}
-.pbs-grid--kc .pbs-card:hover .pbs-n:not(#_):not(#__){color:#F98513 !important}
+.pbs-grid--kc .pbs-card:hover .pbs-n:not(#_):not(#__){color:#111144 !important}
 .pbs-grid--kc .pbs-title:not(#_):not(#__){font:600 22px/1.25 Manrope,"Inter Variable",system-ui,sans-serif;color:#111144;margin:0}
 .pbs-grid--kc .pbs-list li:not(#_):not(#__){display:flex;align-items:center;gap:14px;padding:11px 0}
 .pbs-grid--kc .pbs-list li:not(#_):not(#__)::before{display:none !important;content:none !important}

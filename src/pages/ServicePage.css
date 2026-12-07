@@ -68,9 +68,13 @@ html body:not(:has(#hero-dark)) main .pb-band--light h2 + p:not(#_):not(#__):not
   .pb-hero:not(#_):not(#__){padding-top:4.5rem;padding-bottom:1.75rem}
   .pb-hero > div:not(#_):not(#__){gap:1.25rem}
   .pb-hero .pb-hero-media:not(#_):not(#__){order:-1}
+  .pb-hero .pb-hero-media.pb-hero-media--after:not(#_):not(#__):not(#___){order:0}
   .pb-hero #pb-why-cards.pb-hero-media:not(#_):not(#__){margin-top:48px}
   .pb-hero .pb-hero-cta:not(#_):not(#__){margin-top:8px}
 }
+
+/* desktop: the hero's bottom padding (8rem) plus the arch left ~280px of empty blue under the button; keep it short */
+@media(min-width:1024px){.pb-hero:not(#_):not(#__){padding-bottom:3.5rem}}
 
 /* desktop: room above the panel for the mascot standing on its edge, so its head never touches/hides under the header */
 @media(min-width:1024px){.pb-hero #pb-why-cards.pb-hero-media:not(#_):not(#__){margin-top:32px}}
