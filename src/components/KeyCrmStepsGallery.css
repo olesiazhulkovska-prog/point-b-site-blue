@@ -37,7 +37,7 @@
 
 /* v2: ілюстрації-міні-інтерфейси праворуч від номера; рядок-результат у спокої */
 .pbg .pbg-art{left:104px;right:24px;top:20px;bottom:104px;justify-content:center;align-items:center}
-.pbg .pbg-tile.on .pbg-art{bottom:210px;top:20px;left:104px}
+.pbg .pbg-tile.on .pbg-art{bottom:var(--ab-on,210px);top:20px;left:104px}
 .pbg:not(.m1):not(.m2) .pbg-grid:has(.pbg-tile.on) .pbg-tile:not(.on) .pbg-art{top:16px;bottom:96px;left:92px;justify-content:center}
 .pbg.m2 .pbg-art{display:none}
 .pbg-res{font:500 15px/1.35 Manrope,"Inter Variable",system-ui,sans-serif;color:#4A538F;margin:6px 0 0;max-height:44px;opacity:1;overflow:hidden;transition:max-height .3s,opacity .2s,margin .3s}
@@ -50,7 +50,7 @@
 /* невисокий екран: блок має вміщатися по висоті */
 .pbg-s .pbg-res{display:none}
 .pbg.pbg-s .pbg-art{bottom:66px;top:16px}
-.pbg.pbg-s .pbg-tile.on .pbg-art{bottom:190px}
+.pbg.pbg-s .pbg-tile.on .pbg-art{bottom:var(--ab-on,190px)}
 .pbg.pbg-s:not(.m1):not(.m2) .pbg-grid:has(.pbg-tile.on) .pbg-tile:not(.on) .pbg-art{bottom:60px}
 .pbg-s .pbg-n{font-size:34px}
 .pbg-s .pbg-foot{bottom:18px}

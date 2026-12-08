@@ -30,6 +30,8 @@ export function KeyCrmStepsGallery({ items }: { items: StepItem[] }) {
   const [active, setActive] = React.useState<number | null>(null);
   const [width, setWidth] = React.useState(1000);
   const [footH, setFootH] = React.useState(170);
+  // desktop: нижня межа ілюстрації в розкритій картці = верх підпису з описом (щоб вона росла разом із карткою)
+  const [onB, setOnB] = React.useState<number | null>(null);
   const [vh, setVh] = React.useState(typeof window !== "undefined" ? window.innerHeight : 900);
   React.useEffect(() => {
     const f = () => setVh(window.innerHeight);
@@ -70,6 +72,13 @@ export function KeyCrmStepsGallery({ items }: { items: StepItem[] }) {
     });
     if (m) setFootH(m);
   }, [width, mode]);
+  React.useEffect(() => {
+    if (mode !== 3 || active === null) return;
+    const foot = tileRefs.current[active]?.querySelector(".pbg-foot") as HTMLElement | null;
+    if (!foot) return;
+    const t = window.setTimeout(() => setOnB(Math.ceil(foot.offsetHeight) + 24 + 14), 650);
+    return () => window.clearTimeout(t);
+  }, [active, mode, width, vh]);
   const cols = mode;
   const rows = Math.ceil(items.length / cols);
 
@@ -117,7 +126,13 @@ export function KeyCrmStepsGallery({ items }: { items: StepItem[] }) {
   return (
     <div
       ref={rootRef}
-      style={mode === 1 ? ({ "--artb": `${artBottom}px` } as React.CSSProperties) : undefined}
+      style={
+        mode === 1
+          ? ({ "--artb": `${artBottom}px` } as React.CSSProperties)
+          : mode === 3 && onB
+            ? ({ "--ab-on": `${onB}px` } as React.CSSProperties)
+            : undefined
+      }
       className={`pbg${mode === 1 ? " m1" : mode === 2 ? " m2" : ""}${mode === 3 && ((gridStyle.height as number) - 16) / 2 < 290 ? " pbg-s" : ""}`}
       onBlur={(e) => {
         if (
