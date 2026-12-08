@@ -48,6 +48,7 @@ export function ServiceStairs({ items }: { items: string[] }) {
   const [active, setActive] = React.useState(0);
   const [pos, setPos] = React.useState<{ x: number; y: number } | null>(null);
   const [calm, setCalm] = React.useState(false);
+  const [base, setBase] = React.useState(0);
   const [botOn, setBotOn] = React.useState(() => {
     try {
       return /^#\/(keycrm|ai-bots|analytics)/.test((window as any).pbHash());
@@ -166,6 +167,29 @@ export function ServiceStairs({ items }: { items: string[] }) {
     publishRef.current?.();
   }, [active]);
 
+  // сходинки мають зростати за будь-якої довжини тексту: базова висота = найвищий природний вміст
+  React.useLayoutEffect(() => {
+    const measure = () => {
+      if (window.matchMedia("(max-width:767px)").matches) {
+        setBase(0);
+        return;
+      }
+      const els = stepRefs.current.filter(Boolean) as HTMLElement[];
+      els.forEach((e) => (e.style.minHeight = "0px"));
+      const h = Math.max(0, ...els.map((e) => e.offsetHeight));
+      els.forEach((e) => (e.style.minHeight = ""));
+      setBase((b) => (Math.abs(b - h) < 1 ? b : h));
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    try {
+      (document as any).fonts?.ready?.then(measure);
+    } catch {
+      /* ignore */
+    }
+    return () => window.removeEventListener("resize", measure);
+  }, [items]);
+
   // пунктирна траєкторія стрибків (десктоп): від сходинки до сходинки по дузі
   const [trail, setTrail] = React.useState<string[]>([]);
   React.useLayoutEffect(() => {
@@ -192,7 +216,7 @@ export function ServiceStairs({ items }: { items: string[] }) {
     calcTrail();
     window.addEventListener("resize", calcTrail);
     return () => window.removeEventListener("resize", calcTrail);
-  }, [n]);
+  }, [n, base]);
 
   // де стоїть маскот: на верхній грані активної сходинки
   const place = React.useCallback(() => {
@@ -210,10 +234,10 @@ export function ServiceStairs({ items }: { items: string[] }) {
     place();
     window.addEventListener("resize", place);
     return () => window.removeEventListener("resize", place);
-  }, [place]);
+  }, [place, base]);
 
   return (
-    <div className="pbst" ref={rootRef} style={{ ["--n" as any]: n } as React.CSSProperties}>
+    <div className="pbst" ref={rootRef} style={{ ["--n" as any]: n, ["--base" as any]: base ? `${base}px` : undefined } as React.CSSProperties}>
       <ol className="pbst__steps">
         {items.map((t, i) => (
           <li
