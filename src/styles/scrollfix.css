@@ -42,3 +42,8 @@ html body #header-lead-modal-btn .pbx-hdr-tile:not(#a1):not(#a2):not(#a3):not(#a
 html body #header-lead-modal-btn:hover .pbx-hdr-tile:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8){transform:none !important;translate:none !important}
 html body #header-lead-modal-btn svg:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8){transition:transform .22s ease !important}
 html body #header-lead-modal-btn:hover svg:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8){transform:translate(2px,-2px) !important}
+
+/* №69: наведення не рухає саму кнопку — лише колір або тінь (стрілка всередині може зсуватись) */
+html body :is(#home-cta-bottom-lead,#home-cta-bottom-telegram,#home-all-cases-btn,.pb-case-cta-btn):hover:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______){transform:none !important;translate:none !important}
+html body .pb-hero .pb-hero-cta:hover:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______){transform:none !important;translate:none !important}
+html body #services-section :is(.svc-j1,.svc-open) button:hover:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______){transform:none !important;translate:none !important}
