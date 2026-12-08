@@ -99,10 +99,6 @@ export const LeadForm = ({
         I("Введіть повний номер телефону у форматі +380 XX XXX XX XX");
         return;
       }
-      if (!k.trim() || k.trim().length < 2) {
-        I("Будь ласка, вкажіть вашу посаду");
-        return;
-      }
       if (!eq(v)) {
         I(
           "Telegram: введіть ім’я користувача латиницею, наприклад @username (від 5 символів)",
@@ -127,7 +123,7 @@ export const LeadForm = ({
           name: j.trim(),
           contact: A.trim(),
           telegram: v.trim() || undefined,
-          role: k.trim(),
+          role: k.trim() || undefined,
           service: C,
           industry: oe,
           employeesCount: re || undefined,
@@ -197,10 +193,9 @@ export const LeadForm = ({
               <input
                 id="lead-skalar-role"
                 type="text"
-                required
                 value={k}
                 onChange={(Z) => R(Z.target.value)}
-                placeholder="Ваша посада (напр. CEO, Власник)*"
+                placeholder="Ваша посада (напр. CEO, Власник)"
                 className="w-full bg-transparent border-b-2 border-[color:var(--card-border)] py-2 text-sm sm:text-base text-[color:var(--ink)] placeholder:text-[color:var(--muted)] focus:outline-none focus:border-[color:var(--accent-green)] transition-colors"
               />
             </div>
