@@ -21,22 +21,6 @@ const FALLBACK = [Rocket, Workflow, SlidersHorizontal, Plug, CheckCircle2];
 const iconFor = (t: string, i: number): React.ElementType =>
   RULES.find(([re]) => re.test(t))?.[1] ?? FALLBACK[i % FALLBACK.length];
 
-/** Маленький маскот-спрайт: стоїть на активній сходинці й перестрибує на наступну. */
-const Sprite = () => (
-  <svg viewBox="0 0 56 68" width="56" height="68" aria-hidden="true">
-    <ellipse cx="28" cy="65" rx="17" ry="3" fill="rgba(17,17,68,.18)" />
-    <line x1="28" y1="6" x2="28" y2="15" stroke="#2431A4" strokeWidth="3" strokeLinecap="round" />
-    <circle cx="28" cy="5" r="4.5" fill="#F98513" />
-    <rect x="7" y="14" width="42" height="38" rx="14" fill="#2431A4" />
-    <rect x="12" y="21" width="32" height="20" rx="9" fill="#E9EDFF" />
-    <circle cx="21" cy="31" r="3.3" fill="#111144" />
-    <circle cx="35" cy="31" r="3.3" fill="#111144" />
-    <path d="M23.5 37q4.5 3.2 9 0" fill="none" stroke="#111144" strokeWidth="2" strokeLinecap="round" />
-    <rect x="15" y="52" width="10" height="9" rx="4" fill="#111144" />
-    <rect x="31" y="52" width="10" height="9" rx="4" fill="#111144" />
-  </svg>
-);
-
 /**
  * «Результат»: сходинки від першої до останньої, маскот перестрибує
  * з кроку на крок, поки блок прокручується в екран.
@@ -46,27 +30,10 @@ export function ServiceStairs({ items }: { items: string[] }) {
   const rootRef = React.useRef<HTMLDivElement>(null);
   const stepRefs = React.useRef<(HTMLDivElement | null)[]>([]);
   const [active, setActive] = React.useState(0);
-  const [pos, setPos] = React.useState<{ x: number; y: number } | null>(null);
-  const [calm, setCalm] = React.useState(false);
   const [base, setBase] = React.useState(0);
-  const [botOn, setBotOn] = React.useState(() => {
-    try {
-      return /^#\/(keycrm|ai-bots|analytics)/.test((window as any).pbHash());
-    } catch {
-      return false;
-    }
-  });
   const activeRef = React.useRef(0);
   const publishRef = React.useRef<(() => void) | null>(null);
   activeRef.current = active;
-
-  React.useEffect(() => {
-    try {
-      setCalm(matchMedia("(prefers-reduced-motion: reduce)").matches);
-    } catch {
-      /* ignore */
-    }
-  }, []);
 
   // крок змінюється сам, лише коли блок уже доскролено в екран: спочатку стоїть на першому, далі йде по черзі
   React.useEffect(() => {
@@ -148,10 +115,6 @@ export function ServiceStairs({ items }: { items: string[] }) {
     publish();
     const t = window.setInterval(() => {
       publish();
-      setBotOn(
-        !!(window as any).__pbStairsBot ||
-          (/^#\/(keycrm|ai-bots|analytics)/.test((window as any).pbHash()) && !(window as any).__pbBotWhy),
-      );
     }, 400);
     window.addEventListener("scroll", publish, { passive: true });
     window.addEventListener("resize", publish);
@@ -218,23 +181,6 @@ export function ServiceStairs({ items }: { items: string[] }) {
     return () => window.removeEventListener("resize", calcTrail);
   }, [n, base]);
 
-  // де стоїть маскот: на верхній грані активної сходинки
-  const place = React.useCallback(() => {
-    const el = stepRefs.current[active];
-    const root = rootRef.current;
-    if (!el || !root) return;
-    const mobile = window.matchMedia("(max-width:767px)").matches;
-    const w = 56;
-    const h = 68;
-    const x = mobile ? el.offsetLeft + el.offsetWidth - w - 14 : el.offsetLeft + (el.offsetWidth - w) / 2;
-    const y = el.offsetTop - h + 6;
-    setPos({ x, y });
-  }, [active]);
-  React.useLayoutEffect(() => {
-    place();
-    window.addEventListener("resize", place);
-    return () => window.removeEventListener("resize", place);
-  }, [place, base]);
 
   return (
     <div className="pbst" ref={rootRef} style={{ ["--n" as any]: n, ["--base" as any]: base ? `${base}px` : undefined } as React.CSSProperties}>
@@ -273,17 +219,6 @@ export function ServiceStairs({ items }: { items: string[] }) {
         ))}
       </svg>
       <div className="pbst__ground" aria-hidden="true" />
-      {pos && (
-        <div
-          className={`pbst__bot${calm ? " is-calm" : ""}${botOn ? " is-hidden" : ""}`}
-          style={{ transform: `translate(${pos.x}px, ${pos.y}px)` }}
-          aria-hidden="true"
-        >
-          <div key={active} className="pbst__hop">
-            <Sprite />
-          </div>
-        </div>
-      )}
     </div>
   );
 }
