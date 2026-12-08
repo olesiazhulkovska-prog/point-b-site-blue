@@ -78,8 +78,8 @@ const Setup = () => (
       </g>
     ))}
     <T x={20} y={150} size={11} weight={600} fill={MUTED}>ІНТЕГРАЦІЇ</T>
-    {["Сайт", "Telegram", "1С"].map((l, i) => (
-      <Pill key={l} x={18 + [0, 72, 180][i]} y={158} w={[64, 100, 54][i]} h={24}>
+    {["Сайт", "Telegram", "Облік"].map((l, i) => (
+      <Pill key={l} x={18 + [0, 72, 180][i]} y={158} w={[64, 100, 66][i]} h={24}>
         <circle cx="13" cy="12" r="4.5" fill={GRN} />
         <T x={24} y={16.5} size={12}>{l}</T>
       </Pill>

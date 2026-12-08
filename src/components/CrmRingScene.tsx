@@ -8,7 +8,7 @@ const MODULES: { title: string; text: string; Icon: LucideIcon }[] = [
   { title: "Угоди", text: "Етапи й оплати під вашу воронку.", Icon: Handshake },
   { title: "Виробництво", text: "Терміни, виконавці й статуси замовлень.", Icon: Factory },
   { title: "Склад", text: "Залишки та відвантаження в реальному часі.", Icon: Warehouse },
-  { title: "Інтеграції", text: "1С, сайт, банк і Нова пошта на зв'язку.", Icon: Plug },
+  { title: "Інтеграції", text: "Облікові системи, сайт, банк і Нова пошта на зв'язку.", Icon: Plug },
   { title: "Звіти", text: "Цифри для власника без ручних таблиць.", Icon: BarChart3 },
 ];
 const FINAL = { title: "Ваша CRM", text: "Система за формою вашого процесу." };

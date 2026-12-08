@@ -70,7 +70,7 @@ const Code = () => (
         <span className="l2">  roles: owner, manager</span>
         <span className="l3">  entity: Client, Order</span>
         <span className="l4">  legalEntities: <s>3</s></span>
-        <span className="l5">  sync: "1С", "Telegram"</span>
+        <span className="l5">  sync: "облік", "Telegram"</span>
         <span className="l6">{"}"}</span>
       </pre>
       <div className="acx__build"><Check strokeWidth={3} />build ok</div>

@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { ArrowRight, Bot, Check, CodeXml, Layers, Send, ChartColumn, Database } from "lucide-react";
 
-const STACK_ICONS = { "keyCRM": Layers, "Telegram": Send, "Power BI": ChartColumn, "1С / BAS": Database };
+const STACK_ICONS = { "keyCRM": Layers, "Telegram": Send, "Power BI": ChartColumn, "Облікові системи": Database };
 import { useSite } from "../context/SiteContext";
 import "./ServicePage.css";
 import "./AboutPage.css";
@@ -69,7 +69,7 @@ export const AboutPage = () => {
         role: "Глибока візуалізація бізнес-метрик",
       },
       {
-        name: "1С / BAS",
+        name: "Облікові системи",
         role: "Двостороння синхронізація баз даних",
       },
     ];
