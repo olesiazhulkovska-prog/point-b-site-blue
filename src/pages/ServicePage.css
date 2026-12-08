@@ -124,5 +124,5 @@ html body .pb-band--arch:has(.pb-hero-media--after):not(#_):not(#_):not(#_):not(
 @media(min-width:1024px){
   /* keyCRM, десктоп: підтягуємо весь вміст героя вгору (було 96px + 128px порожнього над текстом і графіком) */
   html body .pb-band--arch:has(.pb-hero-media--after):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding-top:40px!important}
-  html body .pb-hero:has(.pb-hero-media--after):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding-top:56px!important}
+  html body .pb-hero:has(.pb-hero-media--after):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding-top:104px!important}
 }
