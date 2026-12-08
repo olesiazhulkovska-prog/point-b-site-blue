@@ -120,7 +120,7 @@ html body .pb-lead div.flex.flex-wrap.gap-2\.5.items-center:not(#_):not(#__):not
 
 /* keyCRM: мінімум синього під крапками — падінг самої дуги-обгортки (за замовчуванням = --arc + 12px) */
 html body .pb-band--arch:has(.pb-hero-media--after):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding-bottom:6px!important}
-@media(min-width:1024px){html body .pb-band--arch:has(.pb-hero-media--after):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding-bottom:56px!important}}
+@media(min-width:1024px){html body .pb-band--arch:has(.pb-hero-media--after):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding-bottom:100px!important}}
 @media(min-width:1024px){
   /* keyCRM, десктоп: підтягуємо весь вміст героя вгору (було 96px + 128px порожнього над текстом і графіком) */
   html body .pb-band--arch:has(.pb-hero-media--after):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding-top:40px!important}
