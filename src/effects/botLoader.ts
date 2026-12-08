@@ -48,7 +48,7 @@
     if (d || !(home() || /^#\/(keycrm|ai-bots|analytics|cases|about)/.test(window.pbHash())) || weak()) return;
     d = 1;
     var s = document.createElement("script");
-    s.src = "point-b-bot.js?v=50";
+    s.src = "point-b-bot.js?v=51";
     s.async = true;
     s.onerror = function () {
       why("script load failed");
