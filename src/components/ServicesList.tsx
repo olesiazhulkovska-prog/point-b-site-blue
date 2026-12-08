@@ -436,7 +436,7 @@ export const ServicesList = ({ services: n, openLeadModal: s }) => {
     ),
     h = (
       <p className="mt-3 max-w-2xl font-manrope text-base font-normal leading-relaxed text-[color:var(--ink)] sm:mt-5 lg:text-lg">
-        Від першого контакту з клієнтом до керованих продажів і аналітики.
+        Від першого контакту з клієнтом до керованих продажів: CRM/ERP, боти та AI, власна CRM-система.
       </p>
     );
   return (

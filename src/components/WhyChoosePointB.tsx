@@ -428,7 +428,6 @@ export const C_ag = ({
     G = p >= 0.3,
     E = () => (n == null ? undefined : n(0)),
     S = () => (n == null ? undefined : n(1)),
-    O = () => (n == null ? undefined : n(2)),
     I = (X) => (
       <motion.circle
         key={X}
@@ -631,11 +630,8 @@ export const C_ag = ({
               <C_iq barProgress={H} />
             </Lp>
           </motion.button>
-          <motion.button
-            type="button"
-            onClick={O}
-            aria-label="Наскрізна аналітика"
-            className="absolute text-left cursor-pointer"
+          <motion.div
+            className="absolute text-left"
             ref={i == null ? undefined : i.targetRef}
             style={
               i
@@ -658,7 +654,7 @@ export const C_ag = ({
             <Lp d={8} amp={5}>
               <C_oq lineProgress={B} scene={i} />
             </Lp>
-          </motion.button>
+          </motion.div>
         </div>
       </div>
       <div className="md:hidden relative z-10 w-full flex flex-col items-stretch">
@@ -789,9 +785,7 @@ export const C_ag = ({
               </div>
             </div>
           </motion.button>
-          <motion.button
-            type="button"
-            onClick={O}
+          <motion.div
             className="text-left"
             style={{
               opacity: C,
@@ -847,7 +841,7 @@ export const C_ag = ({
                 для власника
               </span>
             </div>
-          </motion.button>
+          </motion.div>
         </div>
       </div>
       <div className="relative z-10 w-full mt-3 sm:mt-4 px-1 hidden [@media(min-height:740px)]:block">
