@@ -27,7 +27,18 @@ export const Qk = (n) => {
 };
 export const _k = (n) => n.replace(/\D/g, "").length === 12;
 export const $k = (n) => /^[\p{L}][\p{L}\s'’.\-]{1,59}$/u.test(n.trim());
-export const eq = (n) => !n.trim() || /^@?[A-Za-z0-9_]{5,32}$/.test(n.trim());
+const tgNorm = (n: string) => n.trim().replace(/\s+/g, "").replace(/^(https?:\/\/)?(t\.me\/|telegram\.me\/)/i, "").replace(/^@/, "");
+export const tgHint = (n: string): string | null => {
+  const t = tgNorm(n);
+  if (!t) return null;
+  if (/[^\x00-\x7F]/.test(t)) return "Нік у Телеграмі пишеться латиницею, як у профілі після @";
+  if (/^\d/.test(t) || /^[+\d\s()-]+$/.test(t)) return "Це схоже на номер. Потрібен нік, який починається з літери";
+  if (/[^A-Za-z0-9_]/.test(t)) return "Дозволені латинські літери, цифри та _";
+  if (t.length < 5) return "Нік має бути не коротшим за 5 символів";
+  if (t.length > 32) return "Нік не може бути довшим за 32 символи";
+  return null;
+};
+export const eq = (n) => !n.trim() || /^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(tgNorm(n));
 export const LeadForm = ({
   defaultService: n,
   sourcePage: s = "contact",
@@ -122,7 +133,7 @@ export const LeadForm = ({
         (await f({
           name: j.trim(),
           contact: A.trim(),
-          telegram: v.trim() || undefined,
+          telegram: tgNorm(v) ? "@" + tgNorm(v) : undefined,
           role: k.trim() || undefined,
           service: C,
           industry: oe,
@@ -208,6 +219,11 @@ export const LeadForm = ({
                 placeholder="Ім’я користувача (@) в Телеграм"
                 className="w-full bg-transparent border-b-2 border-[color:var(--card-border)] py-2 text-sm sm:text-base text-[color:var(--ink)] placeholder:text-[color:var(--muted)] focus:outline-none focus:border-[color:var(--accent-green)] transition-colors"
               />
+              {tgHint(v) && (
+                <p className="text-xs leading-snug text-[color:var(--muted)]" role="status">
+                  {tgHint(v)}
+                </p>
+              )}
             </div>
           </div>
         </div>

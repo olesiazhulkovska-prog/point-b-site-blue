@@ -1919,15 +1919,15 @@ export const Mc = ({ diff: n, idx: s, active: o, flat: i }) => (
     }}
   >
     <div>
-      <div className="mb-3 flex items-center justify-between sm:mb-5">
-        <span className="pb-why-num font-namu text-4xl font-extrabold">
-          {n.number}
-        </span>
+      <div className="mb-3 flex items-center justify-between gap-3 sm:mb-5">
         {n.badge && (
-          <span className="pb-why-badge">
+          <span className="pb-why-badge min-w-0">
             {n.badge}
           </span>
         )}
+        <span className="pb-why-num ml-auto font-namu text-4xl font-extrabold">
+          {n.number}
+        </span>
       </div>
       <h3 className="pb-why-card-title mb-2 font-manrope text-xl font-bold leading-snug sm:tracking-tight text-[color:var(--ink)] sm:text-[22px]">
         <KeyCrmText text={n.title} />
