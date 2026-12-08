@@ -39,7 +39,7 @@ export function ServiceStairs({ items }: { items: string[] }) {
   React.useEffect(() => {
     let timer = 0;
     let started = false;
-    const STEP_MS = window.matchMedia("(max-width:767px)").matches ? 1700 : 4400;
+    const STEP_MS = window.matchMedia("(max-width:767px)").matches ? 2700 : 4400;
     const stop = () => {
       window.clearTimeout(timer);
       window.clearInterval(timer);
@@ -67,7 +67,7 @@ export function ServiceStairs({ items }: { items: string[] }) {
             if (k < n - 1) timer = window.setTimeout(tick, STEP_MS);
           };
           tick();
-        }, window.matchMedia("(max-width:767px)").matches ? 700 : 1200);
+        }, 1200);
       }
     };
     check();
