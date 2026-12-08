@@ -106,9 +106,15 @@
       setTimeout(f, 600);
     }
   )(pick);
+  /* після повернення на головну картки нові: добираємо їх, коли з'являються без позначки */
   var n2 = 0,
     iv2 = setInterval(function () {
-      pick();
-      if (++n2 >= 10) clearInterval(iv2);
+      if (
+        n2++ < 10 ||
+        document.querySelector(
+          ".hero-graph .hidden.md\\:block > .absolute.inset-0 > div.absolute > div:not(.pbx-hc)",
+        )
+      )
+        pick();
     }, 1500);
 })();
