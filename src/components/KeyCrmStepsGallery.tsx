@@ -76,8 +76,20 @@ export function KeyCrmStepsGallery({ items }: { items: StepItem[] }) {
     if (mode !== 3 || active === null) return;
     const foot = tileRefs.current[active]?.querySelector(".pbg-foot") as HTMLElement | null;
     if (!foot) return;
-    const t = window.setTimeout(() => setOnB(Math.ceil(foot.offsetHeight) + 24 + 14), 650);
-    return () => window.clearTimeout(t);
+    // низ ілюстрації стежить за верхом підпису в реальному часі, поки той розкривається,
+    // щоб після росту картки ілюстрація не «відходила назад» стрибком
+    const upd = () => setOnB((b) => {
+      const v = Math.ceil(foot.offsetHeight) + 24 + 14;
+      return Math.abs(b - v) < 1 ? b : v;
+    });
+    upd();
+    if (typeof ResizeObserver === "undefined") {
+      const t = window.setTimeout(upd, 650);
+      return () => window.clearTimeout(t);
+    }
+    const ro = new ResizeObserver(upd);
+    ro.observe(foot);
+    return () => ro.disconnect();
   }, [active, mode, width, vh]);
   const cols = mode;
   const rows = Math.ceil(items.length / cols);
