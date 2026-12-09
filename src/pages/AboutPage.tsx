@@ -150,7 +150,7 @@ export const AboutPage = () => {
               );
             })}
           </div>
-          <p className="ab-stack__line mt-10 text-center text-base sm:text-lg text-[color:var(--ink-soft)] leading-relaxed max-w-3xl mx-auto">
+          <p style={{ marginTop: 44, marginBottom: 8 }} className="ab-stack__line text-center text-base sm:text-lg text-[color:var(--ink-soft)] leading-relaxed max-w-3xl mx-auto">
             Інтегруємо з тим, що вже працює у вас: сайт, маркетплейси, доставка, каса, бухгалтерія, месенджери.
           </p>
         </section>
