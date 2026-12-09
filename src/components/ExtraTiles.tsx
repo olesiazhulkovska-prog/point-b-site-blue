@@ -1,11 +1,13 @@
 import {
   BarChart3, Building2, KeyRound, Layers, LifeBuoy, MessageCircle,
-  MessageSquare, Send, ShieldCheck, Smartphone, Phone, PlayCircle,
+  MessageSquare, Globe, Mail, Send, ShieldCheck, Smartphone, Phone, PlayCircle,
   type LucideIcon,
 } from "lucide-react";
 import { siTelegram, siInstagram, siViber, siWhatsapp, siMessenger } from "simple-icons";
 
 const RULES: [RegExp, LucideIcon][] = [
+  [/чат на сайті/i, Globe],
+  [/^пошта/i, Mail],
   [/відео/i, PlayCircle],
   [/дзвін/i, Phone],
   [/рекоменд|аналіт/i, BarChart3],
@@ -34,10 +36,12 @@ function BrandTiles({ items }: { items: string[] }) {
         const m = t.match(/^(.*?)\s*\((.*)\)\s*$/);
         const name = m ? m[1] : t;
         const desc = m ? m[2] : "";
-        const icons = BRANDS.filter(([r]) => r.test(t)).map(([, ic]) => ic);
+        const icons = BRANDS.filter(([r]) => r.test(name)).map(([, ic]) => ic);
+        const Fallback = icons.length ? null : RULES.find(([r]) => r.test(name))?.[1] ?? MessageSquare;
         return (
           <div className="pbxt__t pbxt__t--brand" key={i}>
             <span className="pbxt__logos" aria-hidden="true">
+              {Fallback && <Fallback size={44} strokeWidth={1.5} />}
               {icons.map((ic) => (
                 <svg key={ic.title} viewBox="0 0 24 24" width="44" height="44" fill="currentColor">
                   <path d={ic.path} />

@@ -366,7 +366,8 @@ export const ServicePage = ({ serviceType: n }) => {
         title: "Рішення на базі ботів та AI",
         shortDescription:
           "Ми створюємо кастомні чат-боти, які автоматизують ключові бізнес-процеси, спрощують комунікацію з клієнтами та інтегрують штучний інтелект для ще більш ефективної взаємодії.",
-        whatWeDoTitle: "Функціонал чат-ботів",
+        whatWeDoTitle: "Що вміють боти та AI-агенти",
+        whatWeDoKicker: "Можливості",
         whatWeDoItems: [
           {
             step: "01",
@@ -446,10 +447,14 @@ export const ServicePage = ({ serviceType: n }) => {
         ],
         extraBlockTitle: "Платформи та канали комунікацій",
         extraBlockItems: [
+          "Чат на сайті (бот і агент відповідають у віджеті)",
           "Telegram (боти з WebApp, каталогами та оплатами)",
           "Instagram Direct (автоматизація коментарів, stories та direct)",
           "Viber (агент і чат-бот відповідають клієнтам)",
-          "WhatsApp Business API та Facebook Messenger",
+          "WhatsApp Business API (бот і агент у месенджері)",
+          "Facebook Messenger (бот і агент у чаті сторінки)",
+          "Пошта (бот і агент опрацьовують листи)",
+          "Дзвінки (бот і агент приймають дзвінки)",
         ],
         leadServicePreset: "Кастомні чат-боти та AI",
       },
@@ -590,7 +595,7 @@ export const ServicePage = ({ serviceType: n }) => {
         <section className="max-w-[1680px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
           <div className="pb-head max-w-2xl">
             <span className="text-[13px] font-bold uppercase tracking-widest text-[color:var(--accent-green)]">
-              Методологія
+              {o.whatWeDoKicker || "Методологія"}
             </span>
             <h2 className="pb-h2 text-2xl sm:text-3xl font-extrabold text-[color:var(--ink)] mt-1 sm:tracking-tight">
               {o.whatWeDoTitle}

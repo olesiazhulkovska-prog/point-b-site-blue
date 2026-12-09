@@ -150,21 +150,9 @@ export const AboutPage = () => {
               );
             })}
           </div>
-          <div className="ab-stack">
-            <div className="ab-stack__t text-[13px] font-bold uppercase tracking-widest text-[color:var(--ink-soft)]">Ключові технологічні стеки та інтеграції</div>
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-              {i.map((d, x) => {
-                const SI = STACK_ICONS[d.name] || Layers;
-                return (
-                <div key={x} className="ab-stack__c p-5 rounded-2xl bg-[color:var(--surface)] border border-[color:var(--card-border)]">
-                  <span className="ab-stack__ico" aria-hidden="true"><SI strokeWidth={1.8} /></span>
-                  <div className="font-bold text-[color:var(--ink)] text-lg">{d.name}</div>
-                  <div className="text-[15px] text-[color:var(--ink-soft)] mt-1 leading-snug">{d.role}</div>
-                </div>
-                );
-              })}
-            </div>
-          </div>
+          <p className="ab-stack__line mt-10 text-center text-base sm:text-lg text-[color:var(--ink-soft)] leading-relaxed max-w-3xl mx-auto">
+            Інтегруємо з тим, що вже працює у вас: сайт, маркетплейси, доставка, каса, бухгалтерія, месенджери.
+          </p>
         </section>
       </div>
 
