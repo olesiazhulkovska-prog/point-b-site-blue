@@ -3399,3 +3399,9 @@ html body .pb-cc-card:not(#_):not(#__){top:0;transition:top .3s ease}
   .pb-base-col{position:relative}
   .pb-base-label{position:absolute;bottom:100%;left:0}
 }
+
+/* картки кейсів: цифри на одному рівні в усіх картках ряду — однакова висота блока метрик і підпису під ним */
+@media (min-width:768px){
+  html body .pb-cc-metrics:not(#_):not(#__):not(#___):not(#____){min-height:11rem}
+  html body .pb-cc-tail:not(#_):not(#__) p:not(#_):not(#__):not(#___){min-height:4.3rem}
+}
