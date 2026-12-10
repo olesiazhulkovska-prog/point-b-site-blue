@@ -192,14 +192,16 @@ export const CaseCard = ({
                 ))}
               </div>
             )}
-            {y && (
-              <p className="text-base text-[color:var(--ink)] font-manrope leading-snug line-clamp-2 min-h-[2.7rem] mb-3.5 sm:mb-2">
-                {Jp(y)}
-              </p>
-            )}
-            <span className="pb-cc-more pr-16 text-[14px] font-semibold text-[color:var(--ink)] group-hover:text-[color:var(--ink)] transition-colors min-h-[32px] flex items-center">
-              Читати повний кейс
-            </span>
+            <div className="pb-cc-tail flex flex-col">
+              {y && (
+                <p className="text-base text-[color:var(--ink)] font-manrope leading-snug line-clamp-2 min-h-[2.7rem]">
+                  {Jp(y)}
+                </p>
+              )}
+              <span className="pb-cc-more pr-16 text-[14px] font-semibold text-[color:var(--ink)] group-hover:text-[color:var(--ink)] transition-colors min-h-[32px] flex items-center">
+                Читати повний кейс
+              </span>
+            </div>
           </div>
         </div>
         <div className="absolute right-2 bottom-2 z-20 w-14 h-14 rounded-full bg-[color:var(--peach)] flex items-center justify-center md:transition-colors group-hover:bg-[color:var(--peach-hover)]">

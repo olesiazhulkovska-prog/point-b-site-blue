@@ -1613,7 +1613,7 @@ export const Vq = () => {
           </div>
         </div>
         <span
-          className="self-center font-manrope text-base @min-[300px]:text-lg font-bold leading-none"
+          className="self-center @min-[300px]:mt-[25px] font-manrope text-base @min-[300px]:text-lg font-bold leading-none"
           style={{
             color: _e.amber,
           }}
@@ -1627,7 +1627,7 @@ export const Vq = () => {
               color: _e.patina,
             }}
           >
-            ВАШЕ
+            Ваше
           </div>
           <div
             className={`${Ua} rounded-md px-1 py-1.5 text-center text-[14px]`}

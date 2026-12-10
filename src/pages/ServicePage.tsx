@@ -356,7 +356,7 @@ export const ServicePage = ({ serviceType: n }) => {
         extraBlockItems: [
           "Готуємо відеоінструкції для команди",
           "Проводимо навчальні дзвінки",
-          "Даємо рекомендації щодо інтерпретації даних (бізнес-аналітика)",
+          "Пояснюємо, як читати звіти системи",
           "Супроводжуємо проєкт після запуску",
         ],
         leadServicePreset: "Впровадження keyCRM",
@@ -449,7 +449,7 @@ export const ServicePage = ({ serviceType: n }) => {
         extraBlockItems: [
           "Чат на сайті (бот і агент відповідають у віджеті)",
           "Telegram (боти з WebApp, каталогами та оплатами)",
-          "Instagram Direct (автоматизація коментарів, stories та direct)",
+          "Instagram Direct (відповіді в direct, коментарях і на stories)",
           "Viber (агент і чат-бот відповідають клієнтам)",
           "WhatsApp Business API (бот і агент у месенджері)",
           "Facebook Messenger (бот і агент у чаті сторінки)",

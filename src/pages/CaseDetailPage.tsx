@@ -219,8 +219,8 @@ export const CaseDetailPage = ({ slug: n }) => {
             {Ra(d.companyDescription)}
           </p>
           <div className="pt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="p-4 rounded-xl bg-[color:var(--card)] border border-[color:var(--card-border)]">
-              <div className="flex items-center gap-1.5 text-[13px] font-semibold text-[color:var(--ink-soft)] uppercase tracking-wider mb-1">
+            <div className="p-4 rounded-xl bg-[color:var(--card)] border border-[color:var(--card-border)] text-center">
+              <div className="flex items-center justify-center gap-1.5 text-[13px] font-semibold text-[color:var(--ink-soft)] uppercase tracking-wider mb-1">
                 <Briefcase className="w-3.5 h-3.5 text-[color:var(--ink-soft)]" />
                 <span>Сфера</span>
               </div>
@@ -228,17 +228,17 @@ export const CaseDetailPage = ({ slug: n }) => {
                 {d.metadata.sphere}
               </div>
             </div>
-            <div className="p-4 rounded-xl bg-[color:var(--card)] border border-[color:var(--card-border)]">
-              <div className="flex items-center gap-1.5 text-[13px] font-semibold text-[color:var(--ink-soft)] uppercase tracking-wider mb-1">
+            <div className="p-4 rounded-xl bg-[color:var(--card)] border border-[color:var(--card-border)] text-center">
+              <div className="flex items-center justify-center gap-1.5 text-[13px] font-semibold text-[color:var(--ink-soft)] uppercase tracking-wider mb-1">
                 <Users className="w-3.5 h-3.5 text-[color:var(--ink-soft)]" />
                 <span>Співробітники</span>
               </div>
               <div className="text-base font-bold text-[color:var(--ink)] leading-snug">
-                {d.metadata.employees}
+                {String(d.metadata.employees).replace(/\s*співробітників\s*$/i, "")}
               </div>
             </div>
-            <div className="p-4 rounded-xl bg-[color:var(--card)] border border-[color:var(--card-border)]">
-              <div className="flex items-center gap-1.5 text-[13px] font-semibold text-[color:var(--ink-soft)] uppercase tracking-wider mb-1">
+            <div className="p-4 rounded-xl bg-[color:var(--card)] border border-[color:var(--card-border)] text-center">
+              <div className="flex items-center justify-center gap-1.5 text-[13px] font-semibold text-[color:var(--ink-soft)] uppercase tracking-wider mb-1">
                 <MapPin className="w-3.5 h-3.5 text-[color:var(--ink-soft)]" />
                 <span>Географія</span>
               </div>
@@ -246,8 +246,8 @@ export const CaseDetailPage = ({ slug: n }) => {
                 {d.metadata.geography}
               </div>
             </div>
-            <div className="p-4 rounded-xl bg-[color:var(--card)] border border-[color:var(--card-border)]">
-              <div className="flex items-center gap-1.5 text-[13px] font-semibold text-[color:var(--ink-soft)] uppercase tracking-wider mb-1">
+            <div className="p-4 rounded-xl bg-[color:var(--card)] border border-[color:var(--card-border)] text-center">
+              <div className="flex items-center justify-center gap-1.5 text-[13px] font-semibold text-[color:var(--ink-soft)] uppercase tracking-wider mb-1">
                 <Clock className="w-3.5 h-3.5 text-[color:var(--ink-soft)]" />
                 <span>Час впровадження</span>
               </div>
