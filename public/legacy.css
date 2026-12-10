@@ -3389,9 +3389,9 @@ html body .group:hover .pb-cc-metrics:not(#_):not(#__):not(#___){background:var(
 html body .pb-cc-more:not(#_):not(#__):not(#___){opacity:.72;transition:opacity .25s ease, color .25s ease}
 html body .group:hover .pb-cc-more:not(#_):not(#__):not(#___){opacity:1;color:#111144;text-decoration:none}
 /* картка кейсу реагує на наведення: легкий підйом і тінь (форма вирізана clip-path, тому drop-shadow) */
-html body [id^="case-card-"]:not(#_):not(#__){transition:transform .3s ease, filter .3s ease}
+html body .pb-case-card:not(#_):not(#__){transition:transform .3s ease, filter .3s ease}
 @media (hover:hover) and (prefers-reduced-motion:no-preference){
-  html body [id^="case-card-"]:not(#_):not(#__):hover{transform:translateY(-4px);filter:drop-shadow(0 14px 24px rgba(5,5,40,.45))}
+  html body .pb-case-card:not(#_):not(#__):hover{transform:translateY(-4px);filter:drop-shadow(0 14px 24px rgba(5,5,40,.45))}
 }
 
 /* №148: підпис «Ваше» поза потоком, щоб «+» і «=» стояли по центру самого блока «Ваша специфіка» */
