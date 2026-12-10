@@ -1,36 +1,29 @@
 // @ts-nocheck
 (function () {
-  /* діаграма займає свою реальну висоту й центрується в блоці; заголовок і кнопка зліва вирівнюються по її верху й низу */
+  /* заголовок і кнопка зліва стоять по краях блоку справа (однакові відступи в усіх картках);
+     у картці з чатом діаграма розтягується на висоту блоку, щоб її верх і низ збігалися з рамками двох інших */
   function align(c, dg, dgi) {
-    c.style.removeProperty("--lt");
-    c.style.removeProperty("--lb");
+    var viz = c.querySelector(".sv3-viz");
     dg.style.removeProperty("height");
-    if (innerWidth < 1100) return;
-    var hd = c.querySelector(".sv3-h3"),
-      cta = c.querySelector(".sv3-cta");
-    var h = Math.round(dgi.getBoundingClientRect().height);
-    if (h > 100) dg.style.setProperty("height", h + "px", "important");
-    if (!hd || !cta) return;
-    var dr = dgi.getBoundingClientRect(),
-      a = hd.getBoundingClientRect(),
-      b = cta.getBoundingClientRect();
-    var lt = Math.round(dr.top - a.top),
-      lb = Math.round(b.bottom - dr.bottom);
-    lt = Math.max(0, Math.min(90, lt));
-    lb = Math.max(0, Math.min(90, lb));
-    /* між описом і списком лишаємо не менше 12 px */
-    var ds = c.querySelector(".sv3-desc"),
-      ls = c.querySelector(".sv3-list");
-    if (ds && ls) {
-      var room = ls.getBoundingClientRect().top - ds.getBoundingClientRect().bottom - 12;
-      if (lt + lb > room && lt + lb > 0) {
-        var f = Math.max(0, room) / (lt + lb);
-        lt = Math.round(lt * f);
-        lb = Math.round(lb * f);
-      }
+    dgi.style.removeProperty("height");
+    var w1 = dgi.firstElementChild,
+      w2 = w1 && w1.firstElementChild;
+    if (w1) w1.style.removeProperty("height");
+    if (w2) w2.style.removeProperty("height");
+    if (innerWidth < 1100 || !viz) return;
+    /* розміри беремо з розкладки (offsetHeight), а не з getBoundingClientRect: картка під час скролу масштабується */
+    var k = parseFloat(dgi.style.getPropertyValue("--pb-k")) || 1;
+    var chat = dgi.querySelector(".overflow-y-auto");
+    var vs = getComputedStyle(viz);
+    var inner = viz.clientHeight - parseFloat(vs.paddingTop) - parseFloat(vs.paddingBottom);
+    var h = Math.round(dgi.offsetHeight * k);
+    if (chat && inner > h + 1) {
+      dgi.style.setProperty("height", Math.round(inner / k) + "px", "important");
+      if (w1) w1.style.setProperty("height", "100%", "important");
+      if (w2) w2.style.setProperty("height", "100%", "important");
+      h = Math.round(dgi.offsetHeight * k);
     }
-    c.style.setProperty("--lt", lt + "px");
-    c.style.setProperty("--lb", lb + "px");
+    if (h > 100) dg.style.setProperty("height", h + "px", "important");
   }
   function fit() {
     var land = innerWidth >= 1100 && innerHeight <= 900;
@@ -41,6 +34,7 @@
       if (!viz || !dg || !dgi) return;
       dgi.style.removeProperty("--pb-k");
       dgi.style.removeProperty("margin-top");
+      dgi.style.removeProperty("height");
       dg.style.removeProperty("--pb-h");
       if (!land) {
         align(c, dg, dgi);
@@ -71,32 +65,11 @@
         k = Math.max(0.5, k * (avail / (dgi.offsetHeight * k)));
         dgi.style.setProperty("--pb-k", k.toFixed(3));
       }
-      dg.style.setProperty("--pb-h", Math.round(dgi.getBoundingClientRect().height) + "px");
+      dg.style.setProperty("--pb-h", Math.round(dgi.offsetHeight * k) + "px");
       /* діаграма по центру блоку: ділимо порожнє місце між верхом і низом */
       var mt = Math.round((dg.clientHeight - dgi.offsetHeight * k) / 2);
       if (mt > 0) dgi.style.setProperty("margin-top", mt + "px");
       align(c, dg, dgi);
-    });
-  }
-  /* чат змінює висоту вже після першого підрахунку (повідомлення, підказки) — перераховуємо, інакше діаграма з'їжджає вниз */
-  var lastFit = 0,
-    pend = 0;
-  var _fit = fit;
-  fit = function () {
-    lastFit = Date.now();
-    _fit();
-  };
-  function watch() {
-    if (!window.ResizeObserver) return;
-    var ro = new ResizeObserver(function () {
-      if (Date.now() - lastFit < 700 || pend) return;
-      pend = setTimeout(function () {
-        pend = 0;
-        fit();
-      }, 120);
-    });
-    document.querySelectorAll(".sv3-dgi").forEach(function (e) {
-      ro.observe(e);
     });
   }
   var n = 0,
@@ -104,16 +77,6 @@
       fit();
       if (++n > 12) clearInterval(iv);
     }, 500);
-  setTimeout(watch, 1500);
-  /* діаграми дорисовуються/анімуються вже після першого підрахунку — підтягуємо вирівнювання лівої колонки */
-  setInterval(function () {
-    if (document.hidden || innerWidth < 1100) return;
-    document.querySelectorAll(".sv3-card").forEach(function (c) {
-      var dg = c.querySelector(".sv3-dg"),
-        dgi = c.querySelector(".sv3-dgi");
-      if (dg && dgi) align(c, dg, dgi);
-    });
-  }, 1500);
   addEventListener("resize", function () {
     setTimeout(fit, 150);
     setTimeout(fit, 700);

@@ -3382,8 +3382,3 @@ html body .sv3-card .sv3-viz .sv3-dg p + div.rounded-full:not(#_):not(#__):not(#
 @media (min-width:1100px){
   html body .sv3-card .sv3-dgi:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______){margin-top:0 !important}
 }
-/* вирівнювання лівої колонки по верху/низу діаграми (значення --lt/--lb ставить landscapeDiagramFit.ts) */
-@media (min-width:1100px){
-  html body .sv3-card :is(.sv3-num,.sv3-h3,.sv3-desc):not(#_):not(#__):not(#___):not(#____){position:relative !important;top:var(--lt,0px) !important}
-  html body .sv3-card :is(.sv3-list,.sv3-cta):not(#_):not(#__):not(#___):not(#____){position:relative !important;top:calc(-1 * var(--lb,0px)) !important}
-}
