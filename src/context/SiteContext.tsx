@@ -375,7 +375,8 @@ export const SiteProvider = ({ children: n }) => {
       } catch {}
     };
   (React.useLayoutEffect(() => {
-    window.scrollTo(0, 0);
+    /* перехід між сторінками — одразу на початок (hero), без плавного «пролітання»: на html стоїть scroll-behavior:smooth */
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
   }, [s, i]),
     React.useEffect(() => {
       const E = () => {
