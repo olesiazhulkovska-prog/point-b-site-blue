@@ -194,7 +194,7 @@ export const CaseCard = ({
             )}
             <div className="pb-cc-tail flex flex-col">
               {y && (
-                <p className="text-base text-[color:var(--ink)] font-manrope leading-snug line-clamp-2 min-h-[2.7rem]">
+                <p style={{ WebkitLineClamp: 3 }} className="text-base text-[color:var(--ink)] font-manrope leading-snug line-clamp-2 pr-16 min-h-[2.7rem]">
                   {Jp(y)}
                 </p>
               )}

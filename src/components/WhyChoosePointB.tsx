@@ -1613,16 +1613,16 @@ export const Vq = () => {
           </div>
         </div>
         <span
-          className="self-center @min-[300px]:mt-[25px] font-manrope text-base @min-[300px]:text-lg font-bold leading-none"
+          className="self-center font-manrope text-base @min-[300px]:text-lg font-bold leading-none"
           style={{
             color: _e.amber,
           }}
         >
           +
         </span>
-        <div className="min-w-0 flex-1">
+        <div className="pb-base-col min-w-0 flex-1">
           <div
-            className="mb-1 font-mono text-[14px]"
+            className="pb-base-label mb-1 font-mono text-[14px]"
             style={{
               color: _e.patina,
             }}
