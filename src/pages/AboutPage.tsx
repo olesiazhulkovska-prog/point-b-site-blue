@@ -133,8 +133,7 @@ export const AboutPage = () => {
           <nav className="ab-dir-line" aria-label="Напрямки роботи">
             {["Впровадження CRM", "Боти та AI-агенти", "Власна CRM-система"].map((t, x) => (
               <button key={x} type="button" onClick={() => n(DIRECTION_PAGES[x])} className="ab-dir-line__a">
-                <span>{t}</span>
-                <span className="ab-dir-line__go" aria-hidden="true">→</span>
+                {t}
               </button>
             ))}
           </nav>

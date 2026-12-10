@@ -3387,4 +3387,4 @@ html body .sv3-card .sv3-viz .sv3-dg p + div.rounded-full:not(#_):not(#__):not(#
 html body .pb-cc-metrics:not(#_):not(#__):not(#___){background:color-mix(in srgb, var(--card) 50%, transparent) !important;transition:background-color .25s ease, border-color .25s ease}
 html body .group:hover .pb-cc-metrics:not(#_):not(#__):not(#___){background:var(--card) !important}
 html body .pb-cc-more:not(#_):not(#__):not(#___){opacity:.72;transition:opacity .25s ease, color .25s ease}
-html body .group:hover .pb-cc-more:not(#_):not(#__):not(#___){opacity:1;color:#F98513}
+html body .group:hover .pb-cc-more:not(#_):not(#__):not(#___){opacity:1;color:#2431A4;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
