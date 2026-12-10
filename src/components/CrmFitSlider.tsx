@@ -85,7 +85,7 @@ export function CrmFitSlider({ keycrm, custom }: { keycrm: string; custom: strin
           style={{ ["--p" as string]: `${pct}%`, ["--edge" as string]: `${((EDGE + 0.5) / (STOPS.length - 1)) * 100}%` }}>
           <span className="pbf-fill" />
           <span className="pbf-edge" aria-hidden="true">
-            <b>keyCRM тут перестає вистачати</b>
+            <b>готової платформи тут перестає вистачати</b>
           </span>
           {STOPS.map((_, i) => (
             <span key={i} className={`pbf-dot${i <= pos + 0.01 ? " is-on" : ""}`} style={{ left: `${(i / (STOPS.length - 1)) * 100}%` }} />
@@ -109,7 +109,7 @@ export function CrmFitSlider({ keycrm, custom }: { keycrm: string; custom: strin
         </div>
         <p className="pbf-legend" aria-hidden="true">
           <i />
-          keyCRM тут перестає вистачати
+          готової платформи тут перестає вистачати
         </p>
         <div className="pbf-now" aria-live="polite">
           <strong>{STOPS[v].label}</strong>
@@ -120,7 +120,7 @@ export function CrmFitSlider({ keycrm, custom }: { keycrm: string; custom: strin
       <div className="pbf-cards">
         <div className={`pbf-card${custom_on ? "" : " is-on"}`}>
           <span className="pbf-tag">Готова платформа</span>
-          <h3>Впровадження keyCRM</h3>
+          <h3>Впровадження готової CRM</h3>
           <p>{keycrm}</p>
           <i className="pbf-badge">{custom_on ? "Вже не вистачає" : "Підходить вам"}</i>
         </div>
