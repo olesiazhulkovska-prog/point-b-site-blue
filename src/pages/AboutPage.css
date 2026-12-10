@@ -224,3 +224,6 @@ html:has(.ab-last):not(#_):not(#__){overflow-x:hidden!important}
 .ab-dir-line__a:not(#_):not(#__):hover{border-color:#F98513;box-shadow:0 18px 34px -20px rgba(17,17,68,.5);transform:translateY(-2px)}
 .ab-dir-line__go:not(#_):not(#__){flex:none;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:#F98513;color:#111144;font-size:20px;font-weight:800}
 @media (max-width:767px){.ab-dir-line:not(#_):not(#__){grid-template-columns:1fr;gap:12px}.ab-dir-line__a:not(#_):not(#__){padding:20px 22px}}
+/* №146: при наведенні кружок зі стрілкою заливається синім, стрілка біла */
+.ab-dir-line__go:not(#_):not(#__){transition:background-color .2s,color .2s}
+.ab-dir-line__a:not(#_):not(#__):hover .ab-dir-line__go,.ab-dir-line__a:not(#_):not(#__):focus-visible .ab-dir-line__go{background:#2431A4;color:#fff}
