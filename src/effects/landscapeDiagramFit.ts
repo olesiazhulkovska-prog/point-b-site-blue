@@ -42,11 +42,33 @@
       if (mt > 0) dgi.style.setProperty("margin-top", mt + "px");
     });
   }
+  /* чат змінює висоту вже після першого підрахунку (повідомлення, підказки) — перераховуємо, інакше діаграма з'їжджає вниз */
+  var lastFit = 0,
+    pend = 0;
+  var _fit = fit;
+  fit = function () {
+    lastFit = Date.now();
+    _fit();
+  };
+  function watch() {
+    if (!window.ResizeObserver) return;
+    var ro = new ResizeObserver(function () {
+      if (Date.now() - lastFit < 700 || pend) return;
+      pend = setTimeout(function () {
+        pend = 0;
+        fit();
+      }, 120);
+    });
+    document.querySelectorAll(".sv3-dgi").forEach(function (e) {
+      ro.observe(e);
+    });
+  }
   var n = 0,
     iv = setInterval(function () {
       fit();
       if (++n > 12) clearInterval(iv);
     }, 500);
+  setTimeout(watch, 1500);
   addEventListener("resize", function () {
     setTimeout(fit, 150);
     setTimeout(fit, 700);
