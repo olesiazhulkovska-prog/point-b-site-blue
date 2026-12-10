@@ -3384,8 +3384,8 @@ html body .sv3-card .sv3-viz .sv3-dg p + div.rounded-full:not(#_):not(#__):not(#
 }
 
 /* №149: блок із цифрами в картці кейсу — світліший у спокої, при наведенні на картку підсвічується; «Читати повний кейс» теж */
-html body .pb-cc-metrics:not(#_):not(#__):not(#___){background:color-mix(in srgb, var(--card) 50%, transparent) !important;transition:background-color .25s ease, border-color .25s ease}
-html body .group:hover .pb-cc-metrics:not(#_):not(#__):not(#___){background:var(--card) !important}
+html body .pb-cc-metrics:not(#_):not(#__):not(#___){background:color-mix(in srgb, #F4F7FF 50%, transparent) !important;transition:background-color .25s ease, border-color .25s ease}
+html body .group:hover .pb-cc-metrics:not(#_):not(#__):not(#___){background:#F4F7FF !important}
 html body .pb-cc-more:not(#_):not(#__):not(#___){opacity:1;color:#7A7FA3;font-weight:600;transition:color .25s ease}
 html body .group:hover .pb-cc-more:not(#_):not(#__):not(#___){opacity:1;color:#111144;font-weight:800;text-decoration:none}
 /* картка кейсу реагує на наведення: підйом через top (translate/scale зайняті анімацією появи) */
