@@ -120,3 +120,12 @@ html body .pb-lead div.flex.flex-wrap.gap-2\.5.items-center:not(#_):not(#__):not
 
 /* keyCRM: мінімум синього під крапками — падінг самої дуги-обгортки (за замовчуванням = --arc + 12px) */
 @media(max-width:1023px){html body .pb-band--arch:has(.pb-hero-media--after):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding-bottom:6px!important}}
+
+/* №124: сторінки послуг — один відступ замість 190 між секціями + 112 всередині; перший екран вирівняно (було 128) */
+@media (min-width:768px){
+  html body main:has(.sws) .pb-band:not(#_):not(#__):not(#___){--sec-y:clamp(36px,3vw,44px);padding-top:clamp(28px,2.6vw,38px)}
+  html body main:has(.sws) .pb-band:not(.pb-band--arch):not(#_):not(#__):not(#___){padding-bottom:clamp(28px,2.6vw,38px)}
+  html body main:has(.sws) .pb-band--arch:not(#_):not(#__):not(#___){padding-bottom:var(--arc)}
+  html body main:has(.sws) .pb-band--arch + .pb-band--light:not(#_):not(#__):not(#___){padding-top:var(--arc)}
+  html body main:has(.sws) .pb-hero:not(#_):not(#__):not(#___){padding-top:var(--sec-y)}
+}
