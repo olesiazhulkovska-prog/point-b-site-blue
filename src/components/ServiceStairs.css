@@ -26,8 +26,12 @@
   .pbst__n svg{width:32px;height:32px}
   .pbst__flag{right:16px;top:22px;bottom:auto}
   .pbst__flag::after{display:none}
-  /* №116: сходинка зберігається і на телефоні: кожен наступний крок зсунутий праворуч */
-  .pbst__step{margin-left:calc(var(--i,0)*min(18px,5vw))}
+  /* №116: на телефоні — нумерований список 01, 02, 03 без натяку на графік */
+  .pbst__steps{counter-reset:pbst}
+  .pbst__step{counter-increment:pbst}
+  .pbst__n svg{display:none}
+  .pbst__n::before{content:counter(pbst,decimal-leading-zero);display:block;font:800 30px/1 Manrope,"Inter Variable",system-ui,sans-serif;letter-spacing:.02em}
+  .pbst__flag{display:none}
 }
 
 .pbst__trail{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:1}
