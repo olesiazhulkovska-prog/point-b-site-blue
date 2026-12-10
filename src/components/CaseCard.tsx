@@ -100,7 +100,7 @@ export const CaseCard = ({
         data-industry={n.dataIndustry}
         data-cursor-label="Дивитись кейс →"
         onClick={() => s(n.slug)}
-        className="pb-case-card group relative h-full cursor-pointer"
+        className="pb-cc-card group relative h-full cursor-pointer"
       >
         <div
           ref={j}
