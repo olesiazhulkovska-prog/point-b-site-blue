@@ -31,10 +31,10 @@
   .pbst__step{counter-increment:pbst}
   .pbst__n svg{display:none}
   .pbst__n::before{content:counter(pbst,decimal-leading-zero);display:inline-block;padding:6px 10px;margin:-6px 0 0 -10px;border-radius:12px;font:800 30px/1 Manrope,"Inter Variable",system-ui,sans-serif;letter-spacing:.02em;transition:background-color .35s,color .35s}
-  /* активний крок: оранжева заливка (палітра №62) і темний номер — оранжевий текст на світлому не читається */
+  /* активний крок: просто оранжева цифра, без підкладки */
   .pb-band--light .pbst__n{color:#2431A4}
-  .pbst__step.is-on .pbst__n,.pb-band--light .pbst__step.is-on .pbst__n{color:#111144}
-  .pbst__step.is-on .pbst__n::before{background:#F98513;color:#111144}
+  .pbst__step.is-on .pbst__n,.pb-band--light .pbst__step.is-on .pbst__n{color:#F98513}
+  .pbst__step.is-on .pbst__n::before{background:transparent;color:#F98513}
   .pbst__flag{display:none}
 }
 
