@@ -6,7 +6,6 @@
 .pbst__step.is-on{background:rgba(255,255,255,.14);border-color:rgba(201,211,255,.55)}
 .pbst__step.is-on .pbst__n{color:#F98513}
 .pbst__step.is-done .pbst__n{color:#C9D3FF}
-.pbst__ground{height:8px;border-radius:0 0 10px 10px;background:rgba(201,211,255,.35)}
 /* прапорець «Результат» над верхньою сходинкою — окремо від тексту */
 .pbst__flag{position:absolute;right:20px;bottom:calc(100% + 22px);padding:8px 14px;border-radius:999px;background:#2431A4;color:#fff;font:700 12px/1 Manrope,"Inter Variable",system-ui,sans-serif;letter-spacing:.02em}
 .pbst__flag::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:14px;margin-left:-1px;background:#2431A4}
@@ -16,7 +15,6 @@
 .pb-band--light .pbst__n{color:#9AA9F0}
 .pb-band--light .pbst__step.is-on{background:#fff;border-color:#9AA9F0;box-shadow:0 -10px 30px -18px rgba(17,17,68,.5)}
 .pb-band--light .pbst__step.is-done .pbst__n{color:#2431A4}
-.pb-band--light .pbst__ground{background:#111144}
 
 /* телефон: сходинки йдуть вниз із відступом, маскот сидить на верхній грані активної картки */
 @media (max-width:767px){
@@ -28,7 +26,6 @@
   .pbst__n svg{width:32px;height:32px}
   .pbst__flag{right:16px;top:22px;bottom:auto}
   .pbst__flag::after{display:none}
-  .pbst__ground{display:none}
 }
 
 .pbst__trail{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:1}

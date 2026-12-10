@@ -82,7 +82,7 @@ export const Footer = () => {
             >
               <Logo className="text-[color:var(--ink)]" />
             </button>
-            <p className="text-[color:var(--ink)]/80 text-base max-w-md leading-relaxed font-manrope">
+            <p className="text-[color:var(--ink)]/80 text-base max-w-none leading-relaxed font-manrope">
               Систематизуємо продажі, комунікації та процеси бізнесу за
               допомогою CRM, AI та автоматизації.
             </p>

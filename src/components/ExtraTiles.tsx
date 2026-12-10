@@ -16,10 +16,10 @@ const RULES: [RegExp, LucideIcon][] = [
   [/instagram/i, MessageCircle],
   [/viber/i, Smartphone],
   [/whatsapp|messenger/i, MessageSquare],
-  [/середньому|великому/i, Building2],
-  [/готова crm|кастомізац/i, Layers],
-  [/незалежн|ліценз/i, KeyRound],
-  [/безпек|сервер/i, ShieldCheck],
+  [/середньому|великому|юросіб/i, Building2],
+  [/готова crm|кастомізац|платформа/i, Layers],
+  [/незалежн|ліценз|платити/i, KeyRound],
+  [/безпек|сервер|дані мають/i, ShieldCheck],
 ];
 const BRANDS: [RegExp, { path: string; title: string }][] = [
   [/telegram/i, siTelegram],
@@ -64,11 +64,15 @@ export default function ExtraTiles({ items }: { items: string[] }) {
   return (
     <div className="pbxt">
       {items.map((t, i) => {
-        const Icon = RULES.find(([r]) => r.test(t))?.[1] ?? FALLBACK[i % FALLBACK.length];
+        const [head, ...rest] = t.split(" | ");
+        const desc = rest.join(" | ");
+        const Icon = RULES.find(([r]) => r.test(head))?.[1] ?? FALLBACK[i % FALLBACK.length];
         return (
           <div className="pbxt__t" key={i}>
             <span className="pbxt__i"><Icon size={26} strokeWidth={1.7} /></span>
-            <span className="pbxt__x">{t}</span>
+            <span className="pbxt__x">
+              {desc ? (<><strong className="pbxt__h">{head}</strong><span className="pbxt__s">{desc}</span></>) : t}
+            </span>
           </div>
         );
       })}

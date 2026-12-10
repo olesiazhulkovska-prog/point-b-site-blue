@@ -197,7 +197,7 @@ export const CaseCard = ({
                 {Jp(y)}
               </p>
             )}
-            <span className="pr-16 text-[14px] font-semibold text-[color:var(--ink)] group-hover:text-[color:var(--ink)] transition-colors min-h-[32px] flex items-center">
+            <span className="pb-cc-more pr-16 text-[14px] font-semibold text-[color:var(--ink)] group-hover:text-[color:var(--ink)] transition-colors min-h-[32px] flex items-center">
               Читати повний кейс
             </span>
           </div>

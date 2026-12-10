@@ -1,6 +1,6 @@
 // @ts-nocheck
 /* Відновлено з прод-збірки; імена та типи доводяться вручну. */
-import { useEffect } from "react";
+import { Fragment, useEffect } from "react";
 import { ArrowRight, Bot, Check, CodeXml, Layers, Send, ChartColumn, Database } from "lucide-react";
 
 const STACK_ICONS = { "keyCRM": Layers, "Telegram": Send, "Power BI": ChartColumn, "Облікові системи": Database };
@@ -128,28 +128,18 @@ export const AboutPage = () => {
           <div className="pb-head max-w-2xl">
             <span className={eyebrow}>Спеціалізація</span>
             <h2 className="pb-h2 text-2xl sm:text-3xl font-extrabold text-[color:var(--ink)] mt-1 sm:tracking-tight">Три напрямки роботи</h2>
-            <p className="text-base mt-2">Комплексна синергія трьох ключових компетенцій в одній експертній команді</p>
+            
           </div>
-          <div className="ab-dir grid grid-cols-1 md:grid-cols-3 gap-5">
-            {o.map((d, x) => {
-              return (
-                <button
-                  key={x}
-                  type="button"
-                  style={{ "--i": x }}
-                  onClick={() => n(DIRECTION_PAGES[x])}
-                  className="text-left flex flex-col gap-4 p-7 rounded-3xl bg-[color:var(--surface)] border border-[color:var(--card-border)] shadow-[0_18px_36px_-26px_rgba(0,0,40,.55)] hover:border-[#F98513] hover:-translate-y-0.5 transition-all cursor-pointer"
-                >
-                  <AboutCardArt kind={x} />
-                  <h3 className="text-xl font-bold text-[color:var(--ink)] leading-snug">{d.title}</h3>
-                  <p className="text-base text-[color:var(--ink-soft)] leading-relaxed">{d.description}</p>
-                  <span className="mt-auto pt-2 inline-flex items-center gap-2 text-[15px] font-semibold text-[color:var(--ink)]">
-                    Детальніше <ArrowRight className="w-4 h-4" />
-                  </span>
+          <nav className="ab-dir-line" aria-label="Напрямки роботи">
+            {["Впровадження CRM", "Боти та AI-агенти", "Власна CRM-система"].map((t, x) => (
+              <Fragment key={x}>
+                {x > 0 && <span className="ab-dir-line__dot" aria-hidden="true">·</span>}
+                <button type="button" onClick={() => n(DIRECTION_PAGES[x])} className="ab-dir-line__a">
+                  {t}
                 </button>
-              );
-            })}
-          </div>
+              </Fragment>
+            ))}
+          </nav>
           <p style={{ marginTop: 44, marginBottom: 8 }} className="ab-stack__line text-center text-base sm:text-lg text-[color:var(--ink-soft)] leading-relaxed max-w-3xl mx-auto">
             Інтегруємо з тим, що вже працює у вас: сайт, маркетплейси, доставка, каса, бухгалтерія, месенджери.
           </p>
@@ -206,8 +196,8 @@ export const AboutPage = () => {
       <div className="pb-band pb-band--blue ab-last">
         <section className={wrap}>
           <div className="pb-hero ab-cta rounded-3xl border border-[color:var(--card-border)] px-6 py-14 sm:px-14 sm:py-20 text-center" style={{ backgroundImage: "var(--panel-gradient)" }}>
-            <span className={eyebrow}>Партнерство з Point B</span>
-            <h2 className="pb-h2 text-3xl sm:text-5xl font-extrabold text-[color:var(--ink)] sm:tracking-tight mt-3 max-w-3xl mx-auto leading-tight">Почніть з аудиту ваших процесів</h2>
+            <span className={eyebrow}>Наступний крок</span>
+            <h2 className="pb-h2 text-3xl sm:text-5xl font-extrabold text-[color:var(--ink)] sm:tracking-tight mt-3 max-w-3xl mx-auto leading-tight">Почнемо з розбору ваших процесів</h2>
             <p className="text-base sm:text-lg text-[color:var(--ink)]/85 mt-5 max-w-xl mx-auto">Зв’яжіться з нами або перегляньте реалізовані проєкти у вашій галузі.</p>
             <div className="ab-cta__row flex flex-col sm:flex-row items-center justify-center gap-4">
               <a

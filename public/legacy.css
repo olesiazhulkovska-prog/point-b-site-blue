@@ -777,7 +777,7 @@ section[id], div[id$="-section"], #service-cards-container { scroll-margin-top: 
 ::selection { background: #F98513; color: #111144; }
 a:focus-visible, button:focus-visible, [role="button"]:focus-visible { outline: 2px solid #F98513; outline-offset: 3px; }
 #why-us-section .snap-start > .theme-light, #reviews-section figure, [id^="home-case-card"] > div:first-child { transition: transform .6s var(--pb-ease), box-shadow .6s var(--pb-ease); }
-#why-us-section .snap-start > .theme-light:hover, #reviews-section figure:hover { transform: translateY(-4px); box-shadow: 0 22px 40px -24px rgba(17,17,68,.5) !important; }
+/* №150: без підйому й тіні при наведенні — ці картки нікуди не ведуть */
 .sv3-num:not(#_) { -webkit-text-fill-color: transparent; color: transparent !important; }
 .sv3-copy { justify-content: center; }
 .sv3-cta { margin-top: 22px; }
@@ -3382,3 +3382,9 @@ html body .sv3-card .sv3-viz .sv3-dg p + div.rounded-full:not(#_):not(#__):not(#
 @media (min-width:1100px){
   html body .sv3-card .sv3-dgi:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______){margin-top:0 !important}
 }
+
+/* №149: блок із цифрами в картці кейсу — світліший у спокої, при наведенні на картку підсвічується; «Читати повний кейс» теж */
+html body .pb-cc-metrics:not(#_):not(#__):not(#___){background:color-mix(in srgb, var(--card) 50%, transparent) !important;transition:background-color .25s ease, border-color .25s ease}
+html body .group:hover .pb-cc-metrics:not(#_):not(#__):not(#___){background:var(--card) !important}
+html body .pb-cc-more:not(#_):not(#__):not(#___){opacity:.72;transition:opacity .25s ease, color .25s ease}
+html body .group:hover .pb-cc-more:not(#_):not(#__):not(#___){opacity:1;color:#F98513}

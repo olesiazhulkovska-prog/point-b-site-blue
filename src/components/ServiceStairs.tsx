@@ -218,7 +218,6 @@ export function ServiceStairs({ items }: { items: string[] }) {
           <path key={i} d={d} mask={`url(#pbst-m${i})`} />
         ))}
       </svg>
-      <div className="pbst__ground" aria-hidden="true" />
     </div>
   );
 }

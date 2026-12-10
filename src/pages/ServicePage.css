@@ -98,6 +98,8 @@ html body:has(.pb-cases-end) footer.theme-dark:not(#_):not(#__):not(#___):not(#_
 .pbxt__t:not(#_):not(#__):hover{border-color:#F98513 !important;background:#fff !important;transform:translateY(-3px)}
 .pbxt__i:not(#_):not(#__){width:54px;height:54px;border-radius:16px;display:grid;place-items:center;color:#F98513;background:#FFF4E8;border:1px solid #FFD2A1}
 .pbxt__x:not(#_):not(#__){font-size:17px;line-height:1.4;font-weight:700;color:#111144}
+.pbxt__x .pbxt__h:not(#_):not(#__){display:block;font-weight:700}
+.pbxt__x .pbxt__s:not(#_):not(#__){display:block;margin-top:6px;font-size:15px;line-height:1.45;font-weight:400;color:#111144;opacity:.78}
 @media(prefers-reduced-motion:reduce){.pbxt__t:not(#_):not(#__){transition:none}.pbxt__t:not(#_):not(#__):hover{transform:none}}
 
 /* lead form: chip rows wrap inside the card (the global mobile "scroll row" rule must not apply here) */
@@ -129,3 +131,6 @@ html body .pb-lead div.flex.flex-wrap.gap-2\.5.items-center:not(#_):not(#__):not
   html body main:has(.sws) .pb-band--arch + .pb-band--light:not(#_):not(#__):not(#___){padding-top:var(--arc)}
   html body main:has(.sws) .pb-hero:not(#_):not(#__):not(#___){padding-top:var(--sec-y)}
 }
+
+/* №142: 4 короткі тези — сітка 2×2, без сироти в третьому ряду */
+@media (min-width:768px){.pbxt:has(.pbxt__s):not(#_):not(#__){grid-template-columns:repeat(2,minmax(0,1fr))}}

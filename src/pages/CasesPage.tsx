@@ -49,11 +49,6 @@ export const CasesPage = () => {
             <h1 className="pb-h2 text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[color:var(--ink)] sm:tracking-tight leading-tight">
               Кейси впровадження систем<br className="pb-cases-br" /> у реальному бізнесі
             </h1>
-            <p className="text-base sm:text-lg text-[color:var(--ink-soft)] leading-relaxed font-normal pt-1">
-              Реальні приклади того, як компанії позбулися операційного хаосу,
-              пришвидшили обробку замовлень та налагодили системні продажі на
-              базі keyCRM, AI-ботів та Power BI.
-            </p>
           </div>
         </div>
       </section>
@@ -118,10 +113,10 @@ export const CasesPage = () => {
         <div className="pb-cases-frame rounded-3xl text-[color:var(--ink)] p-8 sm:p-14 border border-[color:var(--card-border)] text-center" style={{ background: "linear-gradient(rgb(27,46,140), rgb(17,17,68))" }}>
           <div className="pb-cases-frame-in max-w-2xl mx-auto space-y-5">
             <span className="text-[13px] font-bold uppercase tracking-widest text-[color:var(--accent-green)]">
-              Подібний результат для вашого бізнесу
+              Наступний крок
             </span>
             <h2 className="pb-h2 text-3xl sm:text-4xl font-extrabold text-[color:var(--ink)] sm:tracking-tight">
-              Бажаєте систематизувати свій відділ продажів?
+              Хочете такий самий результат у себе?
             </h2>
             <div className="pb-cases-lead-wrap">
               <button
