@@ -3386,12 +3386,12 @@ html body .sv3-card .sv3-viz .sv3-dg p + div.rounded-full:not(#_):not(#__):not(#
 /* №149: блок із цифрами в картці кейсу — світліший у спокої, при наведенні на картку підсвічується; «Читати повний кейс» теж */
 html body .pb-cc-metrics:not(#_):not(#__):not(#___){background:color-mix(in srgb, var(--card) 50%, transparent) !important;transition:background-color .25s ease, border-color .25s ease}
 html body .group:hover .pb-cc-metrics:not(#_):not(#__):not(#___){background:var(--card) !important}
-html body .pb-cc-more:not(#_):not(#__):not(#___){opacity:.72;transition:opacity .25s ease, color .25s ease}
+html body .pb-cc-more:not(#_):not(#__):not(#___){opacity:1;color:#656A92;transition:color .25s ease}
 html body .group:hover .pb-cc-more:not(#_):not(#__):not(#___){opacity:1;color:#111144;text-decoration:none}
 /* картка кейсу реагує на наведення: легкий підйом і тінь (форма вирізана clip-path, тому drop-shadow) */
-html body .pb-cc-card:not(#_):not(#__){transition:transform .3s ease, filter .3s ease}
+html body .pb-cc-card:not(#_):not(#__){transition:translate .3s ease, filter .3s ease}
 @media (hover:hover) and (prefers-reduced-motion:no-preference){
-  html body .pb-cc-card:not(#_):not(#__):hover{transform:translateY(-4px);filter:drop-shadow(0 14px 24px rgba(5,5,40,.45))}
+  html body .pb-cc-card:not(#_):not(#__):hover{translate:0 -6px;filter:drop-shadow(0 16px 28px rgba(110,130,255,.38))}
 }
 
 /* №148: підпис «Ваше» поза потоком, щоб «+» і «=» стояли по центру самого блока «Ваша специфіка» */
