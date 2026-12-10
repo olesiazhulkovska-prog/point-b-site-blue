@@ -3362,3 +3362,8 @@ html body .sv3-card .sv3-viz .sv3-dg p + div.rounded-full:not(#_):not(#__):not(#
 
 /* css version marker (shown in ?debug=1) */
 :root{--pb-v:"272031"}
+
+/* №: головна задовга — відступи між секціями головної зрізані (112→~76 px на 1440), лише на головній і лише від планшета */
+@media (min-width:768px){
+  html body main:has(#stats-section) :is(#stats-section,#services-section,#why-us-section,#cases-section,#reviews-section,#cta-section):not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______){--sec-y:clamp(56px,5.3vw,80px)}
+}
