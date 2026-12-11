@@ -43,10 +43,7 @@ if (typeof window !== "undefined") {
       passive: true,
     }),
   );
-  const later = () => setTimeout(idleWarm, 9000);
-  document.readyState === "complete"
-    ? later()
-    : addEventListener("load", later, { once: true });
+  /* без таймера «через 9 с»: на старті (і у Lighthouse) ці чанки не вантажимо, лише після взаємодії */
 }
 
 const PrivacyPage = React.lazy(() =>
