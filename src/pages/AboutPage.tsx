@@ -124,7 +124,7 @@ export const AboutPage = () => {
 
       {/* 2. directions + stack (light) */}
       <div className="pb-band pb-band--light">
-        <section className={wrap}>
+        <section className={wrap + " ab-stack-sec"}>
           <div className="pb-head max-w-2xl">
             <span className={eyebrow}>Спеціалізація</span>
             <h2 className="pb-h2 text-2xl sm:text-3xl font-extrabold text-[color:var(--ink)] mt-1 sm:tracking-tight">Три напрямки роботи</h2>
