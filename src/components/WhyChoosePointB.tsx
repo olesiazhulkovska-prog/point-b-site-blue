@@ -841,7 +841,7 @@ export const C_ag = ({
               </div>
               <svg
                 viewBox="0 0 200 60"
-                className="w-full flex-1 min-h-[56px]"
+                className="w-full h-12 shrink-0"
                 preserveAspectRatio="none"
                 aria-hidden="true"
               >
