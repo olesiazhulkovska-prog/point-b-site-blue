@@ -10,3 +10,20 @@ createRoot(document.getElementById("root")!).render(
     <App />
   </React.StrictMode>,
 );
+
+/* статичний перший екран з HTML (див. scripts/prerender.mjs): знімаємо, коли справжній герой уже намальований */
+(() => {
+  const shell = document.getElementById("pb-shell");
+  if (!shell) return;
+  let tries = 0;
+  const drop = () => shell.remove();
+  const check = () => {
+    const ready = document.querySelector("#root #hero-dark h1");
+    if (ready || ++tries > 80) {
+      requestAnimationFrame(() => requestAnimationFrame(drop));
+      return;
+    }
+    setTimeout(check, 50);
+  };
+  check();
+})();

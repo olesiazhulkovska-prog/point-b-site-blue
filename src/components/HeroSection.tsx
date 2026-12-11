@@ -5,7 +5,7 @@ import { motion } from "motion/react";
 /* Відновлено з прод-збірки; імена та типи доводяться вручну. */
 import { ArrowUpRight, Bot, CodeXml, Layers } from "lucide-react";
 import { useSite } from "../context/SiteContext";
-export const Dp = (n) => ({
+export const Dp = (n) => (typeof window !== "undefined" && window.__pbShell) ? ({ initial: false, animate: { opacity: 1, y: 0 }, transition: { duration: 0 } }) : {
   initial: {
     opacity: 0,
     y: 36,
@@ -19,7 +19,7 @@ export const Dp = (n) => ({
     delay: 0.15 + n * 2,
     ease: [0.22, 1, 0.36, 1],
   },
-});
+};
 export const HeroSection = ({ onScrollToCases: n, onScrollToServices: s }) => {
   const { navigateTo: o } = useSite();
   return (

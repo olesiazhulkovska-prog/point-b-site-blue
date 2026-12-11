@@ -1,0 +1,36 @@
+/* Статичний перший екран головної: простий і самодостатній, показується з HTML ще до JS-бандла. React знімає його (src/main.tsx), коли малює справжній. Розміри виміряні з реального героя. */
+#pb-shell{position:fixed;inset:0;z-index:35;overflow:hidden;pointer-events:none;background:linear-gradient(180deg,#111144 0,#111144 72%,#1a247c 100%);color:#F4F7FF;font-family:Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+#pb-shell *{box-sizing:border-box;margin:0}
+#pb-shell svg{display:block;flex:none}
+#pb-shell i{display:grid;place-items:center;border-radius:50%;font-style:normal}
+#pb-shell .pbs-hd{position:absolute;inset:0 0 auto 0;height:80px}
+#pb-shell .pbs-menu{position:absolute;top:16px;left:clamp(16px,6vw,32px);width:44px;height:44px;border-radius:50%;border:1px solid rgba(201,211,255,.28);background:rgba(17,17,68,.6);display:grid;place-items:center}
+#pb-shell .pbs-logo,#pb-shell .pbs-nav{display:none}
+#pb-shell .pbs-cta{position:absolute;top:16px;right:clamp(16px,6vw,32px);height:44px;padding:0 24px;border-radius:999px;background:#F98513;color:#111144;font-weight:700;font-size:16px;display:flex;align-items:center;gap:14px;white-space:nowrap}
+#pb-shell .pbs-cta i{display:none;width:40px;height:40px;background:#fff}
+#pb-shell .pbs-main{position:absolute;left:0;right:0;top:45%;transform:translateY(-50%);padding:0 16px;display:flex;flex-direction:column;align-items:center}
+#pb-shell .pbs-badge{padding:5px 12px;border:1px solid rgba(255,255,255,.18);border-radius:24px;background:rgba(17,17,68,.4);color:#b9bdf0;font-weight:500;font-size:clamp(14px,1.1vw,16px);line-height:1.5;letter-spacing:.02em}
+#pb-shell .pbs-badge b{color:#FFB04A;font-weight:700}
+#pb-shell .pbs-h1{width:100%;margin:15px 0 44px;text-align:center;color:#fff;font-weight:500;font-size:min(8vw,40px);line-height:.927;letter-spacing:-.035em}
+#pb-shell .pbs-h1 span{display:block;text-wrap:balance}
+#pb-shell .pbs-h1 .pbs-ac{color:#F98513}
+#pb-shell .pbs-btns{width:100%;display:flex;flex-direction:column;gap:12px}
+#pb-shell .pbs-btns>div{display:flex;align-items:center;justify-content:space-between;gap:24px;height:56px;padding:8px 8px 8px 24px;border-radius:999px;font-weight:600;font-size:16px;line-height:1.2;text-transform:lowercase}
+#pb-shell .pbs-btns i{width:40px;height:40px}
+#pb-shell .pbs-b1{background:#F98513;color:#111144}.pbs-b1 i{background:#fff;color:#111144}
+#pb-shell .pbs-b2{height:58px!important;background:#111144;color:#fff;border:1px solid rgba(201,211,255,.35)}.pbs-b2 i{background:#C9D3FF;color:#111144}
+@media (min-width:640px){
+ #pb-shell .pbs-menu{display:none}
+ #pb-shell .pbs-logo{display:block;position:absolute;top:21px;left:clamp(24px,5.55vw,80px);font:800 21px/1.33 Montserrat,"Inter Variable",sans-serif!important;letter-spacing:.26em;text-transform:uppercase!important;color:#fff}
+ #pb-shell .pbs-nav{display:flex;position:absolute;top:23px;left:50%;transform:translateX(-50%);padding:8px;gap:0;border:1px solid rgba(201,211,255,.28);border-radius:999px;background:rgba(17,17,68,.6);font-weight:500;font-size:16px;line-height:24px;white-space:nowrap}
+ #pb-shell .pbs-nav span{display:flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;color:rgba(255,255,255,.92)}
+ #pb-shell .pbs-nav .pbs-on{background:#fff;color:#111144}
+ #pb-shell .pbs-cta{top:25px;right:clamp(24px,5.55vw,80px);height:54px;padding:0 7px 0 24px;font-weight:600}
+ #pb-shell .pbs-cta i{display:grid}
+ #pb-shell .pbs-h1{margin:24px 0 32px;font-size:6.67vw;letter-spacing:-.03em}
+ #pb-shell .pbs-btns{width:auto;flex-direction:row;gap:16px}
+ #pb-shell .pbs-btns>div{height:58px;width:232px;font-size:16px}
+ #pb-shell .pbs-btns .pbs-b2{width:246px}
+}
+@media (min-width:1100px){#pb-shell .pbs-h1{font-size:min(4.9vw,84px);line-height:1.08}}
+@media (min-width:1280px){#pb-shell .pbs-btns>div,#pb-shell .pbs-btns .pbs-b2{width:260px}}

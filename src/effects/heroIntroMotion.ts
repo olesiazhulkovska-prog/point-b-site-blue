@@ -16,6 +16,8 @@
   function hero() {
     var h = document.querySelector("#hero-dark h1");
     if (!h || h.__pbx) return false;
+    /* текст уже показано статично з HTML — без повторного «виїзду» */
+    if (window.__pbShell) { h.__pbx = 1; return true; }
     h.__pbx = 1;
     [].forEach.call(h.children, function (s, i) {
       rise(s, 250 + i * 150, 34);
