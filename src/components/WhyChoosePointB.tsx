@@ -332,11 +332,11 @@ export const M1 = Array.from(
   },
 ).join(" ");
 export const Pp = [
-  "M178 89 C196 89 190 225 208 225",
-  "M178 225 L208 225",
-  "M178 361 C196 361 190 225 208 225",
-  "M459 190 C476 190 472 120 486 120",
-  "M628 232 L628 262",
+  "M170 89 L178 89 C196 89 190 225 208 225 L218 225",
+  "M170 225 L218 225",
+  "M170 361 L178 361 C196 361 190 225 208 225 L218 225",
+  "M450 190 L459 190 C476 190 472 120 486 120 L496 120",
+  "M628 216 L628 266",
 ];
 export const C_ag = ({
   onSelectService: n,
@@ -425,6 +425,11 @@ export const C_ag = ({
     Se = useTransform(h, [0, 0.05], [0, 1]),
     he = useTransform(w, [0, 0.05], [0, 1]),
     Re = useTransform(F, [0, 0.05], [0, 1]),
+    // Chrome недомальовує лінію через pathLength при нерівномірному розтягу svg:
+    // коли лінія доведена до кінця, показуємо суцільну копію поверх
+    fin0 = useTransform(h, [0.985, 1], [0, 1]),
+    fin3 = useTransform(w, [0.985, 1], [0, 1]),
+    fin4 = useTransform(F, [0.985, 1], [0, 1]),
     G = p >= 0.3,
     E = () => (n == null ? undefined : n(0)),
     S = () => (n == null ? undefined : n(1)),
@@ -466,7 +471,7 @@ export const C_ag = ({
             aria-hidden="true"
           >
             <defs>
-              <linearGradient id="link-grad" x1="0" x2="1" y1="0" y2="0">
+              <linearGradient id="link-grad" gradientUnits="userSpaceOnUse" x1="0" x2="760" y1="0" y2="0">
                 <stop
                   offset="0%"
                   style={{
@@ -506,6 +511,16 @@ export const C_ag = ({
                     strokeLinecap="round"
                     style={{
                       pathLength: oe,
+                    }}
+                  />
+                  <motion.path
+                    d={X}
+                    fill="none"
+                    stroke="url(#link-grad)"
+                    strokeWidth="2.6"
+                    strokeLinecap="round"
+                    style={{
+                      opacity: Z < 3 ? fin0 : Z === 3 ? fin3 : fin4,
                     }}
                   />
                 </motion.g>
