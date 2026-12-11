@@ -3405,3 +3405,8 @@ html body .pb-cc-card:not(#_):not(#__){top:0;transition:top .3s ease}
   html body .pb-cc-metrics:not(#_):not(#__):not(#___):not(#____){min-height:11rem !important}
   html body .pb-cc-tail:not(#_):not(#__) p:not(#_):not(#__):not(#___){height:4.3rem;min-height:4.3rem;box-sizing:border-box}
 }
+
+/* Статистика: вертикальні роздільники коротші, цифри на ~48px ближче до графіка */
+@media (min-width: 768px) {
+  #stats-section .grid:not(#_) > div > div:first-child { margin-top: -48px !important; }
+}
