@@ -67,6 +67,8 @@
     }
   }
   function run0(root) {
+    /* прапорці замість :has() мають бути свіжими до першого getComputedStyle (див. hasFlags.ts) */
+    if (window.__pbxFlags) window.__pbxFlags();
     var small = matchMedia("(max-width:480px)").matches,
       mobile = matchMedia("(max-width:767px)").matches;
     var key = (small ? "s" : "") + (mobile ? "m" : "") + innerWidth;
@@ -224,8 +226,10 @@
             }
             if (
               e.parentElement &&
+              e.parentElement.nextElementSibling &&
+              e.parentElement.nextElementSibling.tagName === "H2" &&
               e.parentElement.matches(
-                ':is(#services-section,#why-us-section,#cases-section,#reviews-section,#cta-section) :is(div[class*="font-mono"],.cta-col > div.inline-flex):has(+ h2)',
+                ':is(#services-section,#why-us-section,#cases-section,#reviews-section,#cta-section) :is(div[class*="font-mono"],.cta-col > div.inline-flex)',
               )
             )
               sn = ["16px", "1.4"];

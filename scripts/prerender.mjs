@@ -31,7 +31,7 @@ for (const [route, s] of Object.entries(seo)) {
     const hd = homeShell.slice(0, homeShell.indexOf('<div class="pbs-main">'))
       .replace('<span class="pbs-on">Головна</span>', "<span>Головна</span>")
       .replace(new RegExp(`<span>(${active}[^<]*)`), '<span class="pbs-on">$1');
-    const guard = `<script>(function(){var s=document.getElementById("pb-shell");if(!s)return;if(location.pathname.replace(/\\/+$/,"")!=="/${route}"||/[?&]noshell\\b/.test(location.search)){s.remove()}})()</script>`;
+    const guard = `<script>(function(){document.documentElement.classList.add("pbh-nohd");document.body.classList.add("pbh-nohd");var s=document.getElementById("pb-shell");if(!s)return;if(location.pathname.replace(/\\/+$/,"")!=="/${route}"||/[?&]noshell\\b/.test(location.search)){s.remove()}})()</script>`;
     out = swap(out, /<\/head>/, `<style>${homeCss}${innerCss}</style></head>`);
     out = swap(out, /<div id="root"><\/div>/, `<div id="root"></div><div id="pb-shell" data-kind="inner" aria-hidden="true" inert>${hd}</div>${guard}`);
   }
@@ -47,7 +47,7 @@ if (existsSync("src/prerender/home-shell.html")) {
   if (!src.includes("Впорядковуємо продажі, фінанси та рекламу — щоб ви") || !shell.includes("Впорядковуємо продажі, фінанси та рекламу — щоб ви")) {
     console.warn("prerender: УВАГА — заголовок героя змінився, онови src/prerender/home-shell.html");
   }
-  const guard = `<script>(function(){var s=document.getElementById("pb-shell");if(!s)return;if(location.pathname!=="/"||/[?&]noshell\\b/.test(location.search)){s.remove();return}window.__pbShell=1})()</script>`;
+  const guard = `<script>(function(){document.documentElement.classList.add("pbh-nohd");document.body.classList.add("pbh-nohd");var s=document.getElementById("pb-shell");if(!s)return;if(location.pathname!=="/"||/[?&]noshell\\b/.test(location.search)){s.remove();return}window.__pbShell=1})()</script>`;
   let out = html;
   out = swap(out, /<\/head>/, `<style>${css}</style></head>`);
   out = swap(out, /<div id="root"><\/div>/, `<div id="root"></div><div id="pb-shell" aria-hidden="true" inert>${shell}</div>${guard}`);
