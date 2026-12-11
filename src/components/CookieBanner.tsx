@@ -11,8 +11,26 @@ export const CookieBanner = () => {
   React.useEffect(() => {
     try {
       if (!localStorage.getItem("point_b_cookie_consent")) {
-        const f = setTimeout(() => i(true), 1200);
-        return () => clearTimeout(f);
+        // Показуємо після першої взаємодії (або через 15 с), а не одразу після
+        // завантаження, щоб банер не ставав LCP-елементом і не заважав першому екрану.
+        const evs = ["pointerdown", "keydown", "touchstart", "scroll"];
+        let t1, t2;
+        const show = () => {
+          off();
+          clearTimeout(t2);
+          clearTimeout(t1);
+          t1 = setTimeout(() => i(true), 1200);
+        };
+        const off = () => evs.forEach((e) => window.removeEventListener(e, show));
+        evs.forEach((e) =>
+          window.addEventListener(e, show, { passive: true, once: true }),
+        );
+        t2 = setTimeout(show, 15000);
+        return () => {
+          off();
+          clearTimeout(t1);
+          clearTimeout(t2);
+        };
       }
     } catch {}
   }, []);
