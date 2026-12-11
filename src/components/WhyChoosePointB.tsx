@@ -90,7 +90,7 @@ export const pbSub = (ic, tx) => (
 );
 export const Qo = ({ icon: n, label: s, sub: o, compact: i }) => (
   <div
-    className={`flex ${i ? "flex-col justify-start text-center !gap-2.5 !px-2 !pt-4 !pb-4" : ""} items-center gap-2.5 md:gap-[1.1cqw] rounded-2xl md:rounded-[1.6cqw] px-3 py-2.5 md:px-[1.3cqw] md:py-0 h-full font-manrope`}
+    className={`flex ${i ? "flex-col justify-start text-center !gap-2 !px-2 !pt-3 !pb-3" : ""} items-center gap-2.5 md:gap-[1.1cqw] rounded-2xl md:rounded-[1.6cqw] px-3 py-2.5 md:px-[1.3cqw] md:py-0 h-full font-manrope`}
     style={cardSurfaceStyle}
   >
     <span
@@ -697,7 +697,7 @@ export const C_ag = ({
             opacity: y,
           }}
         >
-          <div className="min-h-[120px]">
+          <div>
             <Qo
               icon={<Inbox className="w-4 h-4" />}
               label="Сайт"
@@ -738,7 +738,7 @@ export const C_ag = ({
               compact
             />
           </div>
-          <div className="min-h-[120px]">
+          <div>
             <Qo
               icon={<MessageCircle className="w-4 h-4" />}
               label="Месенджери"
@@ -746,11 +746,11 @@ export const C_ag = ({
               compact
             />
           </div>
-          <div className="min-h-[120px]">
+          <div>
             <Qo
               icon={<Volume2 className="w-4 h-4" />}
               label="Реклама"
-              sub={pbSub([], "Видно, яка реклама принесла гроші")}
+              sub={pbSub(["Meta", "Google Ads"])}
               compact
             />
           </div>
@@ -828,7 +828,17 @@ export const C_ag = ({
               className="h-full rounded-3xl p-3.5 flex flex-col gap-2"
               style={cardSurfaceStyle}
             >
-              <Pill gold>Звіт</Pill>
+              <div className="flex items-center justify-between gap-2">
+                <Pill gold>Звіт</Pill>
+                <span
+                  className="text-[14px] font-manrope"
+                  style={{
+                    color: pillPalette.sand,
+                  }}
+                >
+                  для власника
+                </span>
+              </div>
               <svg
                 viewBox="0 0 200 60"
                 className="w-full flex-1 min-h-[56px]"
@@ -865,14 +875,21 @@ export const C_ag = ({
                   }}
                 />
               </svg>
-              <span
-                className="text-[14px] font-manrope"
-                style={{
-                  color: pillPalette.sand,
-                }}
-              >
-                для власника
-              </span>
+              <div className="flex flex-wrap gap-1.5">
+                {["Продажі по менеджерах", "Вартість заявки"].map((i) => (
+                  <span
+                    key={i}
+                    className="rounded-full px-2.5 py-1 text-[14px] font-manrope font-medium"
+                    style={{
+                      background: "var(--tint)",
+                      color: pillPalette.cream,
+                      border: "1px solid var(--card-border)",
+                    }}
+                  >
+                    {i}
+                  </span>
+                ))}
+              </div>
             </div>
           </motion.div>
         </div>
