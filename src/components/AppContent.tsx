@@ -147,7 +147,7 @@ export const AppContent = () => {
       <PageBackground hero={n === "index"} />
       {!d && <Header />}
       <main className="flex-grow relative z-10">
-        <React.Suspense fallback={null}>{i()}</React.Suspense>
+        <React.Suspense fallback={<div aria-hidden="true" style={{ minHeight: "100svh" }} />}>{i()}</React.Suspense>
       </main>
       {!d && <Footer />}
       <C_tq />
