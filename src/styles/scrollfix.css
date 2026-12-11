@@ -35,6 +35,11 @@ html body div:has(> button[aria-label^="Перейти до картки"]):not(
   html body main #stats-section:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10):not(#a11):not(#a12){padding-top:32px !important}
 }
 
+/* Соціальний доказ на мобільній: блок вище, менший верхній відступ секції */
+@media (max-width:767px){
+  html body main #stats-section:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10):not(#a11):not(#a12){padding-top:28px !important}
+}
+
 /* Кнопка «залишити заявку» в хедері: той самий hover, що й на hero-кнопках (без підстрибування; світліший оранжевий + стрілка зсувається) */
 html body #header-lead-modal-btn:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8){transition:background-color .22s ease !important}
 html body #header-lead-modal-btn:hover:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8){transform:none !important;translate:none !important;background:#FFA23D !important}

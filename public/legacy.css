@@ -3410,3 +3410,9 @@ html body .pb-cc-card:not(#_):not(#__){top:0;transition:top .3s ease}
 @media (min-width: 768px) {
   #stats-section .grid:not(#_) > div > div:first-child { margin-top: -48px !important; }
 }
+
+/* Статистика на мобільній: менші цифри, менші відступи, блок вище (№163 доп.) */
+@media (max-width: 767px) {
+  html body #stats-section .tabular-nums:not(#_):not(#__):not(#___), html body #stats-section .tabular-nums *:not(#_):not(#__):not(#___) { font-size: clamp(44px, 14vw, 60px) !important; }
+  html body #stats-section .grid > div:not(#_):not(#__):not(#___):not(#____) { padding-top: 14px !important; padding-bottom: 14px !important; }
+}
