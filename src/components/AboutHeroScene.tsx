@@ -3,13 +3,15 @@ import * as React from "react";
 import { siViber } from "simple-icons";
 import "./AboutHeroScene.css";
 
-/* Hero «Про компанію»: демонстрація CRM-продукту.
-   Повідомлення клієнта → відповідь AI-агента → створення замовлення → заявка рухається воронкою CRM.
-   HTML + CSS + SVG, без бібліотек. Один цикл ≈ 16 с. Стан — одне число s. */
+/* Hero «Про компанію»: одна думка на екран — розділи самої CRM, які перемикаються:
+   Огляд → Замовлення (всередині AI-агент веде діалог і оформлює замовлення) → Клієнти → Склад → Аналітика.
+   Кожен розділ тримається не менше 5 с (як у №128). HTML + CSS + SVG, без бібліотек.
+   Стан: sec — активний розділ, s — крок діалогу всередині «Замовлення». */
 
-const STEPS = [0, 500, 1500, 2700, 3900, 5400, 6700, 7900, 9300, 10700, 13000];
-const RESET_AT = 15000;
-const LOOP_AT = 15800;
+const HOLD = [5000, 13500, 5000, 5000, 5000]; /* тривалість розділів, мс */
+const CHAT_AT = [600, 2200, 3800, 6600, 8200, 9600]; /* кроки діалогу від початку розділу «Замовлення» */
+const START = HOLD.map((_, i) => HOLD.slice(0, i).reduce((a, b) => a + b, 0));
+const LOOP_AT = HOLD.reduce((a, b) => a + b, 0);
 
 /* монохромні іконки месенджерів (currentColor) */
 const SV = { viewBox: "0 0 32 32", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true };
@@ -29,22 +31,36 @@ const ICONS = [Insta, Tg, Wa, Vb];
 export const CHANNEL_ICONS = ICONS;
 
 const NAV = ["Огляд", "Замовлення", "Клієнти", "Склад", "Аналітика"];
-const COLS = [
-  { t: "Нові заявки", n: 3, cards: [["Андрій М.", "2 480 ₴"], ["Олена К.", "1 240 ₴"]] },
-  { t: "В роботі", n: 4, cards: [["Ірина Л.", "3 150 ₴"], ["Тарас Д.", "890 ₴"]] },
-  { t: "Успішні", n: 12, cards: [["Наталя Т.", "5 600 ₴"], ["Олег С.", "1 760 ₴"]] },
+const LEADS = [
+  ["Андрій М.", "Нова", "2 480 ₴", 0],
+  ["Олена К.", "Нова", "1 240 ₴", 1],
+  ["Ірина Л.", "В роботі", "3 150 ₴", 2],
+  ["Тарас Д.", "В роботі", "890 ₴", 3],
+];
+const CLIENTS = [
+  ["Наталя Т.", "5 замовлень", "5 600 ₴", 1],
+  ["Олег С.", "3 замовлення", "1 760 ₴", 2],
+  ["Ірина Л.", "2 замовлення", "3 150 ₴", 0],
+  ["Марія Ш.", "1 замовлення", "1 890 ₴", 3],
+];
+const STOCK = [
+  ["Сорочка, M", 14, 78],
+  ["Куртка, L", 6, 34],
+  ["Набір, 2 шт", 23, 100],
+  ["Худі, S", 9, 50],
 ];
 
 export const AboutHeroScene = () => {
   const root = React.useRef(null);
+  const [sec, setSec] = React.useState(0);
   const [s, setS] = React.useState(0);
-  const [ch, setCh] = React.useState(1);
 
   React.useEffect(() => {
     const el = root.current;
     if (!el) return;
     if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setS(10);
+      setSec(1);
+      setS(6);
       return;
     }
     let timers = [];
@@ -56,9 +72,11 @@ export const AboutHeroScene = () => {
     };
     const run = () => {
       clear();
-      setCh((c) => (c + 1) % 4);
-      STEPS.forEach((t, k) => k > 0 && timers.push(setTimeout(() => setS(k), t)));
-      timers.push(setTimeout(() => setS(0), RESET_AT));
+      setSec(0);
+      setS(0);
+      START.forEach((t, i) => i > 0 && timers.push(setTimeout(() => setSec(i), t)));
+      timers.push(setTimeout(() => setS(0), START[1]));
+      CHAT_AT.forEach((t, k) => timers.push(setTimeout(() => setS(k + 1), START[1] + t)));
       timers.push(setTimeout(run, LOOP_AT));
     };
     const sync = () => (visible && tabOn ? run() : clear());
@@ -92,9 +110,9 @@ export const AboutHeroScene = () => {
     };
   }, []);
 
-  const on = (k) => (s >= k ? " is-on" : "");
-  /* s: 1 канал · 2 питання клієнта · 3 агент друкує · 4 відповідь · 5 «Так, оформлюйте» · 6 «Готово…» + імпульс · 7 сповіщення · 8 заявка в CRM · 9 «В роботі» · 10 «Успішні» */
-  const col = s >= 10 ? 2 : s >= 9 ? 1 : 0;
+  const v = (i) => "abx__v" + (sec === i ? " is-on" : "");
+  const m = (k) => (s >= k ? " is-on" : "");
+  /* s: 1 питання клієнта · 2 агент друкує · 3 відповідь · 4 «Так, оформлюйте» · 5 «Готово…» · 6 замовлення створено */
 
   return (
     <div className="abx" ref={root} aria-hidden="true">
@@ -108,63 +126,112 @@ export const AboutHeroScene = () => {
             ))}
           </div>
         </div>
-        <span className={"abx__wire" + (s === 1 || s === 6 ? " is-run" : "")}><i /></span>
 
         {/* CRM */}
         <div className="abx__crm">
           <div className="abx__top"><i /><b>POINT B / CRM workspace</b></div>
           <div className="abx__body">
+            <div className="abx__tabs">
+              {NAV.map((n, i) => (
+                <span key={n} className={"abx__tab" + (i === sec ? " is-act" : "")}>{i === sec ? n : ""}</span>
+              ))}
+            </div>
             <ul className="abx__nav">
               {NAV.map((n, i) => (
-                <li key={n} className={i === 1 ? "is-act" : ""}>{n}</li>
+                <li key={n} className={i === sec ? "is-act" : ""}>{n}</li>
               ))}
             </ul>
             <div className="abx__main">
-              <div className="abx__cols">
-                {COLS.map((c) => (
-                  <div className="abx__col" key={c.t}>
-                    <span className="abx__ct">{c.t}<em>{c.n}</em></span>
-                    {c.cards.map(([a, b]) => (
-                      <span className="abx__k" key={a}><b>{a}</b><i>{b}</i></span>
+              <div className="abx__views">
+                {/* 0 · Огляд */}
+                <div className={v(0)}>
+                  <div className="abx__kpis">
+                    <span><b>3</b>Нові заявки</span>
+                    <span><b>4</b>В роботі</span>
+                    <span><b>12</b>Успішні</span>
+                  </div>
+                  <div className="abx__list">
+                    <span className="abx__lt">Останні заявки</span>
+                    {LEADS.map(([a, st, sum, c]) => {
+                      const I = ICONS[c];
+                      return (
+                        <span className="abx__row" key={a}>
+                          <span className="abx__ri"><I /></span>
+                          <b>{a}</b>
+                          <em>{st}</em>
+                          <i>{sum}</i>
+                        </span>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* 1 · Замовлення — тут агент веде діалог */}
+                <div className={v(1)}>
+                  <div className="abx__ai">
+                    <div className="abx__ah"><i />AI-агент</div>
+                    <div className="abx__chat">
+                      <div className={"abx__m abx__m--c" + m(1)}>Чи є розмір M? Скільки коштує доставка до Одеси?</div>
+                      <div className={"abx__m abx__m--b" + (s >= 2 ? " is-on" : "") + (s === 2 ? " is-typing" : "")}>
+                        <span className="abx__typing"><i /><i /><i /></span>
+                        <span className="abx__tx">Вітаю!<br />Так, розмір M є в наявності, доставка до Одеси коштує 70 ₴. Оформити замовлення?</span>
+                      </div>
+                      <div className={"abx__m abx__m--c" + m(4)}>Так, оформлюйте</div>
+                      <div className={"abx__m abx__m--b" + m(5)}>Готово, замовлення оформлено. Надішлю ТТН сюди, щойно відправимо.</div>
+                    </div>
+                  </div>
+                  <div className={"abx__made" + m(6)}>
+                    <span className="abx__ck"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9" /></svg></span>
+                    <span>Замовлення створено в CRM<small>Марія Ш. · 1 890 ₴</small></span>
+                  </div>
+                </div>
+
+                {/* 2 · Клієнти */}
+                <div className={v(2)}>
+                  <div className="abx__list">
+                    <span className="abx__lt">Клієнти</span>
+                    {CLIENTS.map(([a, n, sum, c]) => {
+                      const I = ICONS[c];
+                      return (
+                        <span className="abx__row" key={a}>
+                          <span className="abx__ri"><I /></span>
+                          <b>{a}</b>
+                          <em>{n}</em>
+                          <i>{sum}</i>
+                        </span>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* 3 · Склад */}
+                <div className={v(3)}>
+                  <div className="abx__list">
+                    <span className="abx__lt">Залишки на складі</span>
+                    {STOCK.map(([a, n, w]) => (
+                      <span className="abx__stk" key={a}>
+                        <b>{a}</b>
+                        <em>{n} шт</em>
+                        <span className="abx__sb"><span style={{ width: w + "%" }} /></span>
+                      </span>
                     ))}
                   </div>
-                ))}
-                <span className={"abx__k abx__k--new" + (s >= 8 ? " is-on" : "") + (s === 0 ? " is-reset" : "") + (s >= 10 ? " is-done" : "")} style={{ "--c": col }}>
-                  <b>Марія Ш.</b><i>1 890 ₴</i>
-                </span>
-              </div>
-              <div className="abx__low">
-                <div className="abx__bars">
-                  <span className="abx__bl">Продажі за тиждень</span>
-                  <div>{[38, 52, 44, 66, 58, 76, 92].map((h, i) => <span key={i} style={{ height: h + "%" }} className={i === 6 ? "is-last" : ""} />)}</div>
                 </div>
-                <div className="abx__sum">
-                  <span>Сума в роботі<b>48 320 ₴</b></span>
-                  <span>Конверсія<b>34%</b></span>
+
+                {/* 4 · Аналітика */}
+                <div className={v(4)}>
+                  <div className="abx__kpis abx__kpis--2">
+                    <span><b>48 320 ₴</b>Сума в роботі</span>
+                    <span><b>34%</b>Конверсія</span>
+                  </div>
+                  <div className="abx__bars">
+                    <span className="abx__lt">Продажі за тиждень</span>
+                    <div>{[38, 52, 44, 66, 58, 76, 92].map((h, i) => <span key={i} style={{ height: h + "%" }} className={i === 6 ? "is-last" : ""} />)}</div>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
-
-        {/* AI-агент */}
-        <div className="abx__ai">
-          <div className="abx__ah"><i />AI-агент</div>
-          <div className="abx__chat">
-            <div className={"abx__m abx__m--c" + (s >= 2 && s < 5 ? " is-on" : "")}>Чи є розмір M? Скільки коштує доставка до Одеси?</div>
-            <div className={"abx__m abx__m--b" + (s >= 3 && s < 6 ? " is-on" : "") + (s === 3 ? " is-typing" : "")}>
-              <span className="abx__typing"><i /><i /><i /></span>
-              <span className="abx__tx">Вітаю!<br />Так, розмір M є в наявності, доставка до Одеси коштує 70 ₴. Оформити замовлення?</span>
-            </div>
-            <div className={"abx__m abx__m--c" + (s < 2 || s >= 5 ? " is-on" : "")}>Так, оформлюйте</div>
-            <div className={"abx__m abx__m--b" + (s < 2 || s >= 6 ? " is-on" : "")}>Готово, замовлення оформлено. Надішлю ТТН сюди, щойно відправимо.</div>
-          </div>
-        </div>
-
-        {/* сповіщення */}
-        <div className={"abx__toast" + (s >= 7 && s < 10 ? " is-on" : "")}>
-          <span className="abx__ck"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9" /></svg></span>
-          Замовлення створено в CRM
         </div>
       </div>
     </div>
