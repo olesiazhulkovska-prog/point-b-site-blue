@@ -56,3 +56,9 @@ html body #services-section :is(.svc-j1,.svc-open) button:hover:not(#_):not(#__)
 /* About: зменшений відступ під рядком «Інтегруємо з тим…» перед синім блоком */
 html body main .ab-stack-sec:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10):not(#a11):not(#a12){padding-bottom:0 !important}
 @media (min-width:768px){html body main .ab-stack-sec:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10):not(#a11):not(#a12){padding-bottom:24px !important}}
+
+/* Мобільна головна: менші відступи навколо вигину під блоком 220+/90%/10+ */
+@media (max-width:767px){
+  html body main #stats-section:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10):not(#a11):not(#a12){padding-bottom:24px !important}
+  html body main #services-section:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6):not(#a7):not(#a8):not(#a9):not(#a10):not(#a11):not(#a12){padding-top:56px !important}
+}
