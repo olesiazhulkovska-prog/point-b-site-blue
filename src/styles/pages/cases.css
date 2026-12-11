@@ -1,0 +1,31 @@
+/* Правила, що стосуються лише цієї сторінки: винесені з legacy.css, щоб не рахуватись на кожній сторінці (перерахунок стилів). */
+
+html body div.sticky:has(> div > #case-back-to-list-btn):not(#_):not(#__):not(#___):not(#____){background:#141C4F !important;background-color:#141C4F !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;border-bottom:1px solid rgba(255,255,255,.14) !important;box-shadow:0 8px 20px rgba(7,10,40,.45) !important}
+html body:has(#case-back-to-list-btn) header:not(#_):not(#__):not(#___){border-bottom-color:transparent !important;box-shadow:none !important}
+html body div.sticky:has(> div > #case-back-to-list-btn):not(#_):not(#__):not(#___):not(#____):not(#_____){top:76px !important}
+@media (min-width:768px){html body div.sticky:has(> div > #case-back-to-list-btn):not(#_):not(#__):not(#___):not(#____):not(#_____){top:92px !important}}
+html:has(.pb-cases-page):not(#_):not(#__):not(#___):not(#____),html:has(.pb-cases-page) body:not(#_):not(#__):not(#___):not(#____){background-color:#111144 !important}
+html.pb-inner body main > div.min-h-screen.pb-cases-page:not(#_):not(#__):not(#___):not(#____){background:linear-gradient(180deg,transparent 0,transparent var(--hh,0px),#111144 var(--hh,0px)) !important}
+html.pb-inner body div.min-h-screen.pb-cases-page > section:not(:first-child):not(#_):not(#__):not(#___){background:#111144 !important;box-shadow:0 0 0 100vmax #111144}
+html body .pb-cases-page .pb-vortex-hero:not(#_):not(#__){border-bottom-color:transparent !important}
+html body .pb-cases-page .pb-vortex-hero:not(#_):not(#__)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:clamp(140px,22vh,240px);background:linear-gradient(180deg,rgba(17,17,68,0),#111144);z-index:0;pointer-events:none}
+html body .pb-case-page:not(#_):not(#__){overflow-x:clip}
+html.pb-inner body div.min-h-screen.pb-cases-page > section.pb-case-hero:not(#_):not(#__):not(#___):not(#____){background:#111144 !important;box-shadow:none !important;clip-path:none !important}
+html body .pb-case-page .pb-band h2:not(#_):not(#__){font-size:clamp(28px,3vw,44px);line-height:1.12;margin:8px 0 0}
+html body .pb-case-page .pb-case-card h2:not(#_):not(#__){font-size:clamp(22px,2.2vw,30px);margin:8px 0 24px}
+html body .pb-case-page .pb-case-card ul:not(#_):not(#__){display:flex;flex-direction:column;gap:14px}
+html body .pb-case-page #section-result h2 + p:not(#_):not(#__){margin-top:16px}
+html body .pb-case-page .pb-case-stepgrid:not(#_):not(#__){margin-top:40px}
+html body .pb-case-page .pb-case-card h2:not(#_):not(#__):not(#___){font-size:clamp(22px,2.2vw,30px) !important;margin:8px 0 24px !important}
+html body .pb-case-page .pb-case-card h2:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______){font-size:clamp(22px,2.2vw,30px) !important;line-height:1.2 !important}
+html body .pb-case-page .pb-case-card-t:not(#_):not(#__){font-size:clamp(22px,2.2vw,30px);line-height:1.2;font-weight:700;margin:8px 0 24px;letter-spacing:-.01em;color:#111144}
+html body .pb-case-page #section-result h2 + p:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______){color:#2A2E5C !important;font-size:clamp(17px,1.4vw,20px) !important;line-height:1.55 !important;max-width:48rem}
+html body .pb-case-page .pb-flow-r h3.pb-flow-title:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______),html body .pb-case-page .pb-band-white .pb-flow-r h3.pb-flow-title:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______){color:#fff !important;-webkit-text-fill-color:#fff !important}
+@media (min-width:761px){
+  html body .pb-cases-page:not(#_):not(#__){padding-bottom:0}
+  html body:has(.pb-cases-page) #site-footer:not(#_):not(#__){padding-top:0}}
+@media (max-width:760px){
+  html body .pb-case-page:not(#_):not(#__){padding-bottom:0 !important}
+  html body:has(.pb-case-page) #site-footer:not(#_):not(#__){padding-top:16px !important}
+  html body .pb-cases-page:not(#_):not(#__){padding-bottom:0 !important}
+  html body:has(.pb-cases-page) #site-footer:not(#_):not(#__){padding-top:16px !important}}

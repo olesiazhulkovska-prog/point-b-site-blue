@@ -1,5 +1,6 @@
 // @ts-nocheck
 /* Відновлено з прод-збірки; імена та типи доводяться вручну. */
+import "../styles/pages/cases.css";
 import IntegrationTiles from "../components/IntegrationTiles";
 import { useEffect, useState } from "react";
 import {

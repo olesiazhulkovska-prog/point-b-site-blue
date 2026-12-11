@@ -1807,10 +1807,6 @@ html body div.group.relative.h-full.cursor-pointer div.bg-\[color\:var\(--peach\
 @media (max-width:760px){[id^="home-case-card"] div.mt-auto > div.rounded-2xl:not(#_):not(#__){background:none !important;border:0 !important;box-shadow:none !important;backdrop-filter:none !important;padding:12px 0 0 !important;border-top:1px solid rgba(17,17,68,.14) !important;border-radius:0 !important;gap:16px !important}[id^="home-case-card"] div.mt-auto{gap:12px !important}[id^="home-case-card"] .h-\[150px\]:not(#_){height:120px !important}}
 [id^="home-case-card"] h3:not(#_):not(#__):not(#___){color:#111144 !important;font-size:var(--fs-h3-card) !important;line-height:1.2 !important}
 #why-us-section:not(#_):not(#__):not(#___):not(#____):not(#_____)::before,#why-us-section:not(#_):not(#__):not(#___):not(#____):not(#_____)::after{display:none !important;animation:none !important;background:none !important}
-html body div.sticky:has(> div > #case-back-to-list-btn):not(#_):not(#__):not(#___):not(#____){background:#141C4F !important;background-color:#141C4F !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;border-bottom:1px solid rgba(255,255,255,.14) !important;box-shadow:0 8px 20px rgba(7,10,40,.45) !important}
-html body:has(#case-back-to-list-btn) header:not(#_):not(#__):not(#___){border-bottom-color:transparent !important;box-shadow:none !important}
-html body div.sticky:has(> div > #case-back-to-list-btn):not(#_):not(#__):not(#___):not(#____):not(#_____){top:76px !important}
-@media (min-width:768px){html body div.sticky:has(> div > #case-back-to-list-btn):not(#_):not(#__):not(#___):not(#____):not(#_____){top:92px !important}}
 html body div.fixed.z-50.backdrop-blur-md:has(a[href*="privacy"],a[href*="polic"],button):has(> div.md\:hidden):not(#_):not(#__):not(#___){background:#141C4F !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
 /* pb-r62: stats centred; services cards spacing / chat fit / CRM labels (no :has — it stalls the normaliser) */
 html body #stats-section .grid > div:not(#_):not(#__):not(#___):not(#____){align-items:center !important;text-align:center !important}
@@ -1984,45 +1980,7 @@ footer [aria-label="Point B"] > span:last-child:not(#_):not(#__){display:inline-
 html body .pbx-vortex:not(#_):not(#__) canvas:not(#_){opacity:.55 !important;filter:brightness(1.3) saturate(1.15)}
 html body footer canvas:not(#_):not(#__):not(#___){opacity:.55 !important}
 /* thank-you: white card, fits viewport */
-html body main > div.min-h-screen:has(#thank-you-home-btn):not(#_):not(#__):not(#___):not(#____){background:#fff !important;--ink:#111144;--ink-soft:#3b4290;--muted:#6b72a8;--card:#fff;--card-border:#e3e6f5;--tint:#eef1ff;--accent-green:#E06F00;min-height:100svh !important;padding:88px 16px 16px !important;justify-content:flex-start !important;box-sizing:border-box}
-html body main > div.min-h-screen:has(#thank-you-home-btn) > div:not(#_):not(#__){background:#fff !important;border:1px solid #e3e6f5 !important;box-shadow:0 20px 60px rgba(17,17,68,.12) !important;padding:20px 28px !important;max-width:620px !important;gap:0 !important}
-html body main > div.min-h-screen:has(#thank-you-home-btn) > div > *:not(#_){margin-top:0 !important;margin-bottom:clamp(8px,1.6svh,14px) !important}
-html body main > div.min-h-screen:has(#thank-you-home-btn) > div > *:last-child:not(#_){margin-bottom:0 !important}
-html body main > div.min-h-screen:has(#thank-you-home-btn) h1:not(#_):not(#__){font-size:clamp(22px,3.8svh,34px) !important;line-height:1.1 !important;color:#111144 !important}
-html body main > div.min-h-screen:has(#thank-you-home-btn) p:not(#_):not(#__){font-size:clamp(14px,1.9svh,16px) !important;line-height:1.4 !important;color:#3b4290 !important}
-html body main > div.min-h-screen:has(#thank-you-home-btn) > div > div:first-child:not(#_){width:clamp(36px,5.5svh,52px) !important;height:clamp(36px,5.5svh,52px) !important;border-radius:16px !important}
-html body main > div.min-h-screen:has(#thank-you-home-btn) :is(div,span,strong,li,a):not(#_):not(#__):not(#___){color:inherit}
-html body main > div.min-h-screen:has(#thank-you-home-btn) [class*="p-6"]:not(#_):not(#__){padding:10px 14px !important}
-html body main > div.min-h-screen:has(#thank-you-home-btn) [class*="p-6"] div{font-size:clamp(12px,1.7svh,14px) !important;line-height:1.3 !important;color:#111144 !important}
-html body main > div.min-h-screen:has(#thank-you-home-btn) a:not(#_):not(#__){color:#111144 !important}
-@media (max-width:520px){html body main > div.min-h-screen:has(#thank-you-home-btn):not(#_):not(#__):not(#___):not(#____){padding:76px 10px 10px !important}html body main > div.min-h-screen:has(#thank-you-home-btn) > div:not(#_):not(#__){padding:14px 14px !important;border-radius:20px !important}html body main > div.min-h-screen:has(#thank-you-home-btn) > div > div:first-child:not(#_){display:none !important}html body main > div.min-h-screen:has(#thank-you-home-btn) h1:not(#_):not(#__){font-size:22px !important}html body main > div.min-h-screen:has(#thank-you-home-btn) p:not(#_):not(#__){font-size:13px !important}html body main > div.min-h-screen:has(#thank-you-home-btn) [class*="p-6"] div{font-size:12px !important;line-height:1.25 !important}html body main > div.min-h-screen:has(#thank-you-home-btn) [class*="space-y-3"]{gap:6px}}
-html body:has(#thank-you-home-btn) canvas#flow,html body:has(#thank-you-home-btn) .scene-bg,html body:has(#thank-you-home-btn) .scene-tint{display:none !important}
 html body header div.lg\:hidden.absolute.top-full:not(#_):not(#__):not(#___){background:linear-gradient(180deg,#111144 0%,#0d0d38 100%) !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;min-height:calc(100svh - 72px) !important;max-height:none !important;border-top:1px solid rgba(255,255,255,.1) !important;box-shadow:0 30px 60px rgba(0,0,0,.5) !important;padding-bottom:110px !important}
-@media (max-width:760px){
-body:has(#admin-logout-btn) header.sticky > div:first-child{height:auto !important;flex-wrap:wrap !important;padding-top:10px !important;padding-bottom:10px !important;gap:10px !important}
-body:has(#admin-logout-btn) header.sticky > div:first-child > div:first-child{min-width:0;flex:1 1 100%}
-body:has(#admin-logout-btn) header.sticky .text-\[11px\]{display:none !important}
-body:has(#admin-logout-btn) header.sticky > div:first-child > div:last-child{flex:1 1 100%;flex-wrap:wrap;gap:6px !important}
-body:has(#admin-logout-btn) header.sticky > div:first-child > div:last-child > *{font-size:12px !important;padding:8px 12px !important;white-space:nowrap}
-body:has(#admin-logout-btn) #pb-ref-link{margin-right:0 !important;padding:8px 12px !important;font-size:12px !important;flex:1 1 100%;justify-content:center}
-body:has(#admin-logout-btn) main{padding-top:16px !important}
-body:has(#admin-logout-btn) main h2{font-size:18px !important}
-body:has(#admin-logout-btn) main > div > div:first-child{padding:16px !important;gap:12px !important}
-body:has(#admin-logout-btn) main table, body:has(#admin-logout-btn) main tbody{display:block !important;width:100% !important}
-body:has(#admin-logout-btn) main table thead{display:none !important}
-body:has(#admin-logout-btn) main table tr{display:block !important;padding:12px 14px !important;border-top:1px solid rgba(0,0,0,.08)}
-body:has(#admin-logout-btn) main table td{display:block !important;padding:5px 0 !important;text-align:left !important;border:0 !important;white-space:normal !important}
-body:has(#admin-logout-btn) main table td:nth-child(1){font-weight:700;font-size:13px}
-body:has(#admin-logout-btn) main table td:nth-child(1)::before,body:has(#admin-logout-btn) main table td:nth-child(2)::before,body:has(#admin-logout-btn) main table td:nth-child(3)::before,body:has(#admin-logout-btn) main table td:nth-child(4)::before{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:#8a8a99;font-weight:600;margin-bottom:3px}
-body:has(#admin-logout-btn) main table td:nth-child(2)::before{content:"Галузь"}
-body:has(#admin-logout-btn) main table td:nth-child(3)::before{content:"Результат"}
-body:has(#admin-logout-btn) main table td:nth-child(4)::before{content:"На головній"}
-body:has(#admin-logout-btn) main table td:nth-child(1)::before{content:none}
-body:has(#admin-logout-btn) main table td:last-child{display:flex !important;justify-content:flex-end;gap:6px}
-body:has(#admin-logout-btn) main [class*="overflow-x-auto"]{overflow-x:visible !important}
-}
-body:has(#admin-logout-btn) main :is(h2,h3)[class*="text-neutral-9"]{color:#fff !important}
-body:has(#admin-logout-btn) main span.bg-emerald-100{color:#FFD9A8 !important}
 html body:has(#close-lead-modal-btn) nav.fixed.bottom-0,html body:has(main form) nav.fixed.bottom-0,html body:has(input:focus,textarea:focus,select:focus) nav.fixed.bottom-0{display:none !important}
 /* v96: нове лого-слово POINT B GROUP (SVG) замість POINT .B */
 html body [aria-label="Point B"]:not(#_):not(#__):not(#___):not(#____){display:inline-block !important;width:calc(var(--pbl-h,34px)*2.497) !important;height:var(--pbl-h,34px) !important;padding:0 !important;border:0 !important;border-radius:0 !important;font-size:0 !important;line-height:0 !important;color:transparent !important;background:#fff !important;-webkit-mask:url(/assets/logo-v2.svg) left center/contain no-repeat !important;mask:url(/assets/logo-v2.svg) left center/contain no-repeat !important;transition:none !important;overflow:hidden}
@@ -2677,11 +2635,6 @@ html body .pb-cases-cta:not(#_):not(#__){margin-top:7rem}
 /* cases closing frame: no vortex, only the mascot on the button */
 html body .pb-cases-frame h2:not(#_):not(#__),html body .pb-cases-frame-in p:not(#_):not(#__){text-shadow:none}
 /* cases: one navy (#111144 = footer) + hero fades into it */
-html:has(.pb-cases-page):not(#_):not(#__):not(#___):not(#____),html:has(.pb-cases-page) body:not(#_):not(#__):not(#___):not(#____){background-color:#111144 !important}
-html.pb-inner body main > div.min-h-screen.pb-cases-page:not(#_):not(#__):not(#___):not(#____){background:linear-gradient(180deg,transparent 0,transparent var(--hh,0px),#111144 var(--hh,0px)) !important}
-html.pb-inner body div.min-h-screen.pb-cases-page > section:not(:first-child):not(#_):not(#__):not(#___){background:#111144 !important;box-shadow:0 0 0 100vmax #111144}
-html body .pb-cases-page .pb-vortex-hero:not(#_):not(#__){border-bottom-color:transparent !important}
-html body .pb-cases-page .pb-vortex-hero:not(#_):not(#__)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:clamp(140px,22vh,240px);background:linear-gradient(180deg,rgba(17,17,68,0),#111144);z-index:0;pointer-events:none}
 html body .pb-cases-pill:not(#_):not(#__):not(#___){background:#F98513 !important;color:#111144 !important;border-color:transparent !important}
 html body .pb-vortex-hero:not(#_):not(#__) > .pbx-vortex:not(#_):not(#__):not(#___){background:#111144 linear-gradient(180deg,#18267A 0%,#141D68 30%,#111144 58%) !important}
 /* case detail: rhythm — before/request cards, steps, bright result band, stack, one CTA */
@@ -2708,7 +2661,6 @@ html body .pb-case-row:not(#_):not(#__){display:grid;grid-template-columns:repea
 html body .pb-case-card:not(#_):not(#__){align-self:stretch}
 html body .pb-case-review:not(#_):not(#__){margin-top:32px}
 /* case detail v3: alternating bands — white / blue gradient / navy */
-html body .pb-case-page:not(#_):not(#__){overflow-x:clip}
 html body .pb-case-main:not(#_):not(#__){padding:0}
 html body .pb-band:not(#_):not(#__){position:relative;isolation:isolate;padding:clamp(56px,7vw,104px) 0}
 html body .pb-band:not(#_):not(#__)::before{content:"";position:absolute;top:0;bottom:0;left:-100vmax;right:-100vmax;z-index:-1;background:var(--band)}
@@ -2745,7 +2697,6 @@ html body .pb-case-stepgrid:not(#_):not(#__){display:grid;grid-template-columns:
 html body .pb-case-metric:not(#_):not(#__){min-height:120px}
 /* case detail hero: full-screen photo, dark gradient at the bottom, arched bottom edge */
 html body .pb-case-hero:not(#_):not(#__){position:relative;z-index:2;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;min-height:calc(100svh - 150px);padding:clamp(28px,4vw,56px) 0 calc(var(--arc) + 28px);border-bottom:0 !important}
-html.pb-inner body div.min-h-screen.pb-cases-page > section.pb-case-hero:not(#_):not(#__):not(#___):not(#____){background:#111144 !important;box-shadow:none !important;clip-path:none !important}
 html body .pb-case-hero-bg:not(#_):not(#__){position:absolute;inset:0;z-index:0}
 html body .pb-case-hero-bg img:not(#_):not(#__){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
 html body .pb-case-hero-shade:not(#_):not(#__){position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,17,68,.5) 0%,rgba(17,17,68,.15) 28%,rgba(17,17,68,.6) 62%,rgba(17,17,68,.92) 88%,#111144 100%)}
@@ -2760,21 +2711,12 @@ html body .pb-case-hero-in:not(#_):not(#__) > div:last-child:not(#_):not(#__){di
 html body .pb-case-tabs:not(#_):not(#__){transition:transform .3s ease,opacity .25s ease}
 html body .pb-case-tabs[data-hidden="1"]:not(#_):not(#__){transform:translateY(-110%);opacity:0;pointer-events:none}
 html body .pb-case-hero-in:not(#_):not(#__) > :first-child a:not(#_):not(#__),html body .pb-case-hero-in:not(#_):not(#__) > :first-child div:not(#_):not(#__){color:#fff !important;background:rgba(17,17,68,.5) !important;border-color:rgba(255,255,255,.25) !important}
-html body .pb-case-page .pb-band h2:not(#_):not(#__){font-size:clamp(28px,3vw,44px);line-height:1.12;margin:8px 0 0}
-html body .pb-case-page .pb-case-card h2:not(#_):not(#__){font-size:clamp(22px,2.2vw,30px);margin:8px 0 24px}
-html body .pb-case-page .pb-case-card ul:not(#_):not(#__){display:flex;flex-direction:column;gap:14px}
-html body .pb-case-page #section-result h2 + p:not(#_):not(#__){margin-top:16px}
-html body .pb-case-page .pb-case-stepgrid:not(#_):not(#__){margin-top:40px}
 html body .pb-case-main > .pb-band:first-child:not(#_):not(#__){padding-top:calc(var(--arc) + clamp(48px,6vw,88px))}
-html body .pb-case-page .pb-case-card h2:not(#_):not(#__):not(#___){font-size:clamp(22px,2.2vw,30px) !important;margin:8px 0 24px !important}
-html body .pb-case-page .pb-case-card h2:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______){font-size:clamp(22px,2.2vw,30px) !important;line-height:1.2 !important}
-html body .pb-case-page .pb-case-card-t:not(#_):not(#__){font-size:clamp(22px,2.2vw,30px);line-height:1.2;font-weight:700;margin:8px 0 24px;letter-spacing:-.01em;color:#111144}
 /* hero pills/cards: solid brand blue, no transparency, wrapper stays clear */
 html body .pb-case-hero-in:not(#_):not(#__) > :first-child > div:not(#_):not(#__):not(#___):not(#____){background:transparent !important;border:0 !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
 html body .pb-case-hero-in:not(#_):not(#__) > :first-child > div:first-child:not(#_):not(#__):not(#___):not(#____),html body .pb-case-hero-in:not(#_):not(#__) > :first-child a:not(#_):not(#__):not(#___):not(#____){background:#1B2E8C !important;border:1px solid rgba(255,255,255,.22) !important;color:#fff !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
 html body .pb-case-hero-in:not(#_):not(#__) > div:last-child > div:not(#_):not(#__):not(#___){background:#1B2E8C !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;border-color:rgba(255,255,255,.22) !important}
 /* result block readability */
-html body .pb-case-page #section-result h2 + p:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______){color:#2A2E5C !important;font-size:clamp(17px,1.4vw,20px) !important;line-height:1.55 !important;max-width:48rem}
 html body .pb-case-metric:not(#_):not(#__){justify-content:flex-start;gap:10px;padding:26px 24px}
 html body .pb-case-metric-h:not(#_):not(#__){font-size:clamp(19px,1.6vw,23px);font-weight:800;line-height:1.2;color:#111144}
 html body .pb-case-metric-n:not(#_):not(#__){margin-top:auto}
@@ -2830,7 +2772,6 @@ html body .pb-flow.is-in .pb-flow-svg path:not(#_):not(#__){animation:pbFlowDraw
 @keyframes pbFlowDraw{to{stroke-dashoffset:0}}
 @media (prefers-reduced-motion:reduce){html body .pb-flow-pill:not(#_):not(#__){opacity:1;transition:none}html body .pb-flow-svg path:not(#_):not(#__){stroke-dashoffset:0;animation:none !important}}
 @media(max-width:900px){html body .pb-flow--both:not(#_):not(#__){grid-template-columns:1fr;gap:20px}html body .pb-flow-svg:not(#_):not(#__){display:none}html body .pb-flow-down:not(#_):not(#__){display:block}html body .pb-flow-mid:not(#_):not(#__){min-height:0}}
-html body .pb-case-page .pb-flow-r h3.pb-flow-title:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______),html body .pb-case-page .pb-band-white .pb-flow-r h3.pb-flow-title:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______){color:#fff !important;-webkit-text-fill-color:#fff !important}
 
 /* straight connectors */
 html body .pb-flow--both:not(#_):not(#__){grid-template-columns:minmax(0,1fr) 88px minmax(0,1fr);gap:0}
@@ -3104,9 +3045,7 @@ html body .pb-vortex-hero:not(#_):not(#__) > div:not(.pbx-vortex):not(.pb-cases-
 
 /* cases page (≥761px): less empty space between the contact card and the partners marquee (end spacer 240 → 160, no extra page/footer padding) */
 @media(min-width:761px){
-  html body .pb-cases-page:not(#_):not(#__){padding-bottom:0}
   html body .pb-cases-end:not(#_):not(#__):not(#___){height:160px}
-  html body:has(.pb-cases-page) #site-footer:not(#_):not(#__){padding-top:0}
 }
 
 /* lead form button: white circle with dark arrow (same as hero buttons) */
@@ -3181,12 +3120,8 @@ html body .pb-case-review figure:not(#_):not(#__):not(#___){border-left:0 !impor
 
 /* ---------- v: mobile — менший відступ між останніми картками й бігущою у футері ---------- */
 @media (max-width:760px){
-  html body .pb-case-page:not(#_):not(#__){padding-bottom:0 !important}
   html body .pb-case-main > section:last-child:not(#_):not(#__):not(#___){padding-bottom:32px !important}
-  html body:has(.pb-case-page) #site-footer:not(#_):not(#__){padding-top:16px !important}
-  html body .pb-cases-page:not(#_):not(#__){padding-bottom:0 !important}
   html.pb-inner body div.min-h-screen > section.pb-cases-cta:not(:first-child):not(.mt-8):not(#_):not(#__):not(#___){padding-bottom:24px !important}
-  html body:has(.pb-cases-page) #site-footer:not(#_):not(#__){padding-top:16px !important}
   html body .pb-cases-end:not(#_):not(#__):not(#___){height:0 !important;margin:0 !important}
 }
 

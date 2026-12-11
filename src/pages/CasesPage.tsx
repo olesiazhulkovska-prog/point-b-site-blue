@@ -1,5 +1,6 @@
 // @ts-nocheck
 /* Відновлено з прод-збірки; імена та типи доводяться вручну. */
+import "../styles/pages/cases.css";
 import React from "react";
 import { ArrowRight, Funnel } from "lucide-react";
 import { useSite } from "../context/SiteContext";

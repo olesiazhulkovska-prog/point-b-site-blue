@@ -1,5 +1,6 @@
 // @ts-nocheck
 /* Відновлено з прод-збірки; імена та типи доводяться вручну. */
+import "../styles/pages/admin.css";
 import React from "react";
 import {
   ArrowRight,

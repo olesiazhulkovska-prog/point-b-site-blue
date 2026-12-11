@@ -1,5 +1,6 @@
 // @ts-nocheck
 /* Відновлено з прод-збірки; імена та типи доводяться вручну. */
+import "../styles/pages/thanks.css";
 import { ArrowRight, CircleCheck, House } from "lucide-react";
 import { useSite } from "../context/SiteContext";
 import { TG_URL } from "../data/data";
