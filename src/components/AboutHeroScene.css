@@ -101,10 +101,15 @@
 /* вузькі екрани: на сайті текст не менший за 14px, п'ять підписів не влізають у рядок —
    показуємо назву активного розділу, решта — крапки (як індикатор вкладок) */
 .abx__nav:not(#_){display:none}
-.abx__tabs{display:flex;justify-content:center;align-items:center;gap:.9em;padding:.7em .5em;background:#0D0D3B;border-bottom:1px solid rgba(255,255,255,.08)}
-.abx__tab{display:block;flex:none;box-sizing:border-box;width:.6em;height:.6em;border-radius:50%;background:rgba(255,255,255,.28)}
-.abx__tab.is-act{width:auto;height:auto;padding:.45em 1em;border-radius:8px;background:rgba(249,133,19,.1);color:#F98513;font-weight:700;font-size:.92em;white-space:nowrap}
+.abx__tabs{display:flex;justify-content:center;align-items:center;gap:.1em;padding:.2em .5em;background:#0D0D3B;border-bottom:1px solid rgba(255,255,255,.08)}
+.abx__tab{display:block;flex:none;box-sizing:content-box;width:.6em;height:.6em;padding:.7em;border-radius:50%;background:rgba(255,255,255,.28);background-clip:content-box;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.abx__tab.is-act{box-sizing:border-box;width:auto;height:auto;padding:.45em 1em;border-radius:8px;background:rgba(249,133,19,.1);background-clip:border-box;color:#F98513;font-weight:700;font-size:.92em;white-space:nowrap}
 @container (min-width: 460px){
   .abx__tabs{display:none}
   .abx .abx__nav:not(#_):not(#__){display:block}
 }
+
+/* пункти меню клікабельні */
+.abx .abx__nav li:not(#_):not(#__){cursor:pointer;outline-offset:2px}
+.abx .abx__nav li:not(.is-act):not(#_):not(#__):hover{color:#fff}
+.abx .abx__tab:focus-visible,.abx .abx__nav li:focus-visible{outline:2px solid #F98513}

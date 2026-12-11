@@ -6,12 +6,10 @@ import "./AboutHeroScene.css";
 /* Hero «Про компанію»: одна думка на екран — розділи самої CRM, які перемикаються:
    Огляд → Замовлення (всередині AI-агент веде діалог і оформлює замовлення) → Клієнти → Склад → Аналітика.
    Кожен розділ тримається не менше 5 с (як у №128). HTML + CSS + SVG, без бібліотек.
-   Стан: sec — активний розділ, s — крок діалогу всередині «Замовлення». */
+   Розділи можна перемикати кліком (тоді тримаємо довше й ідемо далі). Стан: sec — активний розділ, s — крок діалогу всередині «Замовлення». */
 
 const HOLD = [5000, 13500, 5000, 5000, 5000]; /* тривалість розділів, мс */
 const CHAT_AT = [600, 2200, 3800, 6600, 8200, 9600]; /* кроки діалогу від початку розділу «Замовлення» */
-const START = HOLD.map((_, i) => HOLD.slice(0, i).reduce((a, b) => a + b, 0));
-const LOOP_AT = HOLD.reduce((a, b) => a + b, 0);
 
 /* монохромні іконки месенджерів (currentColor) */
 const SV = { viewBox: "0 0 32 32", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true };
@@ -54,15 +52,13 @@ export const AboutHeroScene = () => {
   const root = React.useRef(null);
   const [sec, setSec] = React.useState(0);
   const [s, setS] = React.useState(0);
+  const secRef = React.useRef(0);
+  const goRef = React.useRef(null);
 
   React.useEffect(() => {
     const el = root.current;
     if (!el) return;
-    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setSec(1);
-      setS(6);
-      return;
-    }
+    const reduced = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
     let timers = [];
     let visible = true;
     let tabOn = !document.hidden;
@@ -70,23 +66,32 @@ export const AboutHeroScene = () => {
       timers.forEach(clearTimeout);
       timers = [];
     };
-    const run = () => {
+    /* показати розділ i; далі автоматично йдемо до наступного. manual — людина сама вибрала розділ: тримаємо довше */
+    const playFrom = (i, manual) => {
       clear();
-      setSec(0);
+      secRef.current = i;
+      setSec(i);
       setS(0);
-      START.forEach((t, i) => i > 0 && timers.push(setTimeout(() => setSec(i), t)));
-      timers.push(setTimeout(() => setS(0), START[1]));
-      CHAT_AT.forEach((t, k) => timers.push(setTimeout(() => setS(k + 1), START[1] + t)));
-      timers.push(setTimeout(run, LOOP_AT));
+      if (reduced) {
+        if (i === 1) setS(6);
+        return;
+      }
+      if (i === 1) CHAT_AT.forEach((t, k) => timers.push(setTimeout(() => setS(k + 1), t)));
+      const dur = manual ? Math.max(HOLD[i], 12000) : HOLD[i];
+      timers.push(setTimeout(() => playFrom((i + 1) % HOLD.length, false), dur));
     };
-    const sync = () => (visible && tabOn ? run() : clear());
+    goRef.current = (i) => {
+      if (i === secRef.current && !reduced) return;
+      playFrom(i, true);
+    };
+    const sync = () => (visible && tabOn ? playFrom(secRef.current, false) : clear());
     let io;
     if ("IntersectionObserver" in window) {
       io = new IntersectionObserver(
         (es) => {
-          const v = es.some((e) => e.isIntersecting);
-          if (v !== visible) {
-            visible = v;
+          const vis = es.some((e) => e.isIntersecting);
+          if (vis !== visible) {
+            visible = vis;
             sync();
           }
         },
@@ -110,12 +115,20 @@ export const AboutHeroScene = () => {
     };
   }, []);
 
+  const go = (i) => goRef.current && goRef.current(i);
+  const key = (i) => (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      go(i);
+    }
+  };
+
   const v = (i) => "abx__v" + (sec === i ? " is-on" : "");
   const m = (k) => (s >= k ? " is-on" : "");
   /* s: 1 питання клієнта · 2 агент друкує · 3 відповідь · 4 «Так, оформлюйте» · 5 «Готово…» · 6 замовлення створено */
 
   return (
-    <div className="abx" ref={root} aria-hidden="true">
+    <div className="abx" ref={root}>
       <div className="abx__stage">
         {/* канали */}
         <div className="abx__ch">
@@ -133,12 +146,12 @@ export const AboutHeroScene = () => {
           <div className="abx__body">
             <div className="abx__tabs">
               {NAV.map((n, i) => (
-                <span key={n} className={"abx__tab" + (i === sec ? " is-act" : "")}>{i === sec ? n : ""}</span>
+                <span key={n} role="button" tabIndex={0} aria-label={n} aria-current={i === sec} className={"abx__tab" + (i === sec ? " is-act" : "")} onClick={() => go(i)} onKeyDown={key(i)}>{i === sec ? n : ""}</span>
               ))}
             </div>
             <ul className="abx__nav">
               {NAV.map((n, i) => (
-                <li key={n} className={i === sec ? "is-act" : ""}>{n}</li>
+                <li key={n} role="button" tabIndex={0} aria-current={i === sec} className={i === sec ? "is-act" : ""} onClick={() => go(i)} onKeyDown={key(i)}>{n}</li>
               ))}
             </ul>
             <div className="abx__main">
