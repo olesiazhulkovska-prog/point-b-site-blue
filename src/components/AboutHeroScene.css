@@ -22,7 +22,7 @@
 .abx__nav li:not(#_){margin:0;padding:.55em .35em;border-radius:.6em;font-size:calc(var(--fs) * .82);text-align:center;white-space:nowrap;color:#A9ADD2;transition:color .3s,background .3s}
 .abx__nav li.is-act:not(#_){color:#F98513;font-weight:700;background:rgba(249,133,19,.1)}
 .abx__main{position:relative;flex:1;min-width:0;padding:1.1em;display:flex;flex-direction:column}
-.abx__views{position:relative;flex:1;min-height:36em}
+.abx__views{position:relative;flex:1;min-height:33em}
 .abx__v{position:absolute;inset:0;display:flex;flex-direction:column;gap:1em;opacity:0;visibility:hidden;transition:opacity .45s,visibility 0s linear .45s}
 .abx__v.is-on{opacity:1;visibility:visible;transition:opacity .45s}
 
