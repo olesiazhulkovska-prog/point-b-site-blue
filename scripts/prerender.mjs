@@ -12,6 +12,10 @@ function swap(src, re, value) {
   return src.replace(re, () => value);
 }
 
+const NAV_ACTIVE = { keycrm: "Послуги", "ai-bots": "Послуги", analytics: "Послуги", cases: "Кейси", about: "Про компанію", contact: "Контакти" };
+const homeShell = existsSync("src/prerender/home-shell.html") ? readFileSync("src/prerender/home-shell.html", "utf8") : "";
+const homeCss = existsSync("src/prerender/home-shell.css") ? readFileSync("src/prerender/home-shell.css", "utf8").replace(/\/\*[\s\S]*?\*\//g, "").trim() : "";
+const innerCss = `#pb-shell[data-kind=inner]{position:absolute!important;inset:0 0 auto 0!important;height:93px;background:#111144!important;border-bottom:1px solid rgba(201,211,255,.18);z-index:60}@media(max-width:639px){#pb-shell[data-kind=inner]{height:77px}}#pb-shell[data-kind=inner] .pbs-nav span{padding:8px 17.5px}`;
 for (const [route, s] of Object.entries(seo)) {
   if (route === "index" || route.startsWith("__")) continue;
   let out = html;
@@ -21,6 +25,16 @@ for (const [route, s] of Object.entries(seo)) {
   out = swap(out, /<meta property="og:description" content="[^"]*" \/>/, `<meta property="og:description" content="${esc(s.description)}" />`);
   out = swap(out, /<link rel="canonical" href="[^"]*" \/>/, `<link rel="canonical" href="${ORIGIN}/${route}" />`);
   if (s.noindex) out = swap(out, /<meta name="robots" content="[^"]*" \/>/, `<meta name="robots" content="noindex,nofollow" />`);
+  // Внутрішні сторінки: статична шапка (як на головній) видна одразу, до JS; hero малює React
+  if (homeShell) {
+    const active = NAV_ACTIVE[route] || "Головна";
+    const hd = homeShell.slice(0, homeShell.indexOf('<div class="pbs-main">'))
+      .replace('<span class="pbs-on">Головна</span>', "<span>Головна</span>")
+      .replace(new RegExp(`<span>(${active}[^<]*)`), '<span class="pbs-on">$1');
+    const guard = `<script>(function(){var s=document.getElementById("pb-shell");if(!s)return;if(location.pathname.replace(/\\/+$/,"")!=="/${route}"||/[?&]noshell\\b/.test(location.search)){s.remove()}})()</script>`;
+    out = swap(out, /<\/head>/, `<style>${homeCss}${innerCss}</style></head>`);
+    out = swap(out, /<div id="root"><\/div>/, `<div id="root"></div><div id="pb-shell" data-kind="inner" aria-hidden="true" inert>${hd}</div>${guard}`);
+  }
   writeFileSync(`dist/${route}.html`, out);
 }
 

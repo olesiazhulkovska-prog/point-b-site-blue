@@ -35,7 +35,19 @@ import "./formErrorScroll";
 import "./serviceCopyWidth";
 import "./ariaHiddenFocus";
 import "./botLoader";
-import "./keycrmVideo";
+// відео-схема keyCRM потрібна тільки на /keycrm — вантажимо окремим чанком при заході на сторінку
+(function () {
+  let loaded = false;
+  const go = () => {
+    if (loaded || !(window as any).pbHash) return;
+    if ((window as any).pbHash().indexOf("#/keycrm") !== 0) return;
+    loaded = true;
+    window.removeEventListener("pb:route", go);
+    import("./keycrmVideo");
+  };
+  window.addEventListener("pb:route", go);
+  go();
+})();
 import "./noHScroll";
 import "./heroScrollStory";
 import "./debugInfo";
