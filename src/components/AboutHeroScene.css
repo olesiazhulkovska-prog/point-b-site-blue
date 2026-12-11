@@ -78,14 +78,13 @@
 
 /* десктоп/планшет (контейнер ≥ 460px) */
 @container (min-width: 460px){
-  .abx__stage{--fs:max(10px,calc(var(--u) * 12.5));display:block;aspect-ratio:640 / 560}
-  .abx__ch{position:absolute;left:0;top:0}
-  .abx__crm{position:absolute;left:0;top:21.07%;width:100%;height:78.93%}
+  .abx__stage{--fs:max(10px,calc(var(--u) * 12.5));display:flex;flex-direction:column;gap:1.1em}
   .abx__body{flex-direction:row}
   .abx__nav:not(#_){display:block;width:21.5%;flex:none;padding:1.2em .55em;border-bottom:0;border-right:1px solid rgba(255,255,255,.08)}
   .abx__nav li:not(#_){margin:0 0 .35em;padding:.55em .55em;font-size:.86em;text-align:left}
-  .abx__views{min-height:0}
+  .abx__views{flex:none;height:29em;min-height:0}
 }
+
 
 @media (prefers-reduced-motion: reduce){
   .abx *,.abx *::after{transition:none !important;animation:none !important}
