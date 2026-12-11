@@ -350,7 +350,23 @@ export const C_ag = ({
       damping: 26,
       restDelta: 0.001,
     }),
-    [p, f] = React.useState(0);
+    [p, f] = React.useState(0),
+    svgRef = React.useRef(null),
+    [ar, setAr] = React.useState(1);
+  // svg розтягується нерівномірно (preserveAspectRatio none) — вирівнюємо крапки, щоб були колами, а не овалами
+  React.useEffect(() => {
+    const el = svgRef.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const upd = () => {
+      const r = el.getBoundingClientRect();
+      if (r.width > 0 && r.height > 0)
+        setAr(r.height / 450 / (r.width / 760));
+    };
+    upd();
+    const ro = new ResizeObserver(upd);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
   React.useEffect(
     () => (
       f(Math.floor(x.get() * 25) / 25),
@@ -434,9 +450,10 @@ export const C_ag = ({
     E = () => (n == null ? undefined : n(0)),
     S = () => (n == null ? undefined : n(1)),
     I = (X) => (
-      <motion.circle
+      <motion.ellipse
         key={X}
-        r="3.6"
+        rx={5 * ar}
+        ry="5"
         fill="var(--peach-deep)"
         style={{
           opacity: D,
@@ -449,7 +466,7 @@ export const C_ag = ({
           repeatCount="indefinite"
           path={Pp[X]}
         />
-      </motion.circle>
+      </motion.ellipse>
     );
   return (
     <div
@@ -466,6 +483,7 @@ export const C_ag = ({
       >
         <div className="absolute inset-0">
           <svg
+            ref={svgRef}
             viewBox="0 0 760 450"
             className="absolute inset-0 w-full h-full overflow-visible pointer-events-none"
             aria-hidden="true"
