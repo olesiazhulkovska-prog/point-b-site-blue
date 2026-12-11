@@ -49,6 +49,7 @@ export function CrmRingScene() {
   const [p, setP] = useState(N + 1);
   const [n, setN] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [manual, setManual] = useState(false); // сегмент обрано кліком: показуємо всі сектори, текст набирається і лишається
   const reduce = useMemo(
     () => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches,
     [],
@@ -68,7 +69,7 @@ export function CrmRingScene() {
       setN(FINAL.text.length);
       return;
     }
-    if (!visible || paused) return;
+    if (!visible || (paused && !manual)) return;
     if (p <= N) {
       const full = p < N ? MODULES[p].text : FINAL.text;
       if (n < full.length) {
@@ -78,10 +79,11 @@ export function CrmRingScene() {
       }
       const t = window.setTimeout(
         () => {
+          setManual(false);
           setP(p + 1);
           setN(0);
         },
-        5000, /* готовий текст панелі лишається не менше 5 с */
+        manual ? 12000 : 5000, /* готовий текст панелі лишається не менше 5 с (після кліку — 12 с) */
       );
       return () => window.clearTimeout(t);
     }
@@ -90,14 +92,21 @@ export function CrmRingScene() {
       setN(0);
     }, p === N + 1 && n === 0 ? 1100 : 0);
     return () => window.clearTimeout(t);
-  }, [visible, paused, p, n, reduce]);
+  }, [visible, paused, p, n, reduce, manual]);
 
-  const built = p >= N + 1 ? 0 : p >= N ? N : p + 1;
+  const built = manual ? N : p >= N + 1 ? 0 : p >= N ? N : p + 1;
   const active = p < N ? p : -1;
   const final = p === N;
   const title = p < N ? MODULES[p].title : FINAL.title;
   const full = p < N ? MODULES[p].text : FINAL.text;
   const shown = p > N ? "" : full.slice(0, n);
+
+  const pick = (i: number) => {
+    if (reduce) return;
+    setManual(true);
+    setP(i);
+    setN(0);
+  };
 
   return (
     <div className="pbr" ref={ref} onPointerEnter={(e) => { if (e.pointerType === "mouse") setPaused(true); }} onPointerLeave={() => setPaused(false)}>
@@ -123,6 +132,7 @@ export function CrmRingScene() {
                 key={i}
                 className={`pbr-s${on ? " is-built" : ""}${act ? " is-active" : ""}${final ? " is-final" : ""}`}
                 style={{ transform: `translate(${(g.cos * off).toFixed(1)}px, ${(g.sin * off).toFixed(1)}px)` }}
+                onClick={() => pick(i)}
               >
                 <path className="pbr-sp" d={g.d} />
                 {(() => {
@@ -138,6 +148,7 @@ export function CrmRingScene() {
           <p className="pbr-p">
             <span>{shown}</span>
             {n < full.length && p <= N && <i className="pbr-caret" />}
+            <span className="pbr-rest" aria-hidden="true">{p > N ? "" : full.slice(n)}</span>
           </p>
         </div>
       </div>

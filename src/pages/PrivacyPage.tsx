@@ -152,7 +152,7 @@ export const PrivacyPage = () => {
                         Система оподаткування:
                       </span>
                       <span className="text-[color:var(--ink)] font-medium">
-                        Платник єдиного податку (ІІ група) Без ПДВ
+                        Платник єдиного податку Без ПДВ
                       </span>
                     </div>
                     <div>

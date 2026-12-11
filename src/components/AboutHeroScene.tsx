@@ -104,7 +104,7 @@ export const AboutHeroScene = () => {
           <span className="abx__chl">Канали комунікації</span>
           <div className="abx__chi">
             {ICONS.map((I, i) => (
-              <span key={i} className={"abx__i" + (s >= 1 && i === ch ? " is-on" : "")}><I /></span>
+              <span key={i} className="abx__i"><I /></span>
             ))}
           </div>
         </div>

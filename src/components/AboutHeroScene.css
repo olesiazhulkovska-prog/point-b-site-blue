@@ -6,9 +6,9 @@
 /* канали */
 .abx__chl{display:block;margin-bottom:.7em;font-size:.92em;font-weight:500;color:#C9CCE6}
 .abx__chi{display:flex;gap:.9em}
-.abx__i{width:3.4em;height:3.4em;box-sizing:border-box;padding:.8em;border-radius:.95em;color:#C9CCE6;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.2);transition:color .4s,border-color .4s}
+/* іконки каналів — просто перелік, не схожі на кнопки: без рамки, без підсвічування, курсор звичайний */
+.abx__i{width:2.2em;height:2.2em;box-sizing:border-box;padding:0;color:#C9CCE6;background:none;border:0;cursor:default}
 .abx__i svg{display:block;width:100%;height:100%}
-.abx__i.is-on{color:#F98513;border-color:#F98513}
 .abx__wire{display:none}
 
 /* CRM-вікно */
