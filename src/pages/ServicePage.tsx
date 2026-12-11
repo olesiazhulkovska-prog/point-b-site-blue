@@ -639,7 +639,7 @@ export const ServicePage = ({ serviceType: n }) => {
               n === "ai-bots"
                 ? "https://res.cloudinary.com/dset5uqua/video/upload/v1795093403/gemini_generated_video_8321928d_koqakd.webm"
                 : n === "analytics"
-                  ? "https://res.cloudinary.com/dset5uqua/video/upload/v1796980065/gemini_generated_video_e7c1ff43_nj1bi6.webm"
+                  ? "https://res.cloudinary.com/dset5uqua/video/upload/v1796982455/dashboards_10s_v2_njbrbi.webm"
                   : undefined
             }
                         title={o.secondBlockTitle}
