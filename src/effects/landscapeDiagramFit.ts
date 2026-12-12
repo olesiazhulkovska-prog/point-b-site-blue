@@ -72,11 +72,39 @@
       align(c, dg, dgi);
     });
   }
+  /* підпідгонку повторюємо, поки результат не перестане змінюватись (3 однакових підряд замість фіксованих 13 прогонів:
+     кожен прогін — це примусова розкладка всіх карток); resize / fonts / load запускають fit заново */
+  function sig() {
+    var out = [];
+    document.querySelectorAll(".sv3-card").forEach(function (c) {
+      var dg = c.querySelector(".sv3-dg"),
+        dgi = c.querySelector(".sv3-dgi"),
+        w1 = dgi && dgi.firstElementChild,
+        w2 = w1 && w1.firstElementChild;
+      out.push(
+        [dg, dgi, w1, w2]
+          .map(function (e) {
+            return e ? e.style.cssText : "";
+          })
+          .join("~"),
+      );
+    });
+    return out.join("|");
+  }
   var n = 0,
+    same = 0,
+    prev = "",
     iv = setInterval(function () {
       fit();
-      if (++n > 12) clearInterval(iv);
+      var cur = sig();
+      same = cur === prev ? same + 1 : 0;
+      prev = cur;
+      if (++n > 12 || same >= 3) clearInterval(iv);
     }, 500);
+  addEventListener("load", function () {
+    fit();
+    setTimeout(fit, 800);
+  });
   addEventListener("resize", function () {
     setTimeout(fit, 150);
     setTimeout(fit, 700);
