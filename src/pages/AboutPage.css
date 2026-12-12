@@ -135,6 +135,7 @@ body:has(.ab-last) footer.theme-dark .pbx-marquee:not(#_):not(#__){margin-top:-2
 
 /* кружечок зі стрілкою — завжди в кінці кнопки «Залишити заявку» */
 .ab-cta__row>.pb-hero-cta:not(#_):not(#__){justify-content:space-between;padding-left:28px;padding-right:6px;gap:12px}
+.ab-cta__row>#about-cta-cases:not(#_):not(#__){justify-content:flex-start;text-align:left;padding-left:28px;padding-right:28px}
 
 /* «Принципи комунікації»: відео на фоні блоку (під контентом, із затемненням для читабельності) */
 .pb-band.ab-prin:not(#_):not(#__){position:relative!important;overflow:hidden!important;isolation:isolate}
