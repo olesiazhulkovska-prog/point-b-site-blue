@@ -4,12 +4,12 @@ import "./CrmRingScene.css";
 
 /** Hero animation for "Власна CRM": six module sectors fly in one by one and assemble into a ring; the explanation is typed in the centre. */
 const MODULES: { title: string; text: string; Icon: LucideIcon }[] = [
-  { title: "Заявки", text: "Усі звернення в одному місці, без втрат.", Icon: Inbox },
+  { title: "Заявки", text: "Усі звернення в одному місці.", Icon: Inbox },
   { title: "Угоди", text: "Етапи й оплати під вашу воронку.", Icon: Handshake },
-  { title: "Виробництво", text: "Терміни, виконавці й статуси замовлень.", Icon: Factory },
-  { title: "Склад", text: "Залишки та відвантаження в реальному часі.", Icon: Warehouse },
-  { title: "Інтеграції", text: "Облікові системи, сайт, банк і Нова пошта на зв'язку.", Icon: Plug },
-  { title: "Звіти", text: "Цифри для власника без ручних таблиць.", Icon: BarChart3 },
+  { title: "Виробництво", text: "Терміни, виконавці, статуси.", Icon: Factory },
+  { title: "Склад", text: "Залишки й відвантаження онлайн.", Icon: Warehouse },
+  { title: "Інтеграції", text: "Облік, сайт, банк, Нова пошта.", Icon: Plug },
+  { title: "Звіти", text: "Цифри для власника без таблиць.", Icon: BarChart3 },
 ];
 const FINAL = { title: "Ваша CRM", text: "Система за формою вашого процесу." };
 const N = MODULES.length;

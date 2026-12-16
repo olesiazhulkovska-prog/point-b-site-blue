@@ -251,6 +251,11 @@ export const kv = [
   },
 ];
 
+/** №169: підвищуйте цей рядок щоразу, коли змінюються контакти/реквізити/галузі/скріншоти у збірці:
+ *  кеш у localStorage старої версії тоді скидається й дані беруться зі збірки. */
+export const CONTENT_VERSION = "2026-12-16";
+export const CONTENT_VERSION_KEY = "pointb_content_version";
+
 export const Bt = {
   CASES: "pointb_cases_v6",
   INDUSTRIES: "pointb_industries_v2",

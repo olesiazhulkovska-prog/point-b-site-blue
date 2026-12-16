@@ -2,7 +2,7 @@
 /* Відновлено з прод-збірки; імена та типи доводяться вручну. */
 import React from "react";
 import { X } from "lucide-react";
-import { Bt, Pr, eb } from "../data/data";
+import { Bt, CONTENT_VERSION, CONTENT_VERSION_KEY, Pr, eb } from "../data/data";
 import { $A, gv, yp } from "../utils/utm";
 import { SiteCtx } from "../shared/SiteCtx";
 export const Ct = (n) =>
@@ -40,6 +40,17 @@ export const Eo = (n) => ({
       }
     : n.clientQuote,
 });
+/* №169: контакти, реквізити, галузі й скріншоти беруться з кешу браузера, тож після оновлення збірки
+   відвідувач бачив старі дані. Якщо версія контенту інша — скидаємо ці кеші (кейси не чіпаємо: вони приходять з /api/cases). */
+try {
+  if (typeof localStorage !== "undefined" && localStorage.getItem(CONTENT_VERSION_KEY) !== CONTENT_VERSION) {
+    localStorage.removeItem(Bt.CONTACT);
+    localStorage.removeItem(Bt.INDUSTRIES);
+    localStorage.removeItem(Bt.SCREENSHOTS);
+    localStorage.setItem(CONTENT_VERSION_KEY, CONTENT_VERSION);
+  }
+} catch {}
+
 export const SiteProvider = ({ children: n }) => {
   const [s, o] = React.useState(() => {
       try {

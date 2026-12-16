@@ -1,37 +1,55 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Check, Database, MessageCircle, UserRound, type LucideIcon } from "lucide-react";
+import { Check, Database, Globe, Mail, MessageCircle, Phone, UserRound, type LucideIcon } from "lucide-react";
+import { siTelegram, siInstagram, siFacebook, siWhatsapp, siViber, siTiktok } from "simple-icons";
 import "./AiAgentHeroScene.css";
 
-export type HeroStep = { tab: string; title: string; text: string; chip: string; Icon: LucideIcon };
+export type HeroStep = { tab: string; title: string; text: string; chip: string; Icon: LucideIcon; chipChannels?: boolean };
+
+/** Канонічний набір каналів (№187): Сайт · Telegram · Instagram · Facebook · WhatsApp · Viber · TikTok · Пошта · Телефонія */
+const CHANNELS = "Сайт, Telegram, Instagram, Facebook, WhatsApp, Viber, TikTok, пошта, телефонія";
+const BRAND_ICONS = [siTelegram, siInstagram, siFacebook, siWhatsapp, siViber, siTiktok];
+const ChannelIcons = () => (
+  <span className="pbh-chans" role="img" aria-label={CHANNELS}>
+    <Globe size={18} strokeWidth={2.2} />
+    {BRAND_ICONS.map((ic) => (
+      <svg key={ic.title} viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+        <path d={ic.path} />
+      </svg>
+    ))}
+    <Mail size={18} strokeWidth={2.2} />
+    <Phone size={18} strokeWidth={2.2} />
+  </span>
+);
 
 /** Hero animation for a service: step list + text typed step by step. "Боти та AI": the real mascot stands on the panel (see ServicePage). */
 export const AI_HERO_STEPS: HeroStep[] = [
   {
     tab: "Приймає",
     title: "Відповідаю одразу",
-    text: "Клієнт пише в Telegram, Instagram чи на сайті, і я відповідаю за секунди. Вночі, у вихідні, без черги.",
-    chip: "Telegram, Instagram, сайт",
+    text: "Клієнт пише — і я відповідаю за секунди. Вночі, у вихідні, без черги.",
+    chip: CHANNELS,
+    chipChannels: true,
     Icon: MessageCircle,
   },
   {
     tab: "Розуміє",
     title: "Беру дані з вашої бази",
-    text: "Дивлюся в каталог, залишки та умови доставки. Нічого не вигадую: відповідаю тим, що є у вашій базі.",
+    text: "Дивлюся, що є в наявності та як доставляємо. Нічого не вигадую — відповідаю тим, що є у вашій базі.",
     chip: "Каталог і залишки підключені",
     Icon: Database,
   },
   {
     tab: "Виконує",
     title: "Виконую рутину",
-    text: "Створюю замовлення в CRM — заношу дані клієнта, адресу доставки й спосіб оплати.",
+    text: "Заношу дані клієнта, адресу доставки й спосіб оплати.",
     chip: "Замовлення створено в CRM",
     Icon: Check,
   },
   {
     tab: "Передає",
     title: "Кличу менеджера",
-    text: "Якщо розмова виходить за межі сценарію, підключаю менеджера й передаю всю історію листування.",
-    chip: "Менеджер бачить увесь контекст",
+    text: "Якщо розмова виходить за межі сценарію — підключаю менеджера.",
+    chip: "Менеджер бачить усю історію листування",
     Icon: UserRound,
   },
 ];
@@ -144,8 +162,14 @@ export function AiAgentHeroScene({ steps: STEPS = AI_HERO_STEPS }: { steps?: Her
           ))}
         </div>
         <div className={`pbh-chip${done ? " is-on" : ""}`} key={`c${step}`}>
-          <cur.Icon strokeWidth={2.4} />
-          <span>{cur.chip}</span>
+          {cur.chipChannels ? (
+            <ChannelIcons />
+          ) : (
+            <>
+              <cur.Icon strokeWidth={2.4} />
+              <span>{cur.chip}</span>
+            </>
+          )}
         </div>
       </div>
     </div>

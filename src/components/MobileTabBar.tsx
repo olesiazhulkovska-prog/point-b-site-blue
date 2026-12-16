@@ -85,7 +85,7 @@ export const MobileTabBar = () => {
       },
       {
         id: "ai-bots",
-        title: "Боти та AI-автоматизація",
+        title: "Боти та AI-агенти",
         hint: "Відповідають клієнтам 24/7",
         icon: <Bot className="w-5 h-5" />,
       },

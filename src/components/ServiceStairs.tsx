@@ -202,7 +202,17 @@ export function ServiceStairs({ items }: { items: string[] }) {
             <span className="pbst__n" aria-hidden="true">
               {React.createElement(iconFor(t, i), { size: 38, strokeWidth: 1.6 })}
             </span>
-            <span className="pbst__t">{t}</span>
+            {(() => {
+              const [head, ...rest] = t.split(" | ");
+              return rest.length ? (
+                <span className="pbst__t">
+                  <b className="pbst__main">{head}</b>
+                  <span className="pbst__sub">{rest.join(" | ")}</span>
+                </span>
+              ) : (
+                <span className="pbst__t">{t}</span>
+              );
+            })()}
           </li>
         ))}
       </ol>

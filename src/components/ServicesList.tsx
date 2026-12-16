@@ -454,7 +454,7 @@ export const ServicesList = ({ services: n, openLeadModal: s }) => {
           className="pb-h2 font-namu text-2xl font-extrabold uppercase leading-[1.08] text-[color:var(--ink)] sm:text-4xl sm:tracking-tight lg:text-5xl"
         >
           <FadeInOnView>
-            Три напрямки
+            Три напрями
             <br />
             цифрової трансформації
           </FadeInOnView>

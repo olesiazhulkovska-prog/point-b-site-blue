@@ -56,6 +56,26 @@ export const CaseDetailPage = ({ slug: n }) => {
         p.slug === `case-${n}` ||
         p.id === `case-${n}`,
     );
+  /* №168: власні title / description / canonical для кожного кейсу, з назви й короткого результату кейсу */
+  useEffect(() => {
+    if (!d || !d.companyName) return;
+    try {
+      const name = Ra(d.companyName);
+      const title = `${name} · Кейс Point B Group`;
+      const result = [d.shortResultMetric, d.shortResultCaption].filter(Boolean).join(" ");
+      const sphere = (d.industryTag || "").split("·")[0].trim();
+      const desc = `Кейс Point B Group: ${name}${result ? ` — ${result}` : ""}${sphere ? `. ${sphere}` : ""}.`;
+      const set = (sel, attr, val) => {
+        const el = document.querySelector(sel);
+        if (el) el.setAttribute(attr, val);
+      };
+      document.title = title;
+      set('meta[name="description"]', "content", desc);
+      set('meta[property="og:title"]', "content", title);
+      set('meta[property="og:description"]', "content", desc);
+      set('link[rel="canonical"]', "href", "https://www.pointb-group.com/" + (d.slug || n));
+    } catch {}
+  }, [d, n]);
   const [tabsHidden, setTabsHidden] = useState(false);
   const [stepActive, setStepActive] = useState(0);
   const [stepAuto, setStepAuto] = useState(true);

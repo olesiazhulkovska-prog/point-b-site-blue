@@ -67,8 +67,8 @@
 @media (min-width:640px) and (max-width:767px){.ab-stats__v:not(#_):not(#__){font-size:clamp(64px,10vw,72px)}}
 @media (min-width:768px){.ab-stats__v:not(#_):not(#__){font-size:clamp(48px,7.5vw,72px)}}
 @media (min-width:1024px){.ab-stats__v:not(#_):not(#__){font-size:clamp(72px,5.3vw,80px)}}
-.ab-stats__l:not(#_):not(#__){margin-top:14px;max-width:none;font-family:Manrope,Inter Variable,sans-serif;font-size:16px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;line-height:1.4;opacity:1}
-@media (min-width:768px){.ab-stats__l:not(#_):not(#__){font-size:17px}}
+.ab-stats__l:not(#_):not(#__){margin-top:14px;max-width:none;font-family:Manrope,Inter Variable,sans-serif;font-size:17px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;line-height:1.4;opacity:1}
+@media (min-width:768px){.ab-stats__l:not(#_):not(#__){font-size:18px}}
 @media (min-width:1024px){
   .ab-stats>div:not(#_):not(#__){padding:0 48px}
   .ab-stats>div:first-child:not(#_):not(#__){padding-left:0}

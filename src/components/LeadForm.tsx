@@ -58,7 +58,7 @@ export const LeadForm = ({
       () => [
         "Впровадження CRM / ERP-систем",
         "Власна CRM-система",
-        "Рішення на базі ботів та AI",
+        "Боти та AI-агенти",
       ],
       [],
     ),
@@ -66,7 +66,7 @@ export const LeadForm = ({
       if (n) {
         const Z = n.toLowerCase();
         return Z.includes("ai") || Z.includes("бот") || Z.includes("чат")
-          ? "Рішення на базі ботів та AI"
+          ? "Боти та AI-агенти"
           : Z.includes("власна") ||
               Z.includes("під ваш бізнес") ||
               Z.includes("кастом") ||
@@ -229,7 +229,7 @@ export const LeadForm = ({
         </div>
         <div className="text-center space-y-4">
           <h3 className="text-sm sm:text-base font-bold text-[color:var(--ink)] sm:tracking-tight">
-            Вибрати напрямок послуги
+            Вибрати напрям послуги
           </h3>
           <div className="flex justify-center px-1">
             <div className="pb-lead-seg w-full sm:w-auto max-w-full flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center bg-[color:var(--card)] rounded-2xl sm:rounded-3xl p-2 sm:p-1.5 shadow-[0_4px_20px_rgba(17,17,68,0.06)] border border-[color:var(--card-border)] gap-1.5 sm:gap-1 max-w-md sm:max-w-none">

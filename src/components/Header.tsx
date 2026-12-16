@@ -186,7 +186,7 @@ export const Header = () => {
                     </div>
                     <div>
                       <div className="text-sm font-semibold transition-colors text-[color:var(--ink)]">
-                        Боти та AI-автоматизація
+                        Боти та AI-агенти
                       </div>
                       <div className="text-[14px] mt-0.5 text-[color:var(--ink-soft)]">
                         Чат-боти в месенджерах, авто-кваліфікація та
@@ -347,7 +347,7 @@ export const Header = () => {
                   <div className="pl-2 pb-1 space-y-1">
                     {[
                       ["keycrm", "Впровадження keyCRM"],
-                      ["ai-bots", "Боти та AI-автоматизація"],
+                      ["ai-bots", "Боти та AI-агенти"],
                       ["analytics", "Власна CRM-система"],
                     ].map(([P, T]) => (
                       <button

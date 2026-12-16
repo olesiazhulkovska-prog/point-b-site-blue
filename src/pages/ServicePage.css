@@ -107,6 +107,8 @@ html body .pb-lead div.flex.flex-wrap.gap-2\.5.items-center:not(#_):not(#__):not
 
 /* channels: brand tiles like a tech-stack grid (logo, name, small note) */
 .pbxt--brand:not(#_):not(#__){gap:12px}
+@media(min-width:1280px){.pbxt--brand:not(#_):not(#__){grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1280px){.pbxt__t--brand:not(#_):not(#__){min-height:190px;padding:22px 20px}}
 .pbxt__t--brand:not(#_):not(#__){align-items:center;justify-content:center;text-align:center;gap:10px;min-height:230px;padding:28px 20px;border-radius:14px;box-shadow:none}
 .pbxt__t--brand:not(#_):not(#__):hover{transform:none;border-color:#9FB0F5 !important}
 .pbxt__logos:not(#_):not(#__){display:flex;gap:14px;align-items:center;justify-content:center;height:56px;color:#1B2E8C;transition:color .25s}

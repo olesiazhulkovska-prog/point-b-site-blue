@@ -48,7 +48,7 @@ const Brief = () => (
       <T x={17} y={15} size={12} weight={700} fill="#fff" anchor="middle">ТЗ</T>
     </Pill>
     <T x={64} y={36} size={15} weight={700}>Технічне завдання</T>
-    {["Бізнес-процеси", "Ролі співробітників", "Модель продажів", "Очікування"].map((l, i) => (
+    {["Бізнес-процеси", "Ролі співробітників", "Модель продажів", "Результат і терміни"].map((l, i) => (
       <g key={l} transform={`translate(18 ${58 + i * 33})`}>
         <rect width="240" height="27" rx="10" fill="#fff" stroke={LINE} />
         {i < 3 ? <Tick x={17} y={13.5} /> : <circle cx="17" cy="13.5" r="8.5" fill="#fff" stroke={MID} strokeWidth="1.6" strokeDasharray="3 3" />}
@@ -68,22 +68,23 @@ const Setup = () => (
       <g key={l as string} transform={`translate(${18 + (i as number) * 82} 44)`}>
         <rect width="74" height="22" rx="8" fill={i === 1 ? IND : "#fff"} stroke={i === 1 ? IND : LINE} />
         <T x={37} y={15} size={12} weight={600} fill={i === 1 ? "#fff" : INK} anchor="middle">{l}</T>
-        {[0, 1].slice(0, i === 2 ? 1 : 2).map((j) => (
-          <g key={j} transform={`translate(0 ${30 + j * 26})`}>
-            <rect width="74" height="20" rx="7" fill="#fff" stroke={LINE} />
-            <rect x="8" y="6" width={[44, 34, 52][(i as number) + j - (i === 2 ? 1 : 0)] ?? 40} height="5" rx="2.5" fill={MID} />
-            <rect x="8" y="13" width="20" height="3" rx="1.5" fill={LINE} />
-          </g>
-        ))}
+        {[0, 1].slice(0, i === 2 ? 1 : 2).map((j) => {
+          const d = [[["Сайт", "1 890"], ["Telegram", "760"]], [["Instagram", "2 450"], ["Сайт", "980"]], [["Telegram", "1 320"]]][i as number][j];
+          return (
+            <g key={j} transform={`translate(0 ${30 + j * 30})`}>
+              <rect width="74" height="26" rx="7" fill="#fff" stroke={LINE} />
+              <T x={8} y={11} size={10} weight={700}>{d[0]}</T>
+              <T x={8} y={21} size={9.5} weight={500} fill={MUTED}>{d[1]} ₴</T>
+            </g>
+          );
+        })}
       </g>
     ))}
     <T x={20} y={150} size={11} weight={600} fill={MUTED}>ІНТЕГРАЦІЇ</T>
-    {["Сайт", "Telegram", "Облік"].map((l, i) => (
-      <Pill key={l} x={18 + [0, 72, 180][i]} y={158} w={[64, 100, 66][i]} h={24}>
-        <circle cx="13" cy="12" r="4.5" fill={GRN} />
-        <T x={24} y={16.5} size={12}>{l}</T>
-      </Pill>
-    ))}
+    <Pill x={18} y={158} w={240} h={24}>
+      <circle cx="13" cy="12" r="4.5" fill={GRN} />
+      <T x={24} y={16.5} size={12}>Сайт · Telegram · Облікові системи</T>
+    </Pill>
   </Svg>
 );
 
@@ -120,7 +121,7 @@ const Fiscal = () => (
       <T x={36} y={33} size={10} weight={500} fill={MUTED}>фіскалізовано</T>
     </Pill>
     <Pill x={150} y={142} w={118} h={36} fill="#fff">
-      <T x={59} y={22} size={11} weight={600} fill={IND} anchor="middle">з бухгалтером</T>
+      <T x={59} y={22} size={9} weight={600} fill={IND} anchor="middle">звірено з бухгалтером</T>
     </Pill>
   </Svg>
 );
@@ -132,13 +133,23 @@ const Docs = () => (
       <rect width="130" height="182" rx="14" fill="#fff" stroke={LINE} />
       <rect x="14" y="14" width="76" height="20" rx="10" fill={IND} />
       <T x={52} y={28} size={11} weight={700} fill="#fff" anchor="middle">Регламент</T>
-      {["Заявка", "В роботу", "Оплата й чек", "Відправка"].map((l, i) => (
-        <g key={l} transform={`translate(14 ${46 + i * 31})`}>
+      {["Нова", "В роботі", "Оплата", "Замовлення отримано"].map((l, i) => (
+        <g key={l} transform={`translate(14 ${46 + i * 29})`}>
           <circle cx="9" cy="9" r="9" fill={SOFT} stroke={LINE} />
           <T x={9} y={13.5} size={11} weight={700} fill={IND} anchor="middle">{i + 1}</T>
-          <T x={26} y={13.5} size={12}>{l}</T>
+          {i === 3 ? (
+            <>
+              <T x={26} y={9} size={10.5}>Замовлення</T>
+              <T x={26} y={20} size={10.5}>отримано</T>
+            </>
+          ) : (
+            <T x={26} y={13.5} size={12}>{l}</T>
+          )}
         </g>
       ))}
+      <Pill x={14} y={156} w={72} h={18} fill={SOFT}>
+        <T x={36} y={12.5} size={10} weight={600} fill={IND} anchor="middle">чек ПРРО</T>
+      </Pill>
     </g>
     <g transform="translate(148 8)">
       <rect width="124" height="182" rx="14" fill={SOFT} stroke={LINE} />
@@ -167,22 +178,22 @@ const Learn = () => (
       <rect x="14" y="74" width="44" height="6" rx="3" fill="#fff" />
     </g>
     <T x={22} y={136} size={13} weight={600}>Відеоінструкції</T>
-    <T x={22} y={152} size={11} weight={500} fill={MUTED}>по всіх сценаріях роботи</T>
+    <T x={22} y={152} size={11} weight={500} fill={MUTED}>за вашими сценаріями</T>
     <Pill x={22} y={162} w={72} h={22} fill="#fff"><T x={36} y={15} size={11} weight={600} anchor="middle">Урок 1</T></Pill>
     <Pill x={100} y={162} w={72} h={22} fill="#fff"><T x={36} y={15} size={11} weight={600} anchor="middle">Урок 2</T></Pill>
-    <g transform="translate(160 20)">
-      <rect width="92" height="64" rx="14" fill="#fff" stroke={LINE} />
+    <g transform="translate(156 20)">
+      <rect width="96" height="64" rx="14" fill="#fff" stroke={LINE} />
       <path d="M22 63l-4 12 14-12z" fill="#fff" stroke={LINE} />
       <path d="M20 63h14" stroke="#fff" strokeWidth="3" />
       <circle cx="21" cy="21" r="11" fill={SOFT} stroke={LINE} />
       <path d="M16.5 17.5c0 6 4 10 9 10l2-3-3.5-2-1.5 1.2c-1.8-.8-3-2-3.8-3.8l1.2-1.5-2-3.5z" fill={IND} />
-      <T x={38} y={19} size={11} weight={600}>Дзвінок</T>
-      <T x={38} y={33} size={10} weight={500} fill={MUTED}>навчання</T>
+      <T x={36} y={19} size={9.5} weight={600}>Навчальний</T>
+      <T x={36} y={33} size={10} weight={500} fill={MUTED}>дзвінок</T>
       <rect x="12" y="46" width="68" height="5" rx="2.5" fill={LINE} />
     </g>
-    <g transform="translate(160 98)">
-      <rect width="92" height="30" rx="10" fill="#fff" stroke={LINE} />
-      <T x={46} y={19.5} size={11} weight={600} fill={IND} anchor="middle">Консультація</T>
+    <g transform="translate(156 98)">
+      <rect width="96" height="30" rx="10" fill="#fff" stroke={LINE} />
+      <T x={48} y={19.5} size={11} weight={600} fill={IND} anchor="middle">Консультація</T>
     </g>
   </Svg>
 );
@@ -202,9 +213,6 @@ const Audit = () => (
         </Pill>
       </g>
     ))}
-    <Pill x={18} y={156} w={172} h={28} fill={IND} stroke={IND}>
-      <T x={86} y={19} size={12} weight={600} fill="#fff" anchor="middle">Супровід після запуску</T>
-    </Pill>
     <g transform="translate(212 152) scale(.72)">
       <path d="M26 0l24 8v16c0 14-10 22-24 28C12 46 2 38 2 24V8z" fill="#fff" stroke={LINE} />
       <path d="M14 26l8 8 16-18" fill="none" stroke={ORG} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />

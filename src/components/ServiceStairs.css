@@ -44,3 +44,7 @@
 .pbst__trail .pbst__reveal.is-on{stroke-dashoffset:0}
 @media (max-width:767px){.pbst__trail{display:none}}
 
+
+.pbst__main{display:block;font-weight:800;font-size:18px;line-height:1.3;color:inherit;margin-bottom:8px}
+.pbst__sub{display:block;font-weight:400;font-size:15px;line-height:1.45;opacity:.72}
+@media (max-width:767px){.pbst__main{font-size:17px}}

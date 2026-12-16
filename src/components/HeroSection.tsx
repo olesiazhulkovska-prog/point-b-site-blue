@@ -45,7 +45,7 @@ export const HeroSection = ({ onScrollToCases: n, onScrollToServices: s }) => {
             },
             {
               p: "ai-bots",
-              t: "Боти та AI-автоматизація",
+              t: "Боти та AI-агенти",
               I: Bot,
             },
             {

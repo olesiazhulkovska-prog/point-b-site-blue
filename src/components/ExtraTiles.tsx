@@ -3,13 +3,13 @@ import {
   MessageSquare, Globe, Mail, Send, ShieldCheck, Smartphone, Phone, PlayCircle,
   type LucideIcon,
 } from "lucide-react";
-import { siTelegram, siInstagram, siViber, siWhatsapp, siMessenger } from "simple-icons";
+import { siTelegram, siInstagram, siViber, siWhatsapp, siMessenger, siTiktok, siFacebook } from "simple-icons";
 
 const RULES: [RegExp, LucideIcon][] = [
-  [/чат на сайті/i, Globe],
+  [/чат на сайті|^сайт/i, Globe],
   [/^пошта/i, Mail],
   [/відео/i, PlayCircle],
-  [/дзвін/i, Phone],
+  [/дзвін|телефон/i, Phone],
   [/рекоменд|аналіт/i, BarChart3],
   [/супровод/i, LifeBuoy],
   [/telegram/i, Send],
@@ -26,7 +26,9 @@ const BRANDS: [RegExp, { path: string; title: string }][] = [
   [/instagram/i, siInstagram],
   [/viber/i, siViber],
   [/whatsapp/i, siWhatsapp],
+  [/^facebook/i, siFacebook],
   [/messenger/i, siMessenger],
+  [/tiktok/i, siTiktok],
 ];
 
 function BrandTiles({ items }: { items: string[] }) {

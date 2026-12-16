@@ -62,3 +62,6 @@ html body .pbh .pbh-stack--p p:not(#_):not(#__){font-size:16px !important;line-h
   .pbh-chip{font-size:16px;min-height:48px;padding:8px 24px 8px 16px}
   .pbh-chip svg{width:20px;height:20px}
 }
+
+.pbh-chans{display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pbh-chans svg{width:18px;height:18px;flex:none;color:#FFD2A1}

@@ -68,30 +68,6 @@
       ]
     }
   ],
-  "redirects": [
-    {
-      "source": "/keycrm",
-      "missing": [
-        {
-          "type": "query",
-          "key": "utm_source"
-        }
-      ],
-      "destination": "/keycrm?utm_source=keycrm_support&utm_medium=chat&utm_campaign=profile",
-      "permanent": false
-    },
-    {
-      "source": "/keycrm/",
-      "missing": [
-        {
-          "type": "query",
-          "key": "utm_source"
-        }
-      ],
-      "destination": "/keycrm?utm_source=keycrm_support&utm_medium=chat&utm_campaign=profile",
-      "permanent": false
-    }
-  ],
   "rewrites": [
     {
       "source": "/((?!api/|assets/).*)",

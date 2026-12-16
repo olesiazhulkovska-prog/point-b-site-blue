@@ -43,7 +43,7 @@ export const AboutPage = () => {
         icon: Layers,
       },
       {
-        title: "Боти та AI-автоматизація",
+        title: "Боти та AI-агенти",
         description:
           "Розробка сценаріїв залучення заявок у Telegram, Instagram, Viber та WhatsApp, інтеграція мовних моделей штучного інтелекту для цілодобового обслуговування.",
         icon: Bot,
