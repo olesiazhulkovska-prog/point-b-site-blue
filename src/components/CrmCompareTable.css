@@ -3,9 +3,11 @@
 .pbct-head{padding:16px 0;font-size:16px;line-height:1.3;font-weight:800;color:#2431A4}
 .pbct-q{margin:0;font-size:18px;line-height:1.3;font-weight:800;color:#111144}
 .pbct-c{margin:0;font-size:16px;line-height:1.5;color:#4A538F}
-.pbct-row .pbct-c:last-child{color:#111144}
+.pbct-row .pbct-c:last-child{color:#111144;font-weight:500;background:#fff;border-radius:14px;padding:14px 18px;margin:-6px 0;box-shadow:inset 0 0 0 1.5px #F98513,0 6px 18px rgba(249,133,19,.12)}
+.pbct-head span:last-child{display:inline-block;justify-self:start;align-self:center;background:#F98513;color:#111144;border-radius:999px;padding:8px 18px;margin:-6px 0}
 @media (max-width:767px){
   .pbct-head{display:none}
   .pbct-row{grid-template-columns:1fr;gap:10px;padding:18px 0}
+  .pbct-row .pbct-c:last-child{margin:0}
   .pbct-c::before{content:attr(data-label);display:block;margin-bottom:2px;font-size:14px;font-weight:800;color:#2431A4}
 }
