@@ -10,6 +10,7 @@ import { useSite } from "../context/SiteContext";
 import { KeyCrmPainsDiagram } from "../shared/KeyCrmPainsDiagram";
 import { AiAgentHeroScene } from "../components/AiAgentHeroScene";
 import { CrmFitSlider } from "../components/CrmFitSlider";
+import { CrmCompareTable } from "../components/CrmCompareTable";
 import { CrmRingScene } from "../components/CrmRingScene";
 import { CustomCrmCompareDiagram } from "../shared/CustomCrmCompareDiagram";
 import { LeadForm } from "../components/LeadForm";
@@ -717,6 +718,32 @@ export const ServicePage = ({ serviceType: n }) => {
                 </h2>
               </div>
               <CrmFitSlider keycrm={o.comparison.keycrm} custom={o.comparison.custom} />
+              <CrmCompareTable
+                leftTitle="Впровадження готової CRM"
+                rightTitle="Власна система"
+                rows={[
+                  {
+                    q: "Скільки коштує і як платиться",
+                    left: "Підписка платформи щомісяця — за кількість користувачів, плюс разова оплата впровадження.",
+                    right: "Разова оплата розробки. Далі — тільки хостинг і доопрацювання, коли вони вам потрібні. Система і код ваші на 100%.",
+                  },
+                  {
+                    q: "Як швидко запускається",
+                    left: "Налаштовуємо на готовій основі: воронки, поля, інтеграції. У наших кейсах CRM запускалась від 1,5 місяця.",
+                    right: "Спершу розбір процесів, потім розробка. Запускаємо етапами: перший модуль працює, поки решта в роботі. Строк називаємо після розбору.",
+                  },
+                  {
+                    q: "Що можна змінити під себе",
+                    left: "Усе, що передбачила платформа: воронки, статуси, поля, автоматизації, інтеграції через API. Чого в ній немає — того не додати.",
+                    right: "Будь-що: кілька юросіб, нестандартні статуси, складна логістика, виробництво. Логіка будується під ваші процеси, а не навпаки.",
+                  },
+                  {
+                    q: "Хто відповідає за сервер і оновлення",
+                    left: "Вендор платформи: хостинг, бекапи й оновлення входять у підписку. Оновлення приходять самі — разом зі змінами, яких ви не замовляли.",
+                    right: "Сервер ваш. Оновлення виходять тоді, коли ви їх замовили; технічний супровід можемо вести ми, при необхідності.",
+                  },
+                ]}
+              />
             </div>
           </section>
         </Band>
