@@ -3361,3 +3361,8 @@ html body .pb-cc-card:not(#_):not(#__){top:0;transition:top .3s ease}
   html body #site-footer div.grid.grid-cols-1 > div.md\:col-span-5:not(#_):not(#__):not(#___):not(#____):not(#_____){grid-column:1 / -1 !important}
   html body #site-footer div.md\:col-span-5 > p:not(#_):not(#__):not(#___):not(#____):not(#_____){max-width:460px;min-width:0}
 }
+
+/* №160: однакові відступи між трьома блоками футера (ліва колонка не «притиснута» до навігації) */
+@media (min-width:1200px){
+  html body #site-footer div.grid.grid-cols-1:not(#_):not(#__):not(#___):not(#____):not(#_____){grid-template-columns:minmax(0,460px) auto auto !important;justify-content:space-between !important}
+}
