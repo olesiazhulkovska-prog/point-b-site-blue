@@ -13,6 +13,7 @@ import { ReviewsSection } from "../components/ReviewsSection";
 import { AboutDifferences } from "../components/AboutDifferences";
 import { CountUp } from "../components/CountUp";
 import { AboutCardArt } from "../components/AboutCardArt";
+import { TeamSection } from "../components/TeamSection";
 
 const DIRECTION_PAGES = ["keycrm", "ai-bots", "analytics"];
 
@@ -184,6 +185,17 @@ export const AboutPage = () => {
             <p className="text-base mt-2">Короткі та запам’ятовувані орієнтири нашої роботи, сформульовані через цінність для вашого бізнесу</p>
           </div>
           <AboutDifferences />
+        </section>
+      </div>
+
+      {/* команда (№152) */}
+      <div className="pb-band pb-band--light ab-team">
+        <section className={wrap}>
+          <div className="pb-head max-w-3xl">
+            <span className={eyebrow}>Команда</span>
+            <h2 className="pb-h2 text-2xl sm:text-3xl font-extrabold text-[color:var(--ink)] mt-1 sm:tracking-tight">Люди, які ведуть ваш проєкт</h2>
+          </div>
+          <TeamSection />
         </section>
       </div>
 
