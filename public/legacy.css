@@ -1770,7 +1770,7 @@ html body .bg-neutral-100.min-h-screen:not(#_):not(#__) .bg-emerald-500.text-whi
 
 /* Mobile/tablet header: button and burger vertically centred (equal space above and below) */
 @media (max-width:767px){html body header > div:not(#_):not(#__):not(#___):not(#____){height:76px !important;padding-top:14px !important;padding-bottom:14px !important}}
-@media (min-width:768px) and (max-width:1023px){html body header > div:not(#_):not(#__):not(#___):not(#____){height:92px !important;padding-top:16px !important;padding-bottom:16px !important}}
+@media (min-width:768px) and (max-width:1199px){html body header > div:not(#_):not(#__):not(#___):not(#____){height:92px !important;padding-top:16px !important;padding-bottom:16px !important}}
 
 
 /* Palette: all remaining Tailwind hues mapped to the brand palette (no yellow / red / grey-translucent) */
@@ -2440,7 +2440,7 @@ html body div[style*="--chat-bot"]:not(#_):not(#__){white-space:pre-line}
   html body header div.hidden.lg\:flex.items-center.gap-3:not(#_):not(#__):not(#___){order:2}
 }
 /* tablet 768–1023: menu items fit once the logo is gone — request button left, menu right, no burger */
-@media (min-width:768px) and (max-width:1023px){
+@media (min-width:768px) and (max-width:1199px){
   html body header > div:not(#_):not(#__):not(#___){height:92px !important;padding-top:16px}
   html body header #header-lead-modal-btn:not(#_):not(#__):not(#___):not(#____){height:46px}
   html body header div.hidden.lg\:flex.items-center.gap-3:not(#_):not(#__):not(#___){order:2}
@@ -3350,4 +3350,14 @@ html body .pb-cc-card:not(#_):not(#__){top:0;transition:top .3s ease}
 @media (max-width: 767px) {
   html body #stats-section .tabular-nums:not(#_):not(#__):not(#___), html body #stats-section .tabular-nums *:not(#_):not(#__):not(#___) { font-size: clamp(44px, 14vw, 60px) !important; }
   html body #stats-section .grid > div:not(#_):not(#__):not(#___):not(#____) { padding-top: 14px !important; padding-bottom: 14px !important; }
+}
+
+/* №160: опис під бейджем «Офіційний партнер keyCRM» — на всю ширину колонки (2 рядки на десктопі, 3 на планшеті) */
+@media (min-width:768px){
+  html body #site-footer div.md\:col-span-5:not(#_):not(#__):not(#___):not(#____):not(#_____){width:100%;justify-self:stretch}
+  html body #site-footer div.md\:col-span-5 > p:not(#_):not(#__):not(#___):not(#____):not(#_____){max-width:none;width:100%}
+}
+@media (min-width:768px) and (max-width:1199px){
+  html body #site-footer div.grid.grid-cols-1 > div.md\:col-span-5:not(#_):not(#__):not(#___):not(#____):not(#_____){grid-column:1 / -1 !important}
+  html body #site-footer div.md\:col-span-5 > p:not(#_):not(#__):not(#___):not(#____):not(#_____){max-width:600px}
 }
