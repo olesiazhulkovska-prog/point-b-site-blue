@@ -1,6 +1,6 @@
 // Після vite build: для кожної сторінки створює dist/<route>.html з власними title, description і canonical.
 // Vercel (cleanUrls) віддає її за адресою /<route>, тож пошуковики бачать унікальні мета-дані без виконання JS.
-import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, readdirSync } from "node:fs";
 
 const ORIGIN = "https://www.pointb-group.com";
 const seo = JSON.parse(readFileSync("src/data/seo.json", "utf8"));
@@ -16,9 +16,21 @@ function swap(src, re, value) {
 // perf (№161): legacy.css (~380 КБ) не блокує перший малюнок: статичний каркас має власний інлайн-CSS, а React стартує, коли файл доїхав (див. src/main.tsx)
 const CSS_LINK = /<link rel="stylesheet" href="(\/legacy\.css[^"]*)">/;
 function asyncCss(src) {
-  return src.replace(CSS_LINK, (_, href) => `<link rel="stylesheet" href="${href}" media="print" onload="this.media='all';window.__pbCss=1;var b=document.getElementById('pb-bg');b&&b.remove();dispatchEvent(new Event('pb:css'))"><noscript><link rel="stylesheet" href="${href}"></noscript>`).replace("</head>", '<style id="pb-bg">html{background:#111144}</style></head>');
+  return src.replace(CSS_LINK, (_, href) => `<link rel="stylesheet" href="${href}" media="print" onload="this.media='all';window.__pbCss=1;var b=document.getElementById('pb-bg');b&&b.remove();window.dispatchEvent(new Event('pb:css'))"><noscript><link rel="stylesheet" href="${href}"></noscript>`).replace("</head>", '<style id="pb-bg">html{background:#111144}</style></head>');
 }
 
+// perf: чанки сторінки качаємо паралельно з основним бандлом, а не після нього (інакше: index.js → потім ServicePage → потім анімація)
+const assetFiles = readdirSync("dist/assets");
+const chunkUrl = (re) => { const f = assetFiles.find((x) => re.test(x)); return f ? `/assets/${f}` : ""; };
+const PRELOAD = {
+  keycrm: [/^ServicePage-.*\.js$/, /^LeadForm-.*\.js$/, /^keycrmVideo-.*\.js$/],
+  "ai-bots": [/^ServicePage-.*\.js$/, /^LeadForm-.*\.js$/],
+  analytics: [/^ServicePage-.*\.js$/, /^LeadForm-.*\.js$/],
+  about: [/^AboutPage-.*\.js$/],
+  cases: [/^CasesPage-.*\.js$/],
+  contact: [/^ContactPage-.*\.js$/, /^LeadForm-.*\.js$/],
+};
+const preloadTags = (route) => (PRELOAD[route] || []).map(chunkUrl).filter(Boolean).map((u) => `<link rel="modulepreload" crossorigin href="${u}">`).join("");
 const NAV_ACTIVE = { keycrm: "Послуги", "ai-bots": "Послуги", analytics: "Послуги", cases: "Кейси", about: "Про компанію", contact: "Контакти" };
 const homeShell = existsSync("src/prerender/home-shell.html") ? readFileSync("src/prerender/home-shell.html", "utf8") : "";
 const homeCss = existsSync("src/prerender/home-shell.css") ? readFileSync("src/prerender/home-shell.css", "utf8").replace(/\/\*[\s\S]*?\*\//g, "").trim() : "";
@@ -43,6 +55,8 @@ for (const [route, s] of Object.entries(seo)) {
     out = swap(out, /<div id="root"><\/div>/, `<div id="root"></div><div id="pb-shell" data-kind="inner" aria-hidden="true" inert>${hd}</div>${guard}`);
   }
   if (homeShell) out = asyncCss(out);
+  const pre = preloadTags(route);
+  if (pre) out = swap(out, /<\/head>/, `${pre}</head>`);
   writeFileSync(`dist/${route}.html`, out);
 }
 
