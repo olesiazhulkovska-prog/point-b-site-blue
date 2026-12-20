@@ -232,3 +232,9 @@ html:has(.ab-last):not(#_):not(#__){overflow-x:hidden!important}
 
 /* №152: блок команди іде після «листа» — має лежати над закріпленим відео-блоком */
 .pb-band.ab-team:not(#_):not(#__){position:relative!important;z-index:2;background:#fff!important;background-image:none!important}
+
+/* №152: менший відступ між блоком «Чим ми відрізняємось» і командою */
+.pb-band.ab-team:not(#_):not(#__){padding-top:0!important;padding-bottom:0!important}
+.ab-team:not(#_):not(#__)>section{padding-top:24px!important;padding-bottom:64px!important}
+@media (min-width:1024px){.ab-team:not(#_):not(#__)>section{padding-top:32px!important;padding-bottom:80px!important}}
+@media (max-width:767px){.ab-team:not(#_):not(#__)>section{padding-bottom:48px!important}}

@@ -4,7 +4,8 @@
 .pb-team__ph img{width:100%;height:100%;object-fit:cover;display:block}
 .pb-team__n{margin:18px 0 2px;font-size:20px;line-height:1.25;font-weight:800;color:var(--ink)}
 .pb-team__r{margin:0 0 10px;font-size:15px;font-weight:600;color:#F98513;line-height:1.35}
-.pb-team__t{margin:0;font-size:16px;line-height:1.55;color:var(--ink-soft)}
+.pb-team__t{margin:0;font-size:15px;line-height:1.5;color:var(--ink-soft)}
 .pb-team__dev{grid-column:1/-1;margin:16px 0 0;text-align:center;font-size:17px;line-height:1.5;color:var(--ink-soft)}
-@media (max-width:1023px){.pb-team__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}}
+@media (max-width:1439px){.pb-team__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.pb-team__ph{aspect-ratio:1/1}.pb-team__t{font-size:16px}}
 @media (max-width:520px){.pb-team__grid{grid-template-columns:minmax(0,1fr);gap:28px}.pb-team__ph{aspect-ratio:1/1.05}}
+@media (min-width:1440px){.pb-team__grid{gap:20px}.pb-team__t{font-size:14px;line-height:1.5}}
