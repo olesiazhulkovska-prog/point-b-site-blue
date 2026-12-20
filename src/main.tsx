@@ -5,11 +5,26 @@ import { App } from "./components/App";
 import { yv as captureUtm } from "./utils/utm";
 
 captureUtm();
-createRoot(document.getElementById("root")!).render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>,
-);
+const mount = () =>
+  createRoot(document.getElementById("root")!).render(
+    <React.StrictMode>
+      <App />
+    </React.StrictMode>,
+  );
+/* №161: на сторінках зі статичним каркасом legacy.css вантажиться асинхронно — стартуємо React, коли стилі готові (але не довше 6 с) */
+(() => {
+  const link = document.querySelector<HTMLLinkElement>('link[rel="stylesheet"][href*="legacy.css"]');
+  if (!link || link.media !== "print") return mount();
+  let done = false;
+  const go = () => {
+    if (done) return;
+    done = true;
+    mount();
+  };
+  if ((window as any).__pbCss) return go();
+  window.addEventListener("pb:css", go, { once: true });
+  setTimeout(() => { link.media = "all"; go(); }, 6000);
+})();
 
 /* статичний перший екран з HTML (див. scripts/prerender.mjs): знімаємо, коли справжній герой уже намальований */
 (() => {

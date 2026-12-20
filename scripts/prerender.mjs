@@ -12,6 +12,13 @@ function swap(src, re, value) {
   return src.replace(re, () => value);
 }
 
+
+// perf (№161): legacy.css (~380 КБ) не блокує перший малюнок: статичний каркас має власний інлайн-CSS, а React стартує, коли файл доїхав (див. src/main.tsx)
+const CSS_LINK = /<link rel="stylesheet" href="(\/legacy\.css[^"]*)">/;
+function asyncCss(src) {
+  return src.replace(CSS_LINK, (_, href) => `<link rel="stylesheet" href="${href}" media="print" onload="this.media='all';window.__pbCss=1;var b=document.getElementById('pb-bg');b&&b.remove();dispatchEvent(new Event('pb:css'))"><noscript><link rel="stylesheet" href="${href}"></noscript>`).replace("</head>", '<style id="pb-bg">html{background:#111144}</style></head>');
+}
+
 const NAV_ACTIVE = { keycrm: "Послуги", "ai-bots": "Послуги", analytics: "Послуги", cases: "Кейси", about: "Про компанію", contact: "Контакти" };
 const homeShell = existsSync("src/prerender/home-shell.html") ? readFileSync("src/prerender/home-shell.html", "utf8") : "";
 const homeCss = existsSync("src/prerender/home-shell.css") ? readFileSync("src/prerender/home-shell.css", "utf8").replace(/\/\*[\s\S]*?\*\//g, "").trim() : "";
@@ -35,6 +42,7 @@ for (const [route, s] of Object.entries(seo)) {
     out = swap(out, /<\/head>/, `<style>${homeCss}${innerCss}</style></head>`);
     out = swap(out, /<div id="root"><\/div>/, `<div id="root"></div><div id="pb-shell" data-kind="inner" aria-hidden="true" inert>${hd}</div>${guard}`);
   }
+  if (homeShell) out = asyncCss(out);
   writeFileSync(`dist/${route}.html`, out);
 }
 
@@ -51,6 +59,6 @@ if (existsSync("src/prerender/home-shell.html")) {
   let out = html;
   out = swap(out, /<\/head>/, `<style>${css}</style></head>`);
   out = swap(out, /<div id="root"><\/div>/, `<div id="root"></div><div id="pb-shell" aria-hidden="true" inert>${shell}</div>${guard}`);
-  writeFileSync("dist/index.html", out);
+  writeFileSync("dist/index.html", asyncCss(out));
 }
 console.log("prerender: готово");
