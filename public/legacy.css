@@ -3355,9 +3355,9 @@ html body .pb-cc-card:not(#_):not(#__){top:0;transition:top .3s ease}
 /* №160: опис під бейджем «Офіційний партнер keyCRM» — на всю ширину колонки (2 рядки на десктопі, 3 на планшеті) */
 @media (min-width:768px){
   html body #site-footer div.md\:col-span-5:not(#_):not(#__):not(#___):not(#____):not(#_____){width:100%;justify-self:stretch}
-  html body #site-footer div.md\:col-span-5 > p:not(#_):not(#__):not(#___):not(#____):not(#_____){max-width:none;width:100%}
+  html body #site-footer div.md\:col-span-5 > p:not(#_):not(#__):not(#___):not(#____):not(#_____){max-width:460px;width:100%;min-width:0}
 }
 @media (min-width:768px) and (max-width:1199px){
   html body #site-footer div.grid.grid-cols-1 > div.md\:col-span-5:not(#_):not(#__):not(#___):not(#____):not(#_____){grid-column:1 / -1 !important}
-  html body #site-footer div.md\:col-span-5 > p:not(#_):not(#__):not(#___):not(#____):not(#_____){max-width:600px}
+  html body #site-footer div.md\:col-span-5 > p:not(#_):not(#__):not(#___):not(#____):not(#_____){max-width:460px;min-width:0}
 }
