@@ -75,7 +75,3 @@
 
 /* низ ілюстрації рухається разом із підписом без власної затримки */
 .pbg .pbg-tile.on .pbg-art{transition:top .5s cubic-bezier(.25,1,.5,1),left .5s cubic-bezier(.25,1,.5,1),opacity .3s}
-
-/* №181: без анімації розкладки (grid-template, top/bottom/left) — перебудова сітки миттєва, плавність дають opacity/transform вмісту */
-.pbg-grid{transition:none}
-.pbg-art,.pbg .pbg-tile.on .pbg-art{transition:opacity .3s}
