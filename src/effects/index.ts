@@ -25,6 +25,7 @@ import "./heroIntroMotion";
 import "./depthMotion";
 import "./logoCollapse";
 import "./heroCardTilt";
+import "./pixelTrailCursor";
 import "./sunrise";
 import "./navDropdownOutside";
 import "./vortexLoader";
