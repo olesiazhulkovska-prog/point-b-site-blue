@@ -82,3 +82,10 @@
 .pbg-art svg{transition:transform .35s cubic-bezier(.25,1,.5,1)}
 .pbg.m1 .pbg-grid{transition:none}
 @media (prefers-reduced-motion:reduce){.pbg-grid,.pbg-art,.pbg-art svg{transition:none}}
+
+/* №181, варіант 2: ілюстрація не анімує top/bottom/left (це перерахунок розкладки на кожному кадрі) — позиція міняється одразу, а плавність дає transform (композитор) */
+.pbg:not(.m1):not(.m2) .pbg-art,
+.pbg:not(.m1):not(.m2) .pbg-tile.on .pbg-art{transition:opacity .3s;will-change:transform}
+.pbg:not(.m1):not(.m2) .pbg-tile.on .pbg-art{animation:pbgArtUp .35s cubic-bezier(.25,1,.5,1)}
+@keyframes pbgArtUp{0%{opacity:0;transform:translateY(calc((var(--ab-on,210px) - 104px) / 2))}30%{opacity:0}100%{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.pbg:not(.m1):not(.m2) .pbg-tile.on .pbg-art{animation:none}}
