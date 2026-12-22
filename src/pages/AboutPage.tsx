@@ -128,10 +128,10 @@ export const AboutPage = () => {
         <section className={wrap + " ab-stack-sec"}>
           <div className="pb-head max-w-2xl">
             <span className={eyebrow}>Спеціалізація</span>
-            <h2 className="pb-h2 text-2xl sm:text-3xl font-extrabold text-[color:var(--ink)] mt-1 sm:tracking-tight">Три напрямки роботи</h2>
+            <h2 className="pb-h2 text-2xl sm:text-3xl font-extrabold text-[color:var(--ink)] mt-1 sm:tracking-tight">Три напрями роботи</h2>
             
           </div>
-          <nav className="ab-dir-line" aria-label="Напрямки роботи">
+          <nav className="ab-dir-line" aria-label="Напрями роботи">
             {["Впровадження CRM", "Боти та AI-агенти", "Власна CRM-система"].map((t, x) => (
               <button key={x} type="button" onClick={() => n(DIRECTION_PAGES[x])} className="ab-dir-line__a">
                 {t}
