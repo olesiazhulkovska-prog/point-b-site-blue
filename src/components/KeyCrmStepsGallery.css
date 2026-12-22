@@ -89,3 +89,6 @@
 .pbg:not(.m1):not(.m2) .pbg-tile.on .pbg-art{animation:pbgArtUp .35s cubic-bezier(.25,1,.5,1)}
 @keyframes pbgArtUp{0%{opacity:0;transform:translateY(calc((var(--ab-on,210px) - 104px) / 2))}30%{opacity:0}100%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.pbg:not(.m1):not(.m2) .pbg-tile.on .pbg-art{animation:none}}
+
+/* картка 02: ілюстрація в розкритому стані трохи менша, щоб не впиратися в заголовок */
+.pbg:not(.m1):not(.m2) .pbg-tile.on .pbg-art svg{transform:scale(.97)}

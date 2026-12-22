@@ -87,7 +87,7 @@ export function KeyCrmStepsGallery({ items }: { items: StepItem[] }) {
     // низ ілюстрації стежить за верхом підпису в реальному часі, поки той розкривається,
     // щоб після росту картки ілюстрація не «відходила назад» стрибком
     const upd = () => setOnB((b) => {
-      const v = Math.ceil(foot.offsetHeight) + 24 + 14;
+      const v = Math.ceil(foot.offsetHeight) + 24 + 14 + 16;
       return Math.abs(b - v) < 1 ? b : v;
     });
     upd();
