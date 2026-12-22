@@ -71,19 +71,19 @@ const Setup = () => (
         {[0, 1].slice(0, i === 2 ? 1 : 2).map((j) => {
           const d = [[["Сайт", "1 890"], ["Telegram", "760"]], [["Instagram", "2 450"], ["Сайт", "980"]], [["Telegram", "1 320"]]][i as number][j];
           return (
-            <g key={j} transform={`translate(0 ${30 + j * 32})`}>
-              <rect width="74" height="28" rx="7" fill="#fff" stroke={LINE} />
-              <T x={8} y={12} size={10} weight={700}>{d[0]}</T>
-              <T x={8} y={23} size={9.5} weight={500} fill={MUTED}>{d[1]} ₴</T>
+            <g key={j} transform={`translate(0 ${29 + j * 37})`}>
+              <rect width="74" height="32" rx="7" fill="#fff" stroke={LINE} />
+              <T x={10} y={14} size={10} weight={700}>{d[0]}</T>
+              <T x={10} y={26} size={9.5} weight={500} fill={MUTED}>{d[1]} ₴</T>
             </g>
           );
         })}
       </g>
     ))}
-    <T x={20} y={154} size={11} weight={600} fill={MUTED}>ІНТЕГРАЦІЇ</T>
-    <Pill x={18} y={162} w={240} h={24}>
-      <circle cx="13" cy="12" r="4.5" fill={GRN} />
-      <T x={24} y={16.5} size={12}>Сайт · Telegram · Облікові системи</T>
+    <T x={20} y={158} size={11} weight={600} fill={MUTED}>ІНТЕГРАЦІЇ</T>
+    <Pill x={18} y={165} w={240} h={22}>
+      <circle cx="13" cy="11" r="4.5" fill={GRN} />
+      <T x={24} y={15.5} size={12}>Сайт · Telegram · Облікові системи</T>
     </Pill>
   </Svg>
 );
