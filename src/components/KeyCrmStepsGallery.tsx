@@ -28,6 +28,14 @@ export function KeyCrmStepsGallery({ items }: { items: StepItem[] }) {
   const tileRefs = React.useRef<(HTMLDivElement | null)[]>([]);
   const touch = React.useRef(false);
   const [active, setActive] = React.useState<number | null>(null);
+  /* №181: наведення спрацьовує після короткої паузи — курсор, що пролітає через плитки, не запускає анімацію розкладки на кожній */
+  const hoverT = React.useRef<number | undefined>(undefined);
+  const hoverTo = (i: number | null) => {
+    window.clearTimeout(hoverT.current);
+    if (i === null) setActive(null);
+    else hoverT.current = window.setTimeout(() => setActive(i), 90);
+  };
+  React.useEffect(() => () => window.clearTimeout(hoverT.current), []);
   const [width, setWidth] = React.useState(1000);
   const [footH, setFootH] = React.useState(170);
   // desktop: нижня межа ілюстрації в розкритій картці = верх підпису з описом (щоб вона росла разом із карткою)
@@ -158,7 +166,7 @@ export function KeyCrmStepsGallery({ items }: { items: StepItem[] }) {
         className="pbg-grid"
         role="list"
         style={gridStyle}
-        onMouseLeave={() => !touch.current && setActive(null)}
+        onMouseLeave={() => !touch.current && hoverTo(null)}
       >
         {items.map((it, i) => {
           const num = (it.step && it.step.match(/\d+/)?.[0]) || `0${i + 1}`;
@@ -173,7 +181,7 @@ export function KeyCrmStepsGallery({ items }: { items: StepItem[] }) {
               role="listitem"
               tabIndex={0}
               aria-label={`Крок ${num}: ${it.title}`}
-              onMouseEnter={() => !touch.current && setActive(i)}
+              onMouseEnter={() => !touch.current && hoverTo(i)}
               onFocus={() => {
                 if (!touch.current) setActive(i);
               }}

@@ -75,3 +75,10 @@
 
 /* низ ілюстрації рухається разом із підписом без власної затримки */
 .pbg .pbg-tile.on .pbg-art{transition:top .5s cubic-bezier(.25,1,.5,1),left .5s cubic-bezier(.25,1,.5,1),opacity .3s}
+
+/* №181: коротша анімація розкриття (було .5s) */
+.pbg-grid{transition:grid-template-columns .35s cubic-bezier(.25,1,.5,1),grid-template-rows .35s cubic-bezier(.25,1,.5,1)}
+.pbg-art{transition:top .35s cubic-bezier(.25,1,.5,1),bottom .35s cubic-bezier(.25,1,.5,1),left .35s cubic-bezier(.25,1,.5,1),opacity .3s}
+.pbg-art svg{transition:transform .35s cubic-bezier(.25,1,.5,1)}
+.pbg.m1 .pbg-grid{transition:none}
+@media (prefers-reduced-motion:reduce){.pbg-grid,.pbg-art,.pbg-art svg{transition:none}}
