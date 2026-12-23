@@ -270,9 +270,12 @@ export const SiteProvider = ({ children: n }) => {
       return Pr;
     }),
     [w, k] = React.useState(false),
+    [casesStatus, setCasesStatus] = React.useState("loading"),
     [R, H] = React.useState("Впровадження keyCRM");
   (React.useEffect(() => {
     window.__pbCases.load().then((E) => {
+      const ok = !!(E && Array.isArray(E.cases) && E.cases.length > 0);
+      setCasesStatus(ok ? "ok" : "failed");
       E &&
         Array.isArray(E.cases) &&
         E.cases.length > 0 &&
@@ -750,6 +753,7 @@ export const SiteProvider = ({ children: n }) => {
         currentPath: i || s,
         navigateTo: C,
         cases: x,
+        casesStatus,
         industries: f,
         serviceScreenshots: y,
         contactInfo: h,

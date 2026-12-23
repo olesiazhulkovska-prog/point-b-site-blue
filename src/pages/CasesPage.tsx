@@ -28,6 +28,7 @@ export const CasesPage = () => {
       industries: s,
       navigateTo: o,
       openLeadModal: i,
+      casesStatus: cs,
     } = useSite(),
     [d, x] = React.useState("all"),
     p = d === "all" ? n : n.filter((f) => f.dataIndustry === d);
@@ -84,7 +85,17 @@ export const CasesPage = () => {
         </div>
       </section>
       <section className="max-w-[1680px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
-        {p.length === 0 ? (
+        {n.length === 0 ? (
+          cs === "loading" ? (
+            <div style={{ minHeight: 240 }} aria-busy="true" />
+          ) : (
+            <div className="bg-[color:var(--card)] rounded-3xl border border-[color:var(--card-border)] p-12 text-center max-w-md mx-auto my-8">
+              <p className="text-[color:var(--ink-soft)] text-base">
+                Кейси тимчасово недоступні. Спробуйте оновити сторінку трохи згодом.
+              </p>
+            </div>
+          )
+        ) : p.length === 0 ? (
           <div className="bg-[color:var(--card)] rounded-3xl border border-[color:var(--card-border)] p-12 text-center max-w-md mx-auto my-8">
             <p className="text-[color:var(--ink-soft)] text-base">
               У цій галузі наразі немає опублікованих кейсів. Спробуйте інший
